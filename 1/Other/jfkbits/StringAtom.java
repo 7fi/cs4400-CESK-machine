@@ -1,5 +1,9 @@
 package jfkbits;
 
+/**
+ * Library code found @ https://rosettacode.org/wiki/S-expressions#Java
+ * Code is not our oww.
+ */
 public class StringAtom extends Atom
 {
   public String toString()

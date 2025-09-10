@@ -1,6 +1,10 @@
 package jfkbits;
 import java.io.StreamTokenizer;
 
+/**
+ * Library code found @ https://rosettacode.org/wiki/S-expressions#Java
+ * Code is not our oww.
+ */
 public class Token
 {
   public static final int SYMBOL = StreamTokenizer.TT_WORD;

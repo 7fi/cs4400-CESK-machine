@@ -40,6 +40,18 @@ public class xcount {
     }
   }
 
+  /**
+   * Recursivley parses an expression to determine the amount of names within
+   * an expresstion, aka Example.
+   *
+   * An Example can be either a:
+   * Name (non empty sequence of at most 20 letters)
+   * Number  (decimal number between -1000.0 and +1000.0, at most in the 10ths)
+   * Sequennce of space seperate examples wrapped in a ( _ )
+   *
+   * @param expr
+   * @return
+   */
   public static int countNames(Expr expr) {
     if (expr instanceof ExprList) {
       int sum = 0;

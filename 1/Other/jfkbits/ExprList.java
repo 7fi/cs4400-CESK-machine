@@ -7,6 +7,10 @@ import java.util.ArrayList;
 
 import jfkbits.LispParser.Expr;
 
+/**
+ * Library code found @ https://rosettacode.org/wiki/S-expressions#Java
+ * Code is not our oww.
+ */
 public class ExprList extends ArrayList<Expr> implements Expr
 {
   ExprList parent = null;

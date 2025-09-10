@@ -7,6 +7,10 @@ import java.io.StreamTokenizer;
 import java.io.StringReader;
 import java.util.Iterator;
 
+/**
+ * Library code found @ https://rosettacode.org/wiki/S-expressions#Java
+ * Code is not our oww.
+ */
 public class LispTokenizer implements Iterator<Token>
 {
   // Instance variables have default access to allow unit tests access.
