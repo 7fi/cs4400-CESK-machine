@@ -19,13 +19,12 @@ public class xcount {
         sb.append(buf, 0, n);
       }
     } catch (IOException e) {
-      //  error handling: print 0
-      // System.out.println("Error: " + e.getMessage());
+      //  in case of error: print 0
       System.out.println("\"0\"");
       return;
     }
 
-    //  one Example
+    // one Example
     LispTokenizer tzr = new LispTokenizer(sb.toString());
     LispParser parser = new LispParser(tzr);
 
@@ -41,16 +40,16 @@ public class xcount {
   }
 
   /**
-   * Recursivley parses an expression to determine the amount of names within
-   * an expresstion, aka Example.
+   * Recursively parses an expression to determine the amount of names within
+   * an expression, aka Example.
    *
    * An Example can be either a:
    * Name (non empty sequence of at most 20 letters)
    * Number  (decimal number between -1000.0 and +1000.0, at most in the 10ths)
-   * Sequennce of space seperate examples wrapped in a ( _ )
+   * Sequence of spaces seperate examples wrapped in a ( _ )
    *
-   * @param expr a possibilty nested number of examples.
-   * @return the amount of examples inside this expression which are a name.
+   * @param expr a possibly nested number of examples.
+   * @return the number of examples inside this expression which are names.
    */
   public static int countNames(Expr expr) {
     if (expr instanceof ExprList) {
@@ -75,13 +74,12 @@ public class xcount {
 
   /**
    * Regex matching for a name.
-   * A name is a alphabetical (upper/lowecase possible) string which can be at
+   * A name is a alphabetical (upper/lowercase possible) string which can be at
    * most 20 characters long.
    * @param s the input from an expression.
    * @return true if the input is a name.
    */
   public static boolean isName(String s) {
-
     return s != null && s.matches("^[A-Za-z]{1,20}$");
   }
 }
