@@ -49,8 +49,8 @@ public class xcount {
    * Number  (decimal number between -1000.0 and +1000.0, at most in the 10ths)
    * Sequennce of space seperate examples wrapped in a ( _ )
    *
-   * @param expr
-   * @return
+   * @param expr a possibilty nested number of examples.
+   * @return the amount of examples inside this expression which are a name.
    */
   public static int countNames(Expr expr) {
     if (expr instanceof ExprList) {
@@ -73,6 +73,13 @@ public class xcount {
     }
   }
 
+  /**
+   * Regex matching for a name.
+   * A name is a alphabetical (upper/lowecase possible) string which can be at
+   * most 20 characters long.
+   * @param s the input from an expression.
+   * @return true if the input is a name.
+   */
   public static boolean isName(String s) {
 
     return s != null && s.matches("^[A-Za-z]{1,20}$");
