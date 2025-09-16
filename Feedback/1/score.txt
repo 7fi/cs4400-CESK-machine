@@ -1,0 +1,2 @@
+Total Score: 28 / 25
++3 "bonus points for bugs found in other students' xcount programs (Max 15)"

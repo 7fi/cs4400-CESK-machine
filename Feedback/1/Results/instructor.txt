@@ -1,0 +1,4 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./1/xcount)
+(testing /course/cs4400f25/ta4400/F25PL/Code/1/Tests/0-in.ss /course/cs4400f25/ta4400/F25PL/Code/1/Tests/0-out.ss)
+((/course/cs4400f25/ta4400/F25PL/Code/1/Tests/0-in.ss /course/cs4400f25/ta4400/F25PL/Code/1/Tests/0-out.ss))
+((passed 1) (total 1) (partial-score 1))
