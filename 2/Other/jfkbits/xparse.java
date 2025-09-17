@@ -22,13 +22,12 @@ public class xparse {
       }
     } catch (IOException e) {
       //  in case of error: print 0
-      System.out.println("\"parser error\"");
+      System.out.print("\"parser error\"");
       return;
     }
 
     // one Example
-//    LispTokenizer tzr = new LispTokenizer(sb.toString());
-    LispTokenizer tzr = new LispTokenizer("((x = 1.0) x)");
+    LispTokenizer tzr = new LispTokenizer(sb.toString());
     LispParser parser = new LispParser(tzr);
 
     try {
@@ -38,12 +37,12 @@ public class xparse {
       // no -> parser error
       boolean isAProgram = isProgram(example);
       if (isAProgram) {
-        System.out.println("\"belongs\"");
+        System.out.print("\"belongs\"");
       } else {
-        System.out.println("\"parser error\"");
+        System.out.print("\"parser error\"");
       }
     } catch (LispParser.ParseException e) {
-      System.out.println("\"parser error\"");
+      System.out.print("\"parser error\"");
     }
   }
 
@@ -166,7 +165,7 @@ public class xparse {
       if (!s.contains(".")) {
         return false;
       }
-      return s.split("\\.", 2)[1].length() == 1;
+      return withinRange && s.split("\\.", 2)[1].length() == 1;
     } catch (NumberFormatException e) {
       return false;
     }
