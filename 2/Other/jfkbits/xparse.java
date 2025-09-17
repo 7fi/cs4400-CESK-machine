@@ -27,6 +27,7 @@ public class xparse {
     }
 
     // one Example
+   // LispTokenizer tzr = new LispTokenizer("( )");
     LispTokenizer tzr = new LispTokenizer(sb.toString());
     LispParser parser = new LispParser(tzr);
 
@@ -196,7 +197,7 @@ public class xparse {
    * @param s the input from an expression.
    * @return true if the input is a name.
    */
-  public static boolean isVariable(String s) {
+  public static boolean isName(String s) {
     return s != null && s.matches("^[A-Za-z]{1,20}$");
   }
 }
