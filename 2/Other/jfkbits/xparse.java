@@ -175,7 +175,7 @@ public class xparse {
     if (expr instanceof Atom) {
       String s = expr.toString();
       // cant be
-      return isVariable(s) && isNotKeyword(s);
+      return isName(s) && isNotKeyword(s);
     }
     return false;
   }
