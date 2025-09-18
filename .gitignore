@@ -2,3 +2,5 @@ out/
 build/
 
 *.iml
+/.idea
+/2/.idea
