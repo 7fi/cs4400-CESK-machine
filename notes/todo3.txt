@@ -1,0 +1,4 @@
+1. make the first 10 integration tests be the "best". Make hardest tests the first one
+1.a general code cleqan up - comments logic branchs (push nested ifs)
+DONE 2. clarify grader output for 4.in assingment 2.
+3. general clean up/ class refacoring (maybe), transition cleanup
