@@ -38,7 +38,7 @@ public class CSKState {
 
 
   public void runtimeError(){
-    System.out.print("Runtime error");
+    System.out.print("\"run-time error\"");
     System.exit(1);
   }
 }

@@ -29,18 +29,18 @@ public class xcsk {
       // search ends with rhs of assignment
       Statement statement = csk.statements.get(0);
       if (statement instanceof Assignment assignment) {
-        csk.control = (Assignment) assignment.rhs;
+        csk.control = assignment.rhs;
         return csk;
       }
 
 
       if (statement instanceof  While0 while0) {
-        csk.control = (While0) while0.condition;
+        csk.control = while0.condition;
         return csk;
       }
 
       if (statement instanceof If0 if0) {
-        csk.control = (If0) if0.condition;
+        csk.control = if0.condition;
         return csk;
       }
 
@@ -57,18 +57,18 @@ public class xcsk {
     }
 
 
-    if (csk.control instanceof GoodNumber) {
+    if (csk.control instanceof GoodNumber goodNumber) {
       // value for right-hand side of assignment
       if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof Assignment statement) {
 
         csk.storeVar(statement.lhs, (GoodNumber) csk.control);
         csk.statements.remove(0);
         csk.control = new Search();
+        return csk;
       }
 
       // decide whether to run while loop (positive/negative)
       // while
-      GoodNumber goodNumber = ((GoodNumber) csk.control);
       if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof While0 s) {
         csk.control = new Search();
         if(goodNumber.value == 0){ // true
@@ -139,7 +139,7 @@ public class xcsk {
     }
 
 
-    return new CSKState();
+    return csk;
   }
 
 

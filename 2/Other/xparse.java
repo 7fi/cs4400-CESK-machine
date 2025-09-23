@@ -179,6 +179,7 @@ public class xparse {
     if (!(expr instanceof Atom)) {
       return false;
     }
+
     String s = expr.toString();
 
     try {
