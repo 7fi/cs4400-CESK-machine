@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run all tests in Tests directory for xparse
+# Run all tests in Tests directory for xcsk
 
 set -e
 
 TEST_DIR="Tests"
-EXEC="./xparse"
+EXEC="./xcsk"
 
 if [ ! -x "$EXEC" ]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."

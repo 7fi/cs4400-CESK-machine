@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
-
 import jfkbits.Atom;
 import jfkbits.ExprList;
 import jfkbits.LispParser;
@@ -22,7 +21,7 @@ public class xparse {
       LispParser.Expr example = parser.parseExpr();
 
       Program AST = parseProgram(example);
-
+      // seperate functionality
       if (containsError(AST)) {
         System.out.print("\"parser error\"");
       } else {
@@ -31,7 +30,6 @@ public class xparse {
     } catch (LispParser.ParseException e) {
       System.out.print("\"parser error\"");
     }
-
   }
 
   private static boolean containsError(ASTNode node) {
@@ -62,7 +60,6 @@ public class xparse {
     return false;
   }
 
-
   // Program ::= (Statement^* Expression)
   private static Program parseProgram(Expr expr) {
     if (!(expr instanceof ExprList list)) {
@@ -79,8 +76,6 @@ public class xparse {
     Expression finalExpr = parseExpression(list.get(list.size() - 1));
     return new Program(statements, finalExpr);
   }
-
-
 
   // Statement ::= (Variable = Expression)
   //             | (if0 Expression Block Block)
@@ -173,7 +168,6 @@ public class xparse {
     HashSet<String> keywords = new HashSet<>(Arrays.asList("+", "/", "=="));
     return keywords.contains(op);
   }
-
 
   private static boolean isGoodNumber(Expr expr) {
     if (!(expr instanceof Atom)) {

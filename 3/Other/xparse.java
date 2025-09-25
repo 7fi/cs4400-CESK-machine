@@ -12,82 +12,83 @@ import jfkbits.LispParser.Expr;
 import jfkbits.LispTokenizer;
 
 public class xparse {
+  static List<ErrorNode> errors = new ArrayList<>();
+
   public static Program parse() {
-    try{
-      String str = new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
-      LispTokenizer tzr = new LispTokenizer(str);
-      LispParser parser = new LispParser(tzr);
 
+    try {
+      String str = parseInput();
+      LispParser parser = constructParser(str);
       LispParser.Expr example = parser.parseExpr();
-
       Program AST = parseProgram(example);
 
-      if (containsError(AST)) {
+      if (!errors.isEmpty()) {
         System.out.print("\"parser error\"");
+
+//        for (ErrorNode error : errors) {
+//          System.err.println(error);
+//        }
+
         System.exit(1);
       }
       return AST;
 
-    } catch (IOException | LispParser.ParseException e) {
+    } catch (LispParser.ParseException e) {
       System.out.print("\"parser error\"");
       System.exit(1);
+    }catch (IOException e) {
+      System.out.print("\"parser error\"");
     }
+
 //    return new ErrorNode("unable to parse", new Expr() {});
     return null;
   }
 
-  private static boolean containsError(ASTNode node) {
-    if (node instanceof ErrorNode) {
-      return true;
-    }
-    if (node instanceof Program prog) {
-      if (containsError(prog.finalExpression)) return true;
-      for (Statement s : prog.statements) {
-        if (containsError(s)) return true;
-      }
-    } else if (node instanceof Block block) {
-      for (Statement s : block.statements) {
-        if (containsError(s)) return true;
-      }
-    } else if (node instanceof If0 if0) {
-      return containsError(if0.condition) ||
-              containsError(if0.thenBlock) ||
-              containsError(if0.elseBlock);
-    } else if (node instanceof While0 wh) {
-      return containsError(wh.condition) || containsError(wh.body);
-    } else if (node instanceof Assignment asn) {
-      return containsError(asn.lhs) || containsError(asn.rhs);
-    } else if (node instanceof BinaryOp bin) {
-      return containsError(bin.lhs) || containsError(bin.rhs);
-    }
-    // Variable, GoodNumber don’t contain subnodes
-    return false;
+  private static String parseInput() throws IOException {
+    return new String(System.in.readAllBytes(), StandardCharsets.UTF_8);
   }
 
+  private static LispParser constructParser(String str) {
+    LispTokenizer tzr = new LispTokenizer(str);
+    LispParser parser = new LispParser(tzr);
+    return parser;
+  }
 
   // Program ::= (Statement^* Expression)
   private static Program parseProgram(Expr expr) {
     if (!(expr instanceof ExprList list)) {
-      return new Program(List.of(), new ErrorNode("Program must be list", expr));
+      ErrorNode err = new ErrorNode("Program must be list", expr);
+      errors.add(err);
+      return err;
     }
     if (list.isEmpty()) {
-      return new Program(List.of(), new ErrorNode("Empty program", expr));
+      ErrorNode err = new ErrorNode("Empty program", expr);
+      errors.add(err);
+      return err;
     }
 
+    List<Statement> statements = getProgramStatements(list);
+    Expression finalExpr = parseExpression(list.getLast());
+    return new ProgramNode(statements, finalExpr);
+  }
+
+  private static List<Statement> getProgramStatements(ExprList list) {
     List<Statement> statements = new ArrayList<>();
     for (int i = 0; i < list.size() - 1; i++) {
       statements.add(parseStatement(list.get(i)));
     }
-    Expression finalExpr = parseExpression(list.get(list.size() - 1));
-    return new Program(statements, finalExpr);
+    return statements;
   }
+
 
   // Statement ::= (Variable = Expression)
   //             | (if0 Expression Block Block)
   //             | (while0 Expression Block)
   private static Statement parseStatement(Expr expr) {
     if (!(expr instanceof ExprList list)) {
-      return new ErrorNode("Not a statement", expr);
+      ErrorNode err = new ErrorNode("Statement must be list", expr);
+      errors.add(err);
+      return err;
     }
 
     if (list.size() == 3 && isAtom(list.get(0), "while0")) {
@@ -101,40 +102,47 @@ public class xparse {
     }
     // assignment: (var = expr)
     else if (list.size() == 3 && isAtom(list.get(1), "=")) {
-      Expression lhs = parseVariable(list.get(0));
+      Variable lhs = parseVariable(list.get(0));
       Expression rhs = parseExpression(list.get(2));
 
-      if (lhs instanceof Variable v) {
-        return new Assignment(v, rhs);
-      } else {
-        return new ErrorNode("Assignment lhs must be a variable", list.get(0));
-      }
-    }
+      return new AssignmentNode(lhs, rhs);
 
-    return new ErrorNode("Invalid statement", expr);
+    }
+    ErrorNode err = new ErrorNode("Invalid statement", expr);
+    errors.add(err);
+    return err;
   }
 
-  // Block      ::= Statement | (block Statement^+)
+  // Block      ::= Statement
+  //              | (block Statement^+)
   private static Block parseBlock(Expr expr) {
-    // Case 1: A single statement
-    Statement single = parseStatement(expr);
-    if (!(single instanceof ErrorNode)) {
-      return new Block(List.of(single));
+    if (!(expr instanceof ExprList)) {
+      ErrorNode err = new ErrorNode("Invalid block", expr);
+      errors.add(err);
+      return err;
     }
 
-    // Case 2: (block Statement+)
-    if (expr instanceof ExprList list) {
-      if (list.size() >= 2 && list.get(0) instanceof Atom && "block".equals(list.get(0).toString())) {
-        List<Statement> stmts = new ArrayList<>();
-        for (int i = 1; i < list.size(); i++) {
-          stmts.add(parseStatement(list.get(i)));
-        }
-        return new Block(stmts);
+    ExprList list = (ExprList) expr;
+
+    // Case 1: (block Statement+)
+    if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
+      List<Statement> stmts = new ArrayList<>();
+      for (int i = 1; i < list.size(); i++) {
+        stmts.add(parseStatement(list.get(i)));
       }
+      return new BlockNode(stmts);
+    }
+
+    // Case 2: A single statement
+    Statement single = parseStatement(expr);
+    if (!(single instanceof ErrorNode)) {
+      return new BlockNode(List.of(single));
     }
 
     // Case 3: Invalid block
-    return new Block(List.of(new ErrorNode("Invalid block", expr)));
+    ErrorNode err = new ErrorNode("Invalid block", expr);
+    errors.add(err);
+    return err;
   }
 
 
@@ -148,25 +156,25 @@ public class xparse {
       return new GoodNumber(Double.parseDouble(expr.toString()));
     }
     if (isVariable(expr)) {
-      return new Variable(expr.toString());
+      return new VariableNode(expr.toString());
     }
 
     if (expr instanceof ExprList list && list.size() == 3) {
       if (list.get(1) instanceof Atom) {
         String op = list.get(1).toString();
         if (isOperation(op)) {
-          Expression left = parseVariable(list.get(0));
-          Expression right = parseVariable(list.get(2));
-          if (left instanceof Variable l && right instanceof Variable r) {
-            return new BinaryOp(op, l, r);
-          } else {
-            return new ErrorNode("Binary op requires variables", expr);
-          }
+          Variable left = parseVariable(list.get(0));
+          Variable right = parseVariable(list.get(2));
+
+          return new BinaryOp(op, left, right);
+
         }
       }
     }
 
-    return new ErrorNode("Invalid expression", expr);
+    ErrorNode err = new ErrorNode("Invalid expression", expr);
+    errors.add(err);
+    return err;
   }
 
   private static boolean isOperation(String op) {
@@ -175,10 +183,11 @@ public class xparse {
   }
 
 
-  public static boolean isGoodNumber(Expr expr) {
+  private static boolean isGoodNumber(Expr expr) {
     if (!(expr instanceof Atom)) {
       return false;
     }
+
     String s = expr.toString();
 
     try {
@@ -193,17 +202,21 @@ public class xparse {
     }
   }
 
-  private static Expression parseVariable(Expr expr) {
+  private static Variable parseVariable(Expr expr) {
     if (isVariable(expr)) {
-      return new Variable(expr.toString());
+      return new VariableNode(expr.toString());
     }
-    return new ErrorNode("Invalid variable", expr);
+
+    ErrorNode err = new ErrorNode("Invalid variable", expr);
+    errors.add(err);
+    return err;
   }
 
+  //  The set of Variables consists of all symbols, minus keywords
   private static boolean isVariable(Expr expr) {
     if (expr instanceof Atom) {
       String s = expr.toString();
-      return isName(s) && isNotKeyword(s);
+      return  isNotKeyword(s);
     }
     return false;
   }
@@ -212,6 +225,11 @@ public class xparse {
     HashSet<String> keywords = new HashSet<>(Arrays.asList("block", "while0", "if0", "+", "=",
             "/", "=="));
     return !keywords.contains(s);
+  }
+
+
+  private static boolean isAtom(Expr expr, String s) {
+    return expr instanceof Atom && expr.toString().equals(s);
   }
 
   //  The set of Variables consists of all symbols, minus keywords
@@ -228,7 +246,4 @@ public class xparse {
     return s != null && s.matches("^[A-Za-z]{1,20}$");
   }
 
-  private static boolean isAtom(Expr expr, String s) {
-    return expr instanceof Atom && expr.toString().equals(s);
-  }
 }

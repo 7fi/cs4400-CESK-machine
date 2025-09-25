@@ -1,6 +1,6 @@
 import jfkbits.LispParser.Expr;
 
-public class ErrorNode extends Statement implements Expression {
+public class ErrorNode implements Expression, Statement, Variable, Program, Block, ASTNode  {
   String message;
   Expr source;
 

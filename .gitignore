@@ -6,3 +6,4 @@ build/
 /2/.idea
 *.xml
 *.xml
+.DS_Store

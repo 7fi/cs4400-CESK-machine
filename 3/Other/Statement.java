@@ -1,3 +1,5 @@
-public abstract class Statement implements ASTNode {
+import jfkbits.LispParser;
+
+public interface Statement extends ASTNode {
 
 }

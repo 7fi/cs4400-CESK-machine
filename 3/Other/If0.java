@@ -1,4 +1,4 @@
-public class If0 extends Statement {
+public class If0 implements Statement {
   Expression condition;
   Block thenBlock;
   Block elseBlock;

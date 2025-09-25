@@ -9,9 +9,17 @@ public class xcsk {
       System.out.print("\"parser error\"");
       System.exit(1);
     }
-    CSKState csk = load(AST);
-    while (!csk.isFinal() && !(csk.control instanceof ErrorNode)){
+
+    // limit for while loop
+    Integer tickCount = Integer.MAX_VALUE;
+    CSKState csk = load((ProgramNode) AST);
+    while (!csk.isFinal() && !(csk.control instanceof ErrorNode && tickCount >= 0)) {
       csk = transition(csk);
+      tickCount--;
+    }
+    if (tickCount == 0) {
+      System.out.print("\"parser error\"");
+      System.exit(1);
     }
     unload(csk);
   }
@@ -25,14 +33,12 @@ public class xcsk {
         return csk;
       }
 
-
       // search ends with rhs of assignment
       Statement statement = csk.statements.get(0);
-      if (statement instanceof Assignment assignment) {
+      if (statement instanceof AssignmentNode assignment) {
         csk.control = assignment.rhs;
         return csk;
       }
-
 
       if (statement instanceof  While0 while0) {
         csk.control = while0.condition;
@@ -44,7 +50,7 @@ public class xcsk {
         return csk;
       }
 
-      if (statement instanceof Block block) {
+      if (statement instanceof BlockNode block) {
         csk.statements.remove(0);
         List<Statement> statements = new ArrayList<>(block.statements);
         statements.addAll(csk.statements);
@@ -56,12 +62,11 @@ public class xcsk {
       return csk;
     }
 
-
     if (csk.control instanceof GoodNumber goodNumber) {
       // value for right-hand side of assignment
-      if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof Assignment statement) {
+      if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof AssignmentNode statement) {
 
-        csk.storeVar(statement.lhs, (GoodNumber) csk.control);
+        csk.storeVar((VariableNode) statement.lhs, (GoodNumber) csk.control);
         csk.statements.remove(0);
         csk.control = new Search();
         return csk;
@@ -73,7 +78,7 @@ public class xcsk {
         csk.control = new Search();
         if(goodNumber.value == 0){ // true
           List<Statement> statements = new ArrayList<>();
-          statements.add(s.body);
+          statements.add((BlockNode) s.body);
           statements.addAll(csk.statements);
           csk.statements = statements;
         }else { // false
@@ -82,7 +87,7 @@ public class xcsk {
         return csk;
       }
 
-      // conditionals
+
       // if
       if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof If0 s) {
         csk.control = new Search();
@@ -104,8 +109,8 @@ public class xcsk {
 
     // expressions
     // Evaluate a variable (success/fail)
-    if (csk.control instanceof Variable) {
-      GoodNumber val = csk.evaluateVar((Variable) csk.control);
+    if (csk.control instanceof VariableNode) {
+      GoodNumber val = csk.evaluateVar((VariableNode) csk.control);
       csk.control = val;
       return csk;
     }
@@ -114,14 +119,14 @@ public class xcsk {
     // Evaluate an addition (success/fail)
     if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("+")) {
       BinaryOp op = (BinaryOp) csk.control;
-      csk.control = new GoodNumber(csk.evaluateVar(op.lhs).value + csk.evaluateVar(op.rhs).value);
+      csk.control = new GoodNumber(csk.evaluateVar((VariableNode) op.lhs).value + csk.evaluateVar((VariableNode) op.rhs).value);
     }
 
     // Evaluate a division (success/ fail div by 0/ fail)
     if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("/")) {
       BinaryOp op = (BinaryOp) csk.control;
-      if(csk.evaluateVar(op.rhs).value != 0){
-        csk.control = new GoodNumber(csk.evaluateVar(op.lhs).value / csk.evaluateVar(op.rhs).value);
+      if(csk.evaluateVar((VariableNode) op.rhs).value != 0){
+        csk.control = new GoodNumber(csk.evaluateVar((VariableNode) op.lhs).value / csk.evaluateVar((VariableNode) op.rhs).value);
       } else { // divide by zero
         System.out.print("\"run-time error\"");
         System.exit(1);
@@ -131,7 +136,7 @@ public class xcsk {
     // Evaluate a comparison
     if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("==")) {
       BinaryOp op = (BinaryOp) csk.control;
-      if(csk.evaluateVar(op.lhs).value == csk.evaluateVar(op.rhs).value){
+      if(csk.evaluateVar((VariableNode) op.lhs).value == csk.evaluateVar((VariableNode) op.rhs).value){
         csk.control = new GoodNumber(0);
       } else {
         csk.control = new GoodNumber(1);
@@ -143,7 +148,7 @@ public class xcsk {
   }
 
 
-  public static CSKState load(Program AST){
+  public static CSKState load(ProgramNode AST){
     return new CSKState(AST);
   }
 

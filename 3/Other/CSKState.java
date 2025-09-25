@@ -1,16 +1,15 @@
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class CSKState {
   public ASTNode control = new Search();
-  public Map<Variable, GoodNumber> store = new HashMap<Variable, GoodNumber>();
+  public Map<VariableNode, GoodNumber> store = new HashMap<VariableNode, GoodNumber>();
   public List<Statement> statements;
   public Expression finalExpression;
 
   public CSKState() {}
-  public CSKState(Program k) {
+  public CSKState(ProgramNode k) {
     if (k != null) {
       this.statements = k.statements;
       this.finalExpression = k.finalExpression;
@@ -19,7 +18,7 @@ public class CSKState {
     }
   }
 
-  public GoodNumber evaluateVar(Variable var) {
+  public GoodNumber evaluateVar(VariableNode var) {
     if (store.containsKey(var)) {
       return store.get(var);
     } else {
@@ -28,8 +27,8 @@ public class CSKState {
     return null;
   }
 
-  public void storeVar(Variable var, GoodNumber val) {
-    store.put(var, val);
+  public void storeVar(VariableNode var, GoodNumber val) {
+    store.put((VariableNode) var, val);
   }
 
   public boolean isFinal(){
