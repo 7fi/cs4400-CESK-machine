@@ -1,0 +1,11 @@
+Tests Passed: 161/176
+Tests from the following groups failed:
+'(("24" "wise-owls" "1 failed")
+  ("21" "strong-bears" "1 failed")
+  ("20" "sly-raccoons" "1 failed")
+  ("18" "silent-panthers" "3 failed")
+  ("15" "rapid-jaguars" "1 failed")
+  ("12" "lucky-crickets" "2 failed")
+  ("9" "fierce-cobras" "1 failed")
+  ("7" "electric-eels" "3 failed")
+  ("5" "cunning-wolves" "2 failed"))

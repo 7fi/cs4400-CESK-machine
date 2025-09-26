@@ -1,0 +1,7 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./3/xcsk)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-out.ss))
+((passed 2) (total 2) (partial-score 2))

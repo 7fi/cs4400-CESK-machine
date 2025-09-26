@@ -1,0 +1,93 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./3/xcsk)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((fibOne = 0.0)
+   (fibTwo = 1.0)
+   (counter = 0.0)
+   (increment = 1.0)
+   (max = 30.0)
+   (conditional = 0.0)
+   (while0
+    conditional
+    (block
+     (temp = fibTwo)
+     (fibTwo = (fibOne + fibTwo))
+     (fibOne = temp)
+     (counter = (counter + increment))
+     (if0 (max == counter) (conditional = 1.0) (conditional = 0.0))))
+   fibOne))
+(*** expected)
+'(832040.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((a = 1000.0) (b = 1000.0) (c = 3.0) (d = (a + b)) d))
+(*** expected)
+'(2000.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((base = 3.0)
+   (power = 10.0)
+   (increment = 1.0)
+   (outerCounter = 0.0)
+   (outerCondition = 0.0)
+   (solution = 1.0)
+   (while0
+    outerCondition
+    (block
+     (if0
+      (outerCounter == power)
+      (outerCondition = 1.0)
+      (block
+       (innerCounter = 0.0)
+       (innerCondition = 0.0)
+       (tempSolution = 0.0)
+       (while0
+        innerCondition
+        (if0
+         (innerCounter == base)
+         (innerCondition = 1.0)
+         (block
+          (tempSolution = (tempSolution + solution))
+          (innerCounter = (innerCounter + increment)))))
+       (solution = tempSolution)
+       (outerCounter = (outerCounter + increment))))))
+   solution))
+(*** expected)
+'(59049.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error")))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/3/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/3/???/Tests/8-out.ss))
+((passed 7) (total 10) (partial-score 7))
