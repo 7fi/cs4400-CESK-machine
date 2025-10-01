@@ -15,4 +15,12 @@ public class VariableNode implements Variable {
   public int hashCode() {
     return this.name.hashCode();
   }
+
+  public boolean isValid(Environment env) {
+//    if(!env.containsVariable(this)){
+//      System.err.println(env.variables);
+//      System.err.println(this.toString());
+//    }
+    return env.containsVariable(this);
+  }
 }

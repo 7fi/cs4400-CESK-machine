@@ -109,34 +109,9 @@ public class xcsk {
       return csk;
     }
 
-
-    // Evaluate an addition (success/fail)
-    if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("+")) {
-      BinaryOp op = (BinaryOp) csk.control;
-      csk.control = new GoodNumber(csk.evaluateVar((VariableNode) op.lhs).value + csk.evaluateVar((VariableNode) op.rhs).value);
+    if (csk.control instanceof BinaryOp op) {
+      csk.control = op.evaluate(csk);
     }
-
-    // Evaluate a division (success/ fail div by 0/ fail)
-    if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("/")) {
-      BinaryOp op = (BinaryOp) csk.control;
-      if(csk.evaluateVar((VariableNode) op.rhs).value != 0){
-        csk.control = new GoodNumber(csk.evaluateVar((VariableNode) op.lhs).value / csk.evaluateVar((VariableNode) op.rhs).value);
-      } else { // divide by zero
-        System.out.print("\"run-time error\"");
-        System.exit(1);
-      }
-    }
-
-    // Evaluate a comparison
-    if (csk.control instanceof BinaryOp && ((BinaryOp) csk.control).operator.equals("==")) {
-      BinaryOp op = (BinaryOp) csk.control;
-      if(csk.evaluateVar((VariableNode) op.lhs).value == csk.evaluateVar((VariableNode) op.rhs).value){
-        csk.control = new GoodNumber(0);
-      } else {
-        csk.control = new GoodNumber(1);
-      }
-    }
-
 
     return csk;
   }

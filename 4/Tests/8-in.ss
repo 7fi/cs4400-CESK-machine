@@ -1,5 +1,5 @@
-((x = 0.0)
- (y = 1.0)
+((def x 0.0)
+ (def y 1.0)
  (while0 x
-         (block (x = (x + y))))
+   (block (x = (x + y))))
  x)

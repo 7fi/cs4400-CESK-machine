@@ -1,1 +1,1 @@
-"parser error"
+1000.0

@@ -5,4 +5,8 @@ public class AssignmentNode implements Assignment {
     this.lhs = lhs;
     this.rhs = rhs;
   }
+
+  public boolean isValid(Environment env) {
+    return lhs.isValid(env) && rhs.isValid(env);
+  }
 }

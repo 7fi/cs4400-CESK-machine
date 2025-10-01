@@ -2,7 +2,7 @@ public class Main {
   public static void main(String[] args) {
     Program AST = xparse.parse();
 
-    boolean programIsValid = validityChecker.ASTisValid(AST);
+    boolean programIsValid = AST.isValid(new Environment());
     if (programIsValid) {
       System.out.print("\"belongs\"");
     } else {

@@ -5,4 +5,8 @@ public class While0 implements Statement {
     this.condition = cond;
     this.body = body;
   }
+
+  public boolean isValid(Environment env) {
+    return this.condition.isValid(env) && this.body.isValid(env);
+  }
 }

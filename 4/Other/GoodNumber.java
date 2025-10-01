@@ -14,4 +14,8 @@ public class GoodNumber implements Expression {
   public String  toString() {
     return Double.toString(value);
   }
+
+  public boolean isValid(Environment env) {
+    return true;
+  }
 }

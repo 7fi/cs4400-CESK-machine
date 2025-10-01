@@ -1,11 +1,42 @@
 import java.util.List;
 
 public class ProgramNode implements Program {
+  List<Declaration> declarations;
   List<Statement> statements;
   Expression finalExpression;
 
-  ProgramNode(List<Statement> statements, Expression finalExpression) {
+  ProgramNode(List<Declaration> declarations,List<Statement> statements, Expression finalExpression) {
+    this.declarations = declarations;
     this.statements = statements;
     this.finalExpression = finalExpression;
+  }
+
+  public boolean isValid(Environment env) {
+
+    Environment newEnv = env;
+  // def x 1000 def y (x+x)
+    for (Declaration dec : declarations) {
+      if(!dec.isValid(newEnv)){
+        return false;
+      }
+      newEnv = new Environment(newEnv, List.of(dec));
+    }
+  // good ordering
+    // ((def x 1.0)
+    //  (def y x)
+    //  y)
+    // bad ordering
+    // ((def y x)
+    //  (def x 1.0)
+    //  y)
+
+    for (Statement stmt : statements) {
+      if(!stmt.isValid(newEnv)){
+        return false;
+      }
+    }
+
+
+    return this.finalExpression.isValid(newEnv);
   }
 }
