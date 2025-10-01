@@ -25,9 +25,9 @@ public class xparse {
       if (!errors.isEmpty()) {
         System.out.print("\"parser error\"");
 
-        for (ErrorNode error : errors) {
-          System.err.println(error);
-        }
+//        for (ErrorNode error : errors) {
+//          System.err.println(error);
+//        }
 
         System.exit(1);
       }
@@ -66,7 +66,7 @@ public class xparse {
 
     List<Declaration> declarations = getDeclarations(0,list);
     List<Statement> statements = getProgramStatements(declarations.size(), list);
-    Expression finalExpr = parseExpression(list.getLast());
+    Expression finalExpr = parseExpression(list.get(list.size()-1));
     return new ProgramNode(declarations,statements, finalExpr);
   }
 
@@ -161,7 +161,7 @@ public class xparse {
     ExprList list = (ExprList) expr;
 
     // Case 1: (block Declerations^* Statement+)
-    if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
+    if (list.size() >= 2 && list.get(0) instanceof Atom && "block".equals(list.get(0).toString())) {
       List<Declaration> declarations = getDeclarations(1, list);
 
       List<Statement> stmts = new ArrayList<>();
