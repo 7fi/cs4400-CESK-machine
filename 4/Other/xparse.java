@@ -80,7 +80,7 @@ public class xparse {
         break;
       }
 
-      if(!isAtom(innerList.getFirst(), "def")){
+      if(!isAtom(innerList.get(0), "def")){
         break;
       }
       declarations.add(parseDeclaration(list.get(i)));
