@@ -3,7 +3,7 @@ public class CompareOp extends BinaryOp {
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CSKState csk) {
+  public GoodNumber evaluate(CESKState csk) {
     if(csk.evaluateVar((VariableNode) this.lhs).value == csk.evaluateVar((VariableNode) this.rhs).value){
       return new GoodNumber(0);
     } else {

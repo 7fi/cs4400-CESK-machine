@@ -4,7 +4,7 @@ public class AddOp extends BinaryOp{
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CSKState csk) {
+  public GoodNumber evaluate(CESKState csk) {
 
     return new GoodNumber(csk.evaluateVar((VariableNode) this.lhs).value + csk.evaluateVar((VariableNode) this.rhs).value);
 

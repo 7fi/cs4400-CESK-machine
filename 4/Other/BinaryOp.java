@@ -11,5 +11,5 @@ public abstract class BinaryOp implements Expression {
   }
 
 
-  public abstract GoodNumber evaluate(CSKState csk);
+  public abstract GoodNumber evaluate(CESKState csk);
 }

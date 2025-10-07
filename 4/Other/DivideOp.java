@@ -3,7 +3,7 @@ public class DivideOp extends BinaryOp {
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CSKState csk) {
+  public GoodNumber evaluate(CESKState csk) {
 
     if(csk.evaluateVar((VariableNode) this.rhs).value != 0){
       return new GoodNumber(csk.evaluateVar((VariableNode) this.lhs).value
