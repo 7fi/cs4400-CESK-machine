@@ -10,6 +10,11 @@ public class ProgramNode implements Program {
     this.statements = statements;
     this.finalExpression = finalExpression;
   }
+  @Override
+  public ASTNode deepCopy() {
+    // not actually a true copy
+    return new ProgramNode(this.declarations, this.statements, this.finalExpression);
+  }
 
   public boolean isValid(Environment env) {
 

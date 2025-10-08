@@ -13,7 +13,17 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   }
 
   @Override
+  public ASTNode deepCopy() {
+    return new ErrorNode(this.message, this.source);
+  }
+
+  @Override
   public String toString() {
     return "ErrorNode(" + message + " at " + source + ")";
+  }
+
+  @Override
+  public CESKState transition(CESKState state, GoodNumber goodNumber) {
+    return null;
   }
 }

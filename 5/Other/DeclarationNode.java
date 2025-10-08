@@ -11,4 +11,17 @@ public class DeclarationNode implements Declaration {
     return this.expression.isValid(env);
   }
 
+  @Override
+  public ASTNode deepCopy() {
+    return new DeclarationNode((Variable) variable.deepCopy(), (Expression) expression.deepCopy());
+  }
+
+  @Override
+  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+    Location envLocation = cesk.getEnvironment().put((VariableNode) this.variable);
+    cesk.store.put(envLocation, goodNumber);
+    cesk.control = new Search();
+    cesk.getCurrentClosure().declarations.remove(0);
+    return cesk;
+  }
 }

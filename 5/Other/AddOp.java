@@ -9,4 +9,9 @@ public class AddOp extends BinaryOp{
     return new GoodNumber(csk.evaluateVar((VariableNode) this.lhs).value + csk.evaluateVar((VariableNode) this.rhs).value);
 
   }
+
+  @Override
+  public ASTNode deepCopy() {
+    return new AddOp((Variable) this.lhs.deepCopy(), (Variable) this.rhs.deepCopy());
+  }
 }

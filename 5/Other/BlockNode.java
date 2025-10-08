@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -25,5 +26,23 @@ public class BlockNode implements Block {
       }
     }
     return true;
+  }
+
+  @Override
+  public ASTNode deepCopy() {
+    List<Declaration> decCopies = new ArrayList<>(declarations.size());
+    List<Statement> stmtCopies = new ArrayList<>(statements.size());
+    for (Declaration dec : declarations) {
+      decCopies.add((Declaration) dec.deepCopy());
+    }
+    for (Statement stmt : statements) {
+      stmtCopies.add((Statement) stmt.deepCopy());
+    }
+    return new BlockNode(decCopies, stmtCopies);
+  }
+
+  @Override
+  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+    return cesk;
   }
 }

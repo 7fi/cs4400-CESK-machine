@@ -20,4 +20,9 @@ public class VariableNode implements Variable {
 //    }
     return env.containsVariable(this);
   }
+
+  @Override
+  public ASTNode deepCopy() {
+    return new VariableNode(this.name);
+  }
 }

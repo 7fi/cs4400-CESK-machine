@@ -5,7 +5,7 @@ import java.util.Stack;
 
 public class CESKState {
   public ASTNode control = new Search();
-  public Environment environment = new Environment();
+//   public Environment environment = new Environment();
 
   // store (only 1 of)
 // mapping <locations, expression>
@@ -20,31 +20,37 @@ public class CESKState {
 
   public CESKState() {}
   public CESKState(ProgramNode k) {
-    if (k != null) {
-      // needs to make a stack of closures
-      this.kontinuation.push(new Closure(k, environment));
-    } else {
-      this.runtimeError();
-    }
+    this.kontinuation.push(new Closure(k, new Environment()));
   }
 
-  //TODO potentially need to revert back to runtime error maybe not
   public GoodNumber evaluateVar(VariableNode var) {
-    return store.get(environment.get(var));
+    Location loc = this.getEnvironment().get(var);
 
+//    System.err.println("Getting variable: " + var.name + " at location: " + loc + " With value" + store.get(loc).toString());
+//    System.err.println("Printing Store:");
+//    for (Map.Entry<Location, GoodNumber> pair : store.entrySet()) {
+//    System.err.println(pair.getKey().toString() + ", " + pair.getValue().toString());
+//    }
+
+    return store.get(loc);
   }
 
   public void storeVar(VariableNode var, GoodNumber val) {
-    store.put(environment.get(var), val);
+    Location loc = this.getEnvironment().get(var);
+    store.put(loc, val);
   }
 
   public boolean isFinal(){
-    return control instanceof GoodNumber && kontinuation.isEmpty();
+    return control instanceof GoodNumber && this.kontinuation.isEmpty();
   }
 
-
-  public void runtimeError(){
-    System.out.print("\"run-time error\"");
-    System.exit(1);
+  public Closure getCurrentClosure(){
+//    System.err.println(kontinuation.size());
+    return kontinuation.peek();
   }
+
+  public Environment getEnvironment(){
+    return getCurrentClosure().environment;
+  }
+
 }

@@ -10,7 +10,7 @@ public class Environment {
   public Environment() {}
 
   public Environment(Environment parent, List<Variable> vars) {
-// x loc 1 val 2
+    // x loc 1 val 2
     // def x 3.0
     variables.putAll(parent.variables);
     // ALWAYS A NEW VARAIBLE ALWAYS OVERWRITE LOCATION
@@ -25,5 +25,11 @@ public class Environment {
 
   public Location get(VariableNode var) {
     return variables.get(var);
+  }
+
+  public Location put(VariableNode var) {
+    Location loc = new Location();
+    variables.put(var, loc);
+    return loc;
   }
 }

@@ -4,13 +4,11 @@ public class Main {
 
     boolean programIsValid = AST.isValid(new Environment());
     if (programIsValid) {
-      System.out.print("\"belongs\"");
+      CESKState csk = xcesk.load((ProgramNode) AST);
+      xcesk.runCSK(csk);
+      xcesk.unload(csk);
     } else {
       System.out.print("\"undeclared variable error\"");
     }
-
-//    CSKState csk = xcsk.load((ProgramNode) AST);
-//    xcsk.runCSK(csk);
-//    xcsk.unload(csk);
   }
 }

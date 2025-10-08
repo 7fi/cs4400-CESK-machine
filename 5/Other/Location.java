@@ -14,6 +14,14 @@ public class Location {
   public String toString() {
     return "Location{" + "number=" + number + '}';
   }
+
+  @Override
+  public boolean equals(Object o) {
+    if(o instanceof Location) {
+      return number == ((Location)o).number;
+    }
+    return false;
+  }
 }
 
 

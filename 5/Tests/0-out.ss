@@ -1,1 +1,1 @@
-"undeclared variable error"
+5.0

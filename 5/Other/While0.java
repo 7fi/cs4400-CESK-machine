@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 public class While0 implements Statement {
   public Expression condition;
   public Block body;
@@ -8,5 +11,26 @@ public class While0 implements Statement {
 
   public boolean isValid(Environment env) {
     return this.condition.isValid(env) && this.body.isValid(env);
+  }
+
+  @Override
+  public ASTNode deepCopy() {
+
+    return new While0((Expression) this.condition.deepCopy(),(Block) body.deepCopy());
+  }
+
+  @Override
+  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+    cesk.control = new Search();
+    if (Double.compare(goodNumber.value, 0.0) == 0){ // true
+      // Add block to front of list
+      List<Statement> statements = new ArrayList<>();
+      statements.add((Block) this.body.deepCopy());
+      statements.addAll(cesk.getCurrentClosure().statements);
+      cesk.getCurrentClosure().statements = statements;
+    } else { // false
+      cesk.getCurrentClosure().statements.remove(0);
+    }
+    return cesk;
   }
 }

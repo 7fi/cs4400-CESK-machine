@@ -1,1 +1,7 @@
-((t = 0.0) (if0 t (block (u = (v + t))) (block (u = t))) u)
+((def x 1.0) (def y 1.0)
+    (if0 (y == x)
+            (block  (def x 2.0)
+                    (y = 3.0)
+                    (x = (x + y)))
+            (x = x))
+    x)

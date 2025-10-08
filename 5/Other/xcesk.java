@@ -1,128 +1,115 @@
 import java.util.ArrayList;
-import java.util.List;
 
 public class xcesk {
 
-  public static CESKState runCSK(CESKState csk){
+  public static CESKState runCSK(CESKState cesk){
     // limit for while loop
-    Integer tickCount = Integer.MAX_VALUE;
-
-    while (!csk.isFinal() && !(csk.control instanceof ErrorNode && tickCount >= 0)) {
-      csk = xcesk.transition(csk);
+    //Integer tickCount = Integer.MAX_VALUE;
+    Integer tickCount = 5000;
+    while (!cesk.isFinal() && tickCount > 0) {
+      cesk = xcesk.transition(cesk);
       tickCount--;
     }
     if (tickCount == 0) {
-      System.out.print("\"parser error\"");
+      System.out.print("\"run-time out of ticks error\"");
       System.exit(1);
     }
-    return csk;
+    return cesk;
   }
 
-  public static CESKState transition(CESKState csk){
-    // assignment statements
-    if (csk.control instanceof Search){
-      // search ends with a return expression
-      if(csk.kontinuation.isEmpty()){
-        csk.control = csk.finalExpression;
-        return csk;
-      }
-
-      // search ends with rhs of assignment
-      Statement statement = csk.kontinuation.peek().ast.statments.get(0);
-      if (statement instanceof AssignmentNode assignment) {
-        csk.control = assignment.rhs;
-        return csk;
-      }
-
-      if (statement instanceof  While0 while0) {
-        csk.control = while0.condition;
-        return csk;
-      }
-
-      if (statement instanceof If0 if0) {
-        csk.control = if0.condition;
-        return csk;
-      }
-
-      if (statement instanceof BlockNode block) {
-        csk.statements.remove(0);
-        List<Statement> statements = new ArrayList<>(block.statements);
-        statements.addAll(csk.statements);
-        csk.statements = statements;
-        return csk;
-      }
-
-      csk.runtimeError();
-      return csk;
+  public static CESKState transition(CESKState cesk){
+    if (cesk.control instanceof Search){
+      return transitionSearchInControl(cesk);
+    } else if (cesk.control instanceof GoodNumber) {
+      return transitionNumberInControl(cesk);
+    } else if (cesk.control instanceof VariableNode variable) {
+      cesk.control = cesk.evaluateVar(variable);
+    } else if (cesk.control instanceof BinaryOp op) {
+      cesk.control = op.evaluate(cesk);
     }
 
-    if (csk.control instanceof GoodNumber goodNumber) {
-      // value for right-hand side of assignment
-      if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof AssignmentNode statement) {
-
-        csk.storeVar((VariableNode) statement.lhs, (GoodNumber) csk.control);
-        csk.statements.remove(0);
-        csk.control = new Search();
-        return csk;
-      }
-
-      // decide whether to run while loop (positive/negative)
-      // while
-      if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof While0 s) {
-        csk.control = new Search();
-        if(goodNumber.value == 0){ // true
-          List<Statement> statements = new ArrayList<>();
-          statements.add((BlockNode) s.body);
-          statements.addAll(csk.statements);
-          csk.statements = statements;
-        }else { // false
-          csk.statements.remove(0);
-        }
-        return csk;
-      }
-
-
-      // if
-      if (!csk.statements.isEmpty() && csk.statements.get(0) instanceof If0 s) {
-        csk.control = new Search();
-        List<Statement> statements = new ArrayList<>();
-        csk.statements.remove(0); // remove if branch
-
-        if(goodNumber.value == 0){ // true
-          statements.add(s.thenBlock);
-        }else { // false
-          statements.add(s.elseBlock);
-        }
-        statements.addAll(csk.statements);
-        csk.statements = statements;
-        return csk;
-      }
-
-
-    }
-
-    // expressions
-    // Evaluate a variable (success/fail)
-    if (csk.control instanceof VariableNode) {
-      GoodNumber val = csk.evaluateVar((VariableNode) csk.control);
-      csk.control = val;
-      return csk;
-    }
-
-    if (csk.control instanceof BinaryOp op) {
-      csk.control = op.evaluate(csk);
-    }
-
-    return csk;
+    return cesk;
   }
 
+  // search dagger in control
+  private static CESKState transitionSearchInControl(CESKState cesk){
+    // search ends with a return expression
+    if(cesk.kontinuation.isEmpty()){
+      cesk.control = cesk.getCurrentClosure().finalExpression;
+      return cesk;
+    }
+
+    //
+    if(!closeureDeclerationsAreMt(cesk)){
+      cesk.control = ((DeclarationNode) cesk.getCurrentClosure().declarations.get(0)).expression;
+      return cesk;
+    }
+
+    if(closureStatementsAreMt(cesk)){
+      // Exhausted nested block
+      if(cesk.getCurrentClosure().finalExpression == null){
+        cesk.kontinuation.pop();
+      } else {
+        cesk.control = cesk.getCurrentClosure().finalExpression;
+      }
+      return cesk;
+    }
+
+    Statement currentStatement = cesk.getCurrentClosure().statements.get(0);
+    if (currentStatement instanceof AssignmentNode assignment) {
+      cesk.control = assignment.rhs;
+    } else if (currentStatement instanceof DeclarationNode declaration) {
+      cesk.control = declaration.expression;
+    } else if (currentStatement instanceof  While0 while0) {
+      cesk.control = while0.condition;
+    } else if (currentStatement instanceof If0 if0) {
+      cesk.control = if0.condition;
+    } else if (currentStatement instanceof BlockNode block) {
+      cesk.getCurrentClosure().statements.remove(0);
+      cesk.kontinuation.push(new Closure(block, new Environment(cesk.getEnvironment(), new ArrayList<>() )));
+    }
+    return cesk;
+
+  };
+
+  private static CESKState transitionNumberInControl(CESKState cesk){
+    if (closureStatementsAreMt(cesk)
+    && closeureDeclerationsAreMt(cesk)
+    && cesk.getCurrentClosure().finalExpression != null){
+      // This should only be possible in the final state
+      cesk.kontinuation.pop();
+      return cesk;
+    }
+
+    GoodNumber goodNumber = (GoodNumber) cesk.control;
+    // DECLARATION LOGIC
+    if (!closeureDeclerationsAreMt(cesk)){
+      Location envLocation = cesk.getEnvironment().put((VariableNode) ((DeclarationNode)(cesk.getCurrentClosure().declarations.get(0))).variable);
+      cesk.store.put(envLocation, goodNumber);
+      cesk.control = new Search();
+      cesk.getCurrentClosure().declarations.remove(0);
+      return cesk;
+      //return cesk.getCurrentClosure().declarations.pop().transition(cesk, goodNumber);
+    }
+
+    // STATEMENT LOGIC
+    return cesk.getCurrentClosure().statements.get(0).transition(cesk, goodNumber);
+  }
+
+  private static boolean closureStatementsAreMt(CESKState cesk) {
+    return cesk.getCurrentClosure().statements.isEmpty();
+  }
+
+  private static boolean closeureDeclerationsAreMt(CESKState cesk) {
+    return  cesk.getCurrentClosure().declarations.isEmpty();
+  }
 
   public static CESKState load(ProgramNode AST){
     return new CESKState(AST);
   }
 
-  public static void unload(CESKState csk){
-    if(csk.isFinal() && csk.control instanceof GoodNumber g){
+  public static void unload(CESKState cesk){
+    if(cesk.isFinal() && cesk.control instanceof GoodNumber g){
       System.out.print(Double.toString(g.value));
     } else {
       System.out.print("\"run-time error\"");
