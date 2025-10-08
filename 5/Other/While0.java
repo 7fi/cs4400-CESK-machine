@@ -20,6 +20,11 @@ public class While0 implements Statement {
   }
 
   @Override
+  public void searchTransition(CESKState cesk) {
+    cesk.control = this.condition;
+  }
+
+  @Override
   public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
     cesk.control = new Search();
     if (Double.compare(goodNumber.value, 0.0) == 0){ // true

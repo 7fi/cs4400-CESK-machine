@@ -20,6 +20,11 @@ public class If0 implements Statement {
   }
 
   @Override
+  public void searchTransition(CESKState cesk) {
+    cesk.control = this.condition;
+  }
+
+  @Override
   public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
     cesk.control = new Search();
 

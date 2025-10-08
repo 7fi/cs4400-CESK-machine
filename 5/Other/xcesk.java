@@ -55,19 +55,8 @@ public class xcesk {
       return cesk;
     }
 
-    Statement currentStatement = cesk.getCurrentClosure().statements.get(0);
-    if (currentStatement instanceof AssignmentNode assignment) {
-      cesk.control = assignment.rhs;
-    } else if (currentStatement instanceof DeclarationNode declaration) {
-      cesk.control = declaration.expression;
-    } else if (currentStatement instanceof  While0 while0) {
-      cesk.control = while0.condition;
-    } else if (currentStatement instanceof If0 if0) {
-      cesk.control = if0.condition;
-    } else if (currentStatement instanceof BlockNode block) {
-      cesk.getCurrentClosure().statements.remove(0);
-      cesk.kontinuation.push(new Closure(block, new Environment(cesk.getEnvironment(), new ArrayList<>() )));
-    }
+    // Use dynamic dispatch
+    cesk.getCurrentClosure().statements.get(0).searchTransition(cesk);
     return cesk;
 
   };
@@ -84,12 +73,7 @@ public class xcesk {
     GoodNumber goodNumber = (GoodNumber) cesk.control;
     // DECLARATION LOGIC
     if (!closeureDeclerationsAreMt(cesk)){
-      Location envLocation = cesk.getEnvironment().put((VariableNode) ((DeclarationNode)(cesk.getCurrentClosure().declarations.get(0))).variable);
-      cesk.store.put(envLocation, goodNumber);
-      cesk.control = new Search();
-      cesk.getCurrentClosure().declarations.remove(0);
-      return cesk;
-      //return cesk.getCurrentClosure().declarations.pop().transition(cesk, goodNumber);
+      return cesk.getCurrentClosure().declarations.get(0).transition(cesk, goodNumber);
     }
 
     // STATEMENT LOGIC

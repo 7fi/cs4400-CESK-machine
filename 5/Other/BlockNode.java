@@ -42,6 +42,12 @@ public class BlockNode implements Block {
   }
 
   @Override
+  public void searchTransition(CESKState cesk) {
+    cesk.getCurrentClosure().statements.remove(0);
+    cesk.kontinuation.push(new Closure(this, new Environment(cesk.getEnvironment(), new ArrayList<>() )));
+  }
+
+  @Override
   public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
     return cesk;
   }

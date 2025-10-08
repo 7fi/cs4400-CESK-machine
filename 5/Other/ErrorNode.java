@@ -23,6 +23,11 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   }
 
   @Override
+  public void searchTransition(CESKState cesk) {
+
+  }
+
+  @Override
   public CESKState transition(CESKState state, GoodNumber goodNumber) {
     return null;
   }
