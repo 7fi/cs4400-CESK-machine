@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class xcesk {
 
   public static CESKState runCSK(CESKState cesk){
@@ -39,7 +37,6 @@ public class xcesk {
       return cesk;
     }
 
-    //
     if(!closeureDeclerationsAreMt(cesk)){
       cesk.control = ((DeclarationNode) cesk.getCurrentClosure().declarations.get(0)).expression;
       return cesk;
