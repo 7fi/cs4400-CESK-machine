@@ -1,4 +1,4 @@
-public class GoodNumber implements Expression {
+public class GoodNumber implements Expression, StepThrough {
   public double value;
   GoodNumber(double v) {
 //    boolean withinRange = v >= -1000.0 && v <= 1000.0;
@@ -23,4 +23,24 @@ public class GoodNumber implements Expression {
   public ASTNode deepCopy() {
     return new GoodNumber(this.value);
   }
+
+  @Override
+  public CESKState step(CESKState cesk) {
+      if (xcesk.closureStatementsAreMt(cesk)
+              && xcesk.closeureDeclerationsAreMt(cesk)
+              && cesk.getCurrentClosure().finalExpression != null){
+        // This should only be possible in the final state
+        cesk.kontinuation.pop();
+        return cesk;
+      }
+
+      GoodNumber goodNumber = (GoodNumber) cesk.control;
+      // DECLARATION LOGIC
+      if (!xcesk.closeureDeclerationsAreMt(cesk)){
+        return cesk.getCurrentClosure().declarations.get(0).transition(cesk, goodNumber);
+      }
+
+      // STATEMENT LOGIC
+      return cesk.getCurrentClosure().statements.get(0).transition(cesk, goodNumber);
+    }
 }

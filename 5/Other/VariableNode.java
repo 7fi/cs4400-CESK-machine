@@ -1,4 +1,4 @@
-public class VariableNode implements Variable {
+public class VariableNode implements Variable, StepThrough {
   String name;
   VariableNode(String n) { this.name = n; }
   public String toString() { return name; }
@@ -24,5 +24,11 @@ public class VariableNode implements Variable {
   @Override
   public ASTNode deepCopy() {
     return new VariableNode(this.name);
+  }
+
+  @Override
+  public CESKState step(CESKState cesk) {
+    cesk.control = cesk.evaluateVar(this);
+    return cesk;
   }
 }
