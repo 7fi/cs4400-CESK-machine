@@ -5,7 +5,7 @@ public class Main {
     boolean programIsValid = AST.isValid(new Environment());
     if (programIsValid) {
       CESKState csk = xcesk.load((ProgramNode) AST);
-      xcesk.runCSK(csk);
+      xcesk.runCESK(csk);
       xcesk.unload(csk);
     } else {
       System.out.print("\"undeclared variable error\"");

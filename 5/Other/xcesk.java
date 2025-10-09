@@ -1,9 +1,9 @@
 public class xcesk {
 
-  public static CESKState runCSK(CESKState cesk){
+  public static void runCESK(CESKState cesk){
     // limit for while loop
-    //Integer tickCount = Integer.MAX_VALUE;
-    Integer tickCount = 5000;
+    int tickCount = Integer.MAX_VALUE;
+
     while (!cesk.isFinal() && tickCount > 0) {
       cesk = xcesk.transition(cesk);
       tickCount--;
@@ -12,7 +12,6 @@ public class xcesk {
       System.out.print("\"run-time out of ticks error\"");
       System.exit(1);
     }
-    return cesk;
   }
 
   public static CESKState transition(CESKState cesk){
