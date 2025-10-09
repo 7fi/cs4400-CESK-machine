@@ -38,6 +38,7 @@ public class Search implements StepThrough, ASTNode {
     }
 
     // Use dynamic dispatch
+    // block, assignment, while0, if0
     cesk.getCurrentClosure().statements.get(0).searchTransition(cesk);
     return cesk;
 

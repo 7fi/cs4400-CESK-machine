@@ -15,7 +15,6 @@ public class While0 implements Statement {
 
   @Override
   public ASTNode deepCopy() {
-
     return new While0((Expression) this.condition.deepCopy(),(Block) body.deepCopy());
   }
 
