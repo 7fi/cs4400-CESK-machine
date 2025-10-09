@@ -47,8 +47,7 @@ public class xparse {
 
   private static LispParser constructParser(String str) {
     LispTokenizer tzr = new LispTokenizer(str);
-    LispParser parser = new LispParser(tzr);
-    return parser;
+    return new LispParser(tzr);
   }
 
   // Program ::= (Statement^* Expression)
@@ -65,8 +64,8 @@ public class xparse {
     }
 
     List<Declaration> declarations = getDeclarations(0,list);
-    List<Statement> statements = getProgramStatements(declarations.size(), list);
-    Expression finalExpr = parseExpression(list.get(list.size()-1));
+    List<Statement> statements = getStatements(declarations.size(), list.size() -1, list);
+    Expression finalExpr = parseExpression(list.getLast());
     return new ProgramNode(declarations,statements, finalExpr);
   }
 
@@ -80,19 +79,29 @@ public class xparse {
         break;
       }
 
-      if(!isAtom(innerList.get(0), "def")){
+      if(!isAtom(innerList.getFirst(), "def")){
         break;
       }
       declarations.add(parseDeclaration(list.get(i)));
     }
     return declarations;
   }
-
-// dec, dec dec, BAD  DEC (looks like statement), dec, dec statement
-
-  private static List<Statement> getProgramStatements(int startIndex, ExprList list) {
+/**
+ *
+ * endIndex := list.size() --> Statements || list.size() -1 --> program
+ *  Note to self:
+ *  case:
+ *    dec, dec dec, stmt1, dec, dec stmt2 --> BAD :(
+ *    dec dec dec dec stmt1 stmt1 --> good
+ *    will throw an error when we run parseStatement(Dec)
+ *    this is called once getdeclerations finds a stmt, so in the case of
+ *    ex: dec dec dec stmt1 dec stmt2
+ *    it will result in an error node HERE (not getdeclerations) sine we act as if
+ *    stmt1 is the starting point for our stmts, not stmt2
+ **/
+  private static List<Statement> getStatements(int startIndex, int endIndex, ExprList list) {
     List<Statement> statements = new ArrayList<>();
-    for (int i = startIndex; i < list.size() - 1; i++) {
+    for (int i = startIndex; i < endIndex; i++) {
       statements.add(parseStatement(list.get(i)));
     }
     return statements;
@@ -123,38 +132,26 @@ public class xparse {
     return new DeclarationNode(v,e);
   }
 
-
-  // Statement ::= (Variable = Expression)
-  //             | (if0 Expression Block Block)
-  //             | (while0 Expression Block)
   private static Statement parseStatement(Expr expr) {
-    if (!(expr instanceof ExprList list)) {
-      ErrorNode err = new ErrorNode("Statement must be list", expr);
-      errors.add(err);
-      return err;
-    }
+    return switch (expr) {
+      case ExprList list when list.size() == 3 && isAtom(list.get(0), "while0") ->
+              new While0(parseExpression(list.get(1)), parseBlock(list.get(2)));
 
-    if (list.size() == 3 && isAtom(list.get(0), "while0")) {
-      return new While0(parseExpression(list.get(1)), parseBlock(list.get(2)));
-    } else if (list.size() == 4 && isAtom(list.get(0), "if0")) {
-      return new If0(
-              parseExpression(list.get(1)),
-              parseBlock(list.get(2)),
-              parseBlock(list.get(3))
-      );
-    }
-    // assignment: (var = expr)
-    else if (list.size() == 3 && isAtom(list.get(1), "=")) {
-      Variable lhs = parseVariable(list.get(0));
-      Expression rhs = parseExpression(list.get(2));
-
-      return new AssignmentNode(lhs, rhs);
-
-    }
-    ErrorNode err = new ErrorNode("Invalid statement", expr);
-    errors.add(err);
-    return err;
+      case ExprList list when list.size() == 4 && isAtom(list.get(0), "if0") ->
+              new If0(parseExpression(list.get(1)),
+                      parseBlock(list.get(2)),
+                      parseBlock(list.get(3)));
+      case ExprList list when list.size() == 3 && isAtom(list.get(1), "=") ->
+        new AssignmentNode(parseVariable(list.get(0)), parseExpression(list.get(2)));
+      default -> {
+        ErrorNode err = new ErrorNode("Invalid statement", expr);
+        errors.add(err);
+        yield err;
+      }
+    };
   }
+
+
 
   // Block      ::= Statement
   //              | (block Decleration^* Statement^+)
@@ -168,13 +165,9 @@ public class xparse {
     ExprList list = (ExprList) expr;
 
     // Case 1: (block Declerations^* Statement+)
-    if (list.size() >= 2 && list.get(0) instanceof Atom && "block".equals(list.get(0).toString())) {
+    if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
       List<Declaration> declarations = getDeclarations(1, list);
-
-      List<Statement> stmts = new ArrayList<>();
-      for (int i = declarations.size() + 1; i < list.size(); i++) {
-        stmts.add(parseStatement(list.get(i)));
-      }
+      List<Statement> stmts = getStatements(declarations.size() + 1, list.size(),list);
       return new BlockNode(declarations,stmts);
     }
 
@@ -205,8 +198,8 @@ public class xparse {
     }
 
     if (expr instanceof ExprList list && list.size() == 3) {
-      if (list.get(1) instanceof Atom) {
-        String op = list.get(1).toString();
+      if (list.getFirst() instanceof Atom) {
+        String op = list.getFirst().toString();
         if (isOperation(op)) {
           Variable left = parseVariable(list.get(0));
           Variable right = parseVariable(list.get(2));
