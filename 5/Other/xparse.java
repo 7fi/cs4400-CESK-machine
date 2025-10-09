@@ -198,8 +198,8 @@ public class xparse {
     }
 
     if (expr instanceof ExprList list && list.size() == 3) {
-      if (list.getFirst() instanceof Atom) {
-        String op = list.getFirst().toString();
+      if (list.get(1) instanceof Atom) {
+        String op = list.get(1).toString();
         if (isOperation(op)) {
           Variable left = parseVariable(list.get(0));
           Variable right = parseVariable(list.get(2));
