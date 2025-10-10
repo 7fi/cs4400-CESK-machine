@@ -1,0 +1,2 @@
+Total Score: 225 / 220
++5 "bonus points for bugs found in other students' xcesk programs (Max 15)"

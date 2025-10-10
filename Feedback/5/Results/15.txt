@@ -1,0 +1,19 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./5/xcesk)
+(testing /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((def x 0.0) (x = 0.0) (x / x)))
+(*** expected)
+'("run-time error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error1")))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/4-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/5/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/5/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/5/???/Tests/1-out.ss))
+((passed 2) (total 3) (partial-score 2))
