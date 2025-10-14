@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProgramNode implements Program {
@@ -6,8 +7,8 @@ public class ProgramNode implements Program {
   Expression finalExpression;
 
   ProgramNode(List<Declaration> declarations,List<Statement> statements, Expression finalExpression) {
-    this.declarations = declarations;
-    this.statements = statements;
+    this.declarations = new ArrayList<>(declarations);
+    this.statements =  new ArrayList<>(statements);
     this.finalExpression = finalExpression;
   }
   @Override

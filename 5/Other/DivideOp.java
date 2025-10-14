@@ -6,8 +6,13 @@ public class DivideOp extends BinaryOp {
   public GoodNumber evaluate(CESKState csk) {
 
     if(csk.evaluateVar((VariableNode) this.rhs).value != 0){
-      return new GoodNumber(csk.evaluateVar((VariableNode) this.lhs).value
-              / csk.evaluateVar((VariableNode) this.rhs).value);
+      double lhs = csk.evaluateVar((VariableNode) this.lhs).value;
+     // System.err.println(lhs);
+      double rhs = csk.evaluateVar((VariableNode) this.rhs).value;
+      // System.err.println(rhs);
+      double ans = lhs / rhs;
+
+      return new GoodNumber(ans);
     } else { // divide by zero
       System.out.print("\"run-time error1\"");
       System.exit(1);

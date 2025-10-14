@@ -174,7 +174,7 @@ public class xparse {
     // Case 2: A single statement
     Statement single = parseStatement(expr);
     if (!(single instanceof ErrorNode)) {
-      return new BlockNode(List.of(), List.of(single));
+      return new BlockNode(new ArrayList<>(), new ArrayList<>(List.of(single)));
     }
 
     // Case 3: Invalid block

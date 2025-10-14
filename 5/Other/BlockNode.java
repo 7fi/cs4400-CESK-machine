@@ -6,8 +6,8 @@ public class BlockNode implements Block {
   List<Declaration> declarations;
   List<Statement> statements;
   BlockNode(List<Declaration> declarations,List<Statement> stmts) {
-    this.declarations = declarations;
-    this.statements = stmts;
+    this.declarations =  new ArrayList<>(declarations);
+    this.statements = new ArrayList<>(stmts);
   }
 
   public boolean isValid(Environment env) {
