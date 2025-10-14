@@ -14,7 +14,7 @@ public class DivideOp extends BinaryOp {
 
       return new GoodNumber(ans);
     } else { // divide by zero
-      System.out.print("\"run-time error1\"");
+      System.out.print("\"run-time error\"");
       System.exit(1);
       return null;
     }
