@@ -13,8 +13,12 @@ public class MethodCall implements Expression  {
     this.variables = new ArrayList<>(variables);
   }
   @Override
-  public boolean isValid(Environment env) {
-    return false;
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+    // Don't validate method name at this point because it is undecidable
+    for(Variable variable: variables){
+      variable.validate(env, vr);
+    }
   }
 
   @Override

@@ -1,4 +1,6 @@
+import java.util.Optional;
+
 public interface ASTNode {
-  boolean isValid(Environment env);
+  void validate(Environment env, ValidationResult vr);
   ASTNode deepCopy();
 }

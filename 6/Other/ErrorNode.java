@@ -8,9 +8,8 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   ErrorNode(String msg, Expr src) {
     this.message = msg; this.source = src;
   }
-  public boolean isValid(Environment env) {
-    // should never happen
-    return true;
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
   }
 
   @Override

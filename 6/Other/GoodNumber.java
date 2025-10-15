@@ -15,8 +15,9 @@ public class GoodNumber implements Expression, StepThrough {
     return Double.toString(value);
   }
 
-  public boolean isValid(Environment env) {
-    return true;
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+
   }
 
   @Override

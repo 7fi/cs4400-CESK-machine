@@ -15,8 +15,15 @@ public class ClassConstructor implements Expression {
     return null;
   }
 
+  //  (new ClassName (Variable^*))
   @Override
-  public boolean isValid(Environment env) {
-    return false;
+  public void validate(Environment env, ValidationResult vr) {
+    if(!env.classNames.contains(this.className)){
+      vr.add("\"undeclared variable error\"");
+    }
+
+    for(Variable variable: variables){
+      variable.validate(env, vr);
+    }
   }
 }

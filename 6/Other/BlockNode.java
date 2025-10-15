@@ -10,22 +10,18 @@ public class BlockNode implements Block {
     this.statements = new ArrayList<>(stmts);
   }
 
-  public boolean isValid(Environment env) {
-    Environment newEnv = env;
+  public void validate(Environment env, ValidationResult vr) {
+    Environment newEnv = new Environment(env);
 
     for (Declaration dec : declarations) {
-      if (!dec.isValid(newEnv)) {
-        return false;
-      }
-      newEnv = new Environment(newEnv, List.of(((DeclarationNode) dec).variable));
+      dec.validate(newEnv, vr);
+
+      newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
     }
 
     for (Statement stmt : statements) {
-      if (!stmt.isValid(newEnv)) {
-        return false;
-      }
+      stmt.validate(newEnv, vr);
     }
-    return true;
   }
 
   @Override
@@ -44,7 +40,7 @@ public class BlockNode implements Block {
   @Override
   public void searchTransition(CESKState cesk) {
     cesk.getCurrentClosure().statements.remove(0);
-    cesk.kontinuation.push(new Closure(this, new Environment(cesk.getEnvironment(), new ArrayList<>() )));
+    cesk.kontinuation.push(new Closure(this, new Environment(cesk.getEnvironment())));
   }
 
   @Override

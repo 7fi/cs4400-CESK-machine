@@ -8,8 +8,8 @@ public class AccessField implements Expression{
   }
 
   @Override
-  public boolean isValid(Environment env) {
-    return false;
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
   }
 
   @Override

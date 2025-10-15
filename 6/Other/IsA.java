@@ -8,8 +8,11 @@ public class IsA implements Expression{
   }
 
   @Override
-  public boolean isValid(Environment env) {
-    return false;
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+    if (!env.classNames.contains(this.className)) {
+      vr.add("\"undeclared variable error\"");
+    }
   }
 
   @Override

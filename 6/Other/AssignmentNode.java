@@ -11,8 +11,10 @@ public class AssignmentNode implements Assignment {
     return new AssignmentNode((Variable) lhs.deepCopy(), (Expression) rhs.deepCopy());
   }
 
-  public boolean isValid(Environment env) {
-    return lhs.isValid(env) && rhs.isValid(env);
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+    rhs.validate(env, vr);
   }
 
   @Override

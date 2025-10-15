@@ -1,7 +1,7 @@
 public class Search implements StepThrough, ASTNode {
 
-  public boolean isValid(Environment env) {
-    return false;
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
   }
 
   @Override

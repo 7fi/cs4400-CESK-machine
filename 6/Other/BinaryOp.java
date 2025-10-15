@@ -7,8 +7,9 @@ public abstract class BinaryOp implements Expression, StepThrough {
   }
 
   @Override
-  public boolean isValid(Environment env) {
-    return lhs.isValid(env) && rhs.isValid(env);
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+    rhs.validate(env, vr);
   }
 
   public CESKState step(CESKState cesk) {

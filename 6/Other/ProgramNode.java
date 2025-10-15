@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ProgramNode implements Program {
 
@@ -21,15 +22,20 @@ public class ProgramNode implements Program {
     return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
   }
 
-  public boolean isValid(Environment env) {
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
 
-    Environment newEnv = env;
+    Environment newEnv = new Environment(env);
   // def x 1000 def y (x+x)
+
+    for (Class ourClass : classes){
+      ourClass.validate(newEnv, vr);
+      newEnv.classNames.add(((ClassNode) ourClass).className);
+    }
+
     for (Declaration dec : declarations) {
-      if(!dec.isValid(newEnv)){
-        return false;
-      }
-      newEnv = new Environment(newEnv, List.of(((DeclarationNode) dec).variable));
+        dec.validate(newEnv, vr);
+      newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
     }
   // good ordering
     // ((def x 1.0)
@@ -41,12 +47,10 @@ public class ProgramNode implements Program {
     //  y)
 
     for (Statement stmt : statements) {
-      if(!stmt.isValid(newEnv)){
-        return false;
-      }
+      stmt.validate(newEnv, vr);
     }
 
 
-    return this.finalExpression.isValid(newEnv);
+    this.finalExpression.validate(newEnv, vr);
   }
 }

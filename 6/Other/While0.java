@@ -9,8 +9,10 @@ public class While0 implements Statement {
     this.body = body;
   }
 
-  public boolean isValid(Environment env) {
-    return this.condition.isValid(env) && this.body.isValid(env);
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    this.condition.validate(env, vr);
+    this.body.validate(env, vr);
   }
 
   @Override

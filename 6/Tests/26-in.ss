@@ -1,0 +1,1 @@
+((class C () (method m ())) 1.0)

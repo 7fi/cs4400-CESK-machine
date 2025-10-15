@@ -5,5 +5,4 @@ public class FieldAssignment extends AssignmentNode {
     super(lhs, rhs);
     this.fieldName = fieldName;
   }
-
 }

@@ -7,8 +7,9 @@ public class DeclarationNode implements Declaration {
     this.expression = e;
   }
 
-  public boolean isValid(Environment env) {
-    return this.expression.isValid(env);
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    this.expression.validate(env, vr);
   }
 
   @Override

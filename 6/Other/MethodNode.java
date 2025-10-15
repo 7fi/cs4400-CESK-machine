@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class MethodNode implements iMethod{
@@ -26,7 +27,17 @@ public class MethodNode implements iMethod{
   }
 
   @Override
-  public boolean isValid(Environment env) {
-    return false;
+  public void validate(Environment env, ValidationResult vr) {
+    if(new HashSet<>(parameters).size() != parameters.size()) {
+      vr.add("\"duplicate method, field, or parameter name\"");
+    }
+    for(Declaration dec : declarations){
+      dec.validate(env, vr);
+    }
+    for(Statement statement : statements){
+      statement.validate(env, vr);
+    }
+    finalExpression.validate(env, vr);
   }
+
 }
