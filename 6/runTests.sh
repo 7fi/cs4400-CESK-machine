@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Run all tests in Tests directory for xvalid
+# Run all tests in Tests directory for xclass
 
 set -e
 
 TEST_DIR="Tests"
-EXEC="./xcesk"
+EXEC="./xclass"
 
 if [ ! -x "$EXEC" ]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."

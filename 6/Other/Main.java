@@ -13,7 +13,7 @@ public class Main {
 //      xcesk.runCESK(cesk);
 //      xcesk.unload(cesk);
     } else {
-      System.out.print(vr.first());
+      System.out.print(vr.first().get());
     }
   }
 }

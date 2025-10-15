@@ -25,15 +25,19 @@ public class ClassNode implements Class {
       vr.add("\"duplicate class name\"");
     }
 
+    Environment classEnv = new Environment();
+
     if (!allUnique(fields)) {
       vr.add("\"duplicate method, field, or parameter name\"");
     }
-
+    for (Variable var : fields) {
+      classEnv.variables.put(var, new Location());
+    }
     if (!allUnique(methodNames())) {
       vr.add("\"duplicate method, field, or parameter name\"");
     }
     for (iMethod m : methods) {
-      m.validate(env, vr);
+      m.validate(classEnv, vr);
     }
   }
 

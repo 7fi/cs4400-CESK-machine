@@ -1,5 +1,0 @@
-xparse:
-getdeclerations && getprogramstatements
-1. we should defensivley check if we have a case of
-dec dec statement dec stmt stmt
-

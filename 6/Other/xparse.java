@@ -26,9 +26,9 @@ public class xparse {
 
         System.out.print("\"parser error\"");
 
-        for (ErrorNode error : errors) {
-          System.err.println(error);
-        }
+//        for (ErrorNode error : errors) {
+//          System.err.println(error);
+//        }
         System.exit(1);
       }
       return AST;
@@ -177,11 +177,11 @@ public class xparse {
 
     Variable methodName = parseVariable(innerList.get(1));
     List<Variable> parameters = parseVariableList(innerList.get(2));
-    List<Declaration> declerations = getDeclarations(3, innerList);
-    List<Statement> statements = getStatements(3 + declerations.size(),
+    List<Declaration> declarations = getDeclarations(3, innerList);
+    List<Statement> statements = getStatements(3 + declarations.size(),
             innerList.size() - 1, innerList);
     Expression finalExpression = parseExpression(innerList.getLast());
-    return new MethodNode(methodName, parameters, declerations, statements, finalExpression);
+    return new MethodNode(methodName, parameters, declarations, statements, finalExpression);
   }
 
   // Declaration ::= (def Variable Expression)

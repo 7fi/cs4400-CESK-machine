@@ -7,12 +7,14 @@ public class Environment {
  // HashSet<Variable> variables = new HashSet<>();
   public HashSet<Variable> classNames;
   public Map<Variable, Location> variables;
+
   public Environment() {
     this.classNames = new HashSet<>();
     this.variables = new HashMap<Variable, Location>();
   }
 
   public Environment(Environment parent) {
+    this();
     this.classNames.addAll(parent.classNames);
     this.variables.putAll(parent.variables);
   }

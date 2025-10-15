@@ -5,6 +5,7 @@ import java.util.List;
 public class MethodNode implements iMethod{
   Variable methodName;
   List<Variable> parameters;
+  // class
   List<Declaration> declarations;
   List<Statement> statements;
   Expression finalExpression;
@@ -31,13 +32,22 @@ public class MethodNode implements iMethod{
     if(new HashSet<>(parameters).size() != parameters.size()) {
       vr.add("\"duplicate method, field, or parameter name\"");
     }
+    Environment methodEnv = new Environment(env);
+    // add all fields of parent class accessible through "this"
+
+    for(Variable var : parameters){
+      methodEnv.variables.put(var, new Location());
+    }
+
     for(Declaration dec : declarations){
-      dec.validate(env, vr);
+      dec.validate(methodEnv, vr);
+      methodEnv.variables.put(((DeclarationNode)dec).variable, new Location());
+
     }
     for(Statement statement : statements){
-      statement.validate(env, vr);
+      statement.validate(methodEnv, vr);
     }
-    finalExpression.validate(env, vr);
+    finalExpression.validate(methodEnv, vr);
   }
 
 }
