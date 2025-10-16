@@ -9,6 +9,10 @@ PL Notes;
 PL questions:
 
 1. when we have a mismatch on inputs for new Class(1...n) doesn't match the number of paramters inside that classes definition, is that a runtime error or if validility, which message?
-
+no
 
 2. Class has mentions of being ill or properly defined in statement or an expression without class definition. the class syntax never has class currenrly being shown in a statement.
+just a syntax issue by prof. not something to be concerned about
+
+3. how do we handle this?
+it is scoped to the class level. this outside the class MUST be handled like global def or def at that scope
