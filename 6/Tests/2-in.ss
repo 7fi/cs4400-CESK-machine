@@ -1,1 +1,7 @@
-((def x 1.0) (while0 x (x = 0.0)) x)
+((class C (f) (method m(p) 42.0))
+(def one 1.0)
+(def instance (new C (one)))
+(def field (instance --> f))
+(instance --> f = (instance --> m(one)))
+(one = (instance --> f))
+(one + field))
