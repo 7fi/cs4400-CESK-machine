@@ -1,1 +1,1 @@
-"undeclared variable error"
+"duplicate method, field, or parameter name"

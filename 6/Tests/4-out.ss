@@ -1,1 +1,1 @@
-"undeclared variable error"
+"duplicate class name"
