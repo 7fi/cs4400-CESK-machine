@@ -1,6 +1,3 @@
-good test:
-21 28 29
-
 PL Notes;
 1. refactor interfaces to have iInterface naming pattern
 2. ensure isValid has override and check methods are properly defined in interfaces

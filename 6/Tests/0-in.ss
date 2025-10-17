@@ -25,7 +25,6 @@
   (def pOne (new Person (a b)))
   (def temp (obj --> val))
   (def nm (pOne --> getName ()))
-  (this --> a = 1.0)
   (a = (a + b))
   (temp = (obj --> id (a)))
   (while0 (a == b)
