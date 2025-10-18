@@ -1,4 +1,8 @@
 ((class C (f) (method m(p) 42.0))
+(class cc (f) (method m(p)
+ (def newBox (new cc (p)))
+ 42.0
+))
 (def one 1.0)
 (def instance (new C (one)))
 (def field (instance --> f))

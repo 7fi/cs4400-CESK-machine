@@ -3,6 +3,7 @@ public class VariableNode implements Variable, StepThrough {
   VariableNode(String n) { this.name = n; }
   public String toString() { return name; }
 
+  @Override
   public boolean equals(Object o) {
     if (o instanceof VariableNode) {
       return this.name.equals(((VariableNode)o).name);

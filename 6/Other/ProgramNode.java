@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
@@ -27,14 +29,23 @@ public class ProgramNode implements Program {
 
     Environment newEnv = new Environment(env);
   // def x 1000 def y (x+x)
+    List<Variable> classNames = new ArrayList<>();
+    for (Class c : classes) {
+      classNames.add(((ClassNode) c).className);
+    }
+
+    HashSet<Variable> uniqueNames = new HashSet<>(classNames);
+    if (uniqueNames.size() != classNames.size()) {
+      vr.add("\"duplicate class name\"");
+    } else {
+      newEnv.classNames.addAll(uniqueNames);
+    }
 
     for (Class ourClass : classes){
       ourClass.validate(newEnv, vr);
-      newEnv.classNames.add(((ClassNode) ourClass).className);
     }
-
     for (Declaration dec : declarations) {
-        dec.validate(newEnv, vr);
+      dec.validate(newEnv, vr);
       newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
     }
   // good ordering

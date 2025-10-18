@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -21,11 +22,14 @@ public class ClassNode implements Class {
     // are there methods with the same name?
     // are there fields with the same name?
     // within a method no paramters are the same --> dispatch
-    if (env.classNames.contains(this.className)) {
-      vr.add("\"duplicate class name\"");
-    }
+//    if (env.classNames.contains(this.className)) {
+//      vr.add("\"duplicate class nam2\"");
+    // ERROR LOGIC THROWN IN PROGRAM NOW
+//    }
 
     Environment classEnv = new Environment();
+    classEnv.classNames.addAll(env.classNames);
+
 
     if (!allUnique(fields)) {
       vr.add("\"duplicate method, field, or parameter name\"");
@@ -57,5 +61,24 @@ public class ClassNode implements Class {
   @Override
   public ASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);
+  }
+
+
+  @Override
+  public boolean equals(Object o) {
+    if (o instanceof ClassNode) {
+      if (this.className == ((ClassNode) o).className) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      return false;
+    }
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(className);
   }
 }

@@ -26,9 +26,9 @@ public class xparse {
 
         System.out.print("\"parser error\"");
 
-        for (ErrorNode error : errors) {
-          System.err.println(error);
-        }
+//        for (ErrorNode error : errors) {
+//          System.err.println(error);
+//        }
         System.exit(1);
       }
       return AST;
@@ -368,7 +368,7 @@ public class xparse {
       if (!s.contains(".")) {
         return false;
       }
-      return withinRange && s.split("\\.", 2)[1].length() == 1;
+      return withinRange && s.split("\\.", 2)[1].length() <= 1;
     } catch (NumberFormatException e) {
       return false;
     }
