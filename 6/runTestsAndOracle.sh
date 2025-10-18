@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-ROOT="../Feedback/5/Tests"
-EXEC="./xcesk"
+ROOT="../Feedback/6/Tests"
+EXEC="./xclass"
 
 if [[ ! -x "$EXEC" ]]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."
