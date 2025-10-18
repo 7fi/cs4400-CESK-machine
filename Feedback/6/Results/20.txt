@@ -1,0 +1,43 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./6/xclass)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-out.ss)
+ErrorNode(Invalid variable at method)
+ErrorNode(Invalid variable at 
+     (paramOne paramTwo))
+ErrorNode(Invalid variable at 1.0)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-out.ss)
+ErrorNode(Invalid statement at 
+ (def sx 
+   (p --> x)))
+ErrorNode(Invalid statement at 
+ (def sy 
+   (p --> y)))
+ErrorNode(Invalid statement at 
+ (def tmp 
+   (sx + sy)))
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-out.ss)
+ErrorNode(Invalid statement at 
+ (c --> setf 
+   (a)))
+ErrorNode(Invalid statement at 
+ (def b 
+   (c --> getf 
+     ())))
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-out.ss))
+((passed 10) (total 10) (partial-score 10))

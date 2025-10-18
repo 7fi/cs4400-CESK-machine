@@ -1,0 +1,78 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./6/xclass)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-out.ss)
+ErrorNode(Invalid variable at new)
+ErrorNode(Invalid variable at new)
+ErrorNode(Invalid variable at new)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-out.ss)
+ErrorNode(Invalid variable at class)
+ErrorNode(Invalid expression at 
+ (2.0))
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((class Point
+     (x x)
+     (method
+      addCoords
+      ()
+      (def tempX (this --> x))
+      (def tempY (this --> y))
+      (tempX + tempY)))
+   (class Point
+     (x y)
+     (method
+      addCoords
+      ()
+      (def tempX (this --> x))
+      (def tempY (this --> y))
+      (tempX + tempY)))
+   1.0))
+(*** expected)
+'("duplicate class name")
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("duplicate method, field, or parameter name")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((class PointA
+     (x y)
+     (method
+      addToB
+      (a b)
+      (def tempX (this --> x))
+      (def tempY (this --> y))
+      (def tempA (tempX + a))
+      (def tempB (tempY + b))
+      (def instanceB (new PointB (tempA tempB)))
+      instanceB))
+   (class PointB (a b))
+   0.0))
+(*** expected)
+'("belongs")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("undeclared variable error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/8-out.ss) (/course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/6/???/Tests/9-out.ss))
+((passed 8) (total 10) (partial-score 8))
