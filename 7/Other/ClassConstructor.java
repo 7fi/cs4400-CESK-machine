@@ -33,6 +33,7 @@ public class ClassConstructor implements Expression, StepThrough {
   public CESKState step(CESKState cesk) {
     Environment env = cesk.getEnvironment();
 
+    System.err.println(env.classes);
     // class C does not have the same number of fields as x* has elements
     if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
       System.out.print("\"run-time error\"");

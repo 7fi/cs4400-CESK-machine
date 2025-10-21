@@ -6,7 +6,7 @@ public class AddOp extends BinaryOp{
 
   public GoodNumber evaluate(CESKState csk) {
     Value rhs = csk.evaluateVar(this.rhs);
-    Value lhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
       System.out.print("\"run-time error\"");
       System.exit(1);

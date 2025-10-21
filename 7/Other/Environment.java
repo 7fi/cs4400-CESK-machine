@@ -10,7 +10,7 @@ public class Environment {
 
   public Environment() {
     this.classes = new HashMap<>();
-    this.variables = new HashMap<Variable, Location>();
+    this.variables = new HashMap<>();
   }
 
   public Environment(Environment parent) {

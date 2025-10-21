@@ -6,7 +6,7 @@ public class CompareOp extends BinaryOp {
   public GoodNumber evaluate(CESKState csk) {
     double epsilon = 0.0000000001;
     Value rhs = csk.evaluateVar(this.rhs);
-    Value lhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
       System.out.print("\"run-time error\"");
       System.exit(1);

@@ -1,1 +1,1 @@
-((def a 1000.0) (def b 1000.0) (def c 3.0) (def d (a + b)) d)
+((def a 1000.0) (def b 1000.0) (def d (a + b)) d)

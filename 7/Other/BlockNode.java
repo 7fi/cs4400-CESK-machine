@@ -47,4 +47,9 @@ public class BlockNode implements Block {
   public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
     return cesk;
   }
+
+  @Override
+  public String toString() {
+    return this.statements.toString() +  declarations.toString();
+  }
 }

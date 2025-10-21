@@ -6,14 +6,14 @@ public class DivideOp extends BinaryOp {
   public GoodNumber evaluate(CESKState csk) {
 
     Value rhs = csk.evaluateVar(this.rhs);
-    Value lhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
       System.out.print("\"run-time error\"");
       System.exit(1);
     }
 
-    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;
+    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
     if(rhsGoodNumber.value != 0){
       double lhsVal = lhsGoodNumber.value;
       double rhsVal = rhsGoodNumber.value;

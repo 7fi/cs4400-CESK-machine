@@ -30,9 +30,9 @@ public class CESKState {
   public Value evaluateVar(Variable var) {
     Location loc = this.getEnvironment().get((VariableNode) var);
 
-//    System.err.println("Getting variable: " + var.name + " at location: " + loc + " With value" + store.get(loc).toString());
+//    System.err.println("Getting variable: " + ((VariableNode)var).name + " at location: " + loc + " With value" + store.get(loc).toString());
 //    System.err.println("Printing Store:");
-//    for (Map.Entry<Location, GoodNumber> pair : store.entrySet()) {
+//    for (Map.Entry<Location, Value> pair : store.entrySet()) {
 //    System.err.println(pair.getKey().toString() + ", " + pair.getValue().toString());
 //    }
 

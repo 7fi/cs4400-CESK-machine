@@ -28,10 +28,12 @@ public class While0 implements Statement {
   @Override
   public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
     cesk.control = new Search();
+//    System.err.println(goodNumber.value);
     if (Double.compare(goodNumber.value, 0.0) == 0){ // true
       // Add block to front of list
       List<Statement> statements = new ArrayList<>();
       statements.add((Block) this.body.deepCopy());
+//      System.err.println(this.body.toString());
       statements.addAll(cesk.getCurrentClosure().statements);
       cesk.getCurrentClosure().statements = statements;
     } else { // false
