@@ -29,11 +29,15 @@ public class ClassConstructor implements Expression, StepThrough {
 
   @Override
   public CESKState step(CESKState cesk) {
+    Environment env = cesk.getEnvironment();
 
-    // get methods from class via class name
-//    cesk.
+    // class C does not have the same number of fields as x* has elements
+    if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+
     cesk.control = new ClassNode(this.className, this.variables, List.of());
-    // TODO Check that number of fields matches number of parameters
     return null;
   }
 }

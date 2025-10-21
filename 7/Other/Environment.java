@@ -5,17 +5,17 @@ import java.util.Map;
 
 public class Environment {
  // HashSet<Variable> variables = new HashSet<>();
-  public HashSet<Class> classes;
+  public Map<Variable, Class> classes;
   public Map<Variable, Location> variables;
 
   public Environment() {
-    this.classes = new HashSet<>();
+    this.classes = new HashMap<>();
     this.variables = new HashMap<Variable, Location>();
   }
 
   public Environment(Environment parent) {
     this();
-    this.classes.addAll(parent.classes);
+    this.classes.putAll(parent.classes);
     this.variables.putAll(parent.variables);
   }
 
@@ -49,12 +49,6 @@ public class Environment {
     return loc;
   }
   public boolean containsClass(Variable className) {
-    for(Class c : classes) {
-      if(((ClassNode) c).className.equals(className)) {
-        return true;
-      }
-    }
-    return false;
+    return classes.containsKey(className);
   }
-
 }

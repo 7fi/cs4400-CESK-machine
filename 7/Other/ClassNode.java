@@ -28,7 +28,7 @@ public class ClassNode implements Class {
 //    }
 
     Environment classEnv = new Environment();
-    classEnv.classes.addAll(env.classes);
+    classEnv.classes.putAll(env.classes);
 
 
     if (!allUnique(fields)) {
