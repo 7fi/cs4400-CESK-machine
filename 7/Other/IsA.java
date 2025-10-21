@@ -26,6 +26,17 @@ public class IsA implements Expression,StepThrough {
 
   @Override
   public CESKState step(CESKState cesk) {
-    return null;
+    Value lhs = cesk.evaluateVar(this.lhs);
+    if (!lhs.isObject()){
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    ClassObject co = (ClassObject) lhs;
+    if(co.className.equals(this.className)){
+      cesk.control = new GoodNumber(0.0);
+    } else {
+      cesk.control = new GoodNumber(1.0);
+    }
+    return cesk;
   }
 }

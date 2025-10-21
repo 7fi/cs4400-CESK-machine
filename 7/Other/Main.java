@@ -7,12 +7,13 @@ public class Main {
 
     if (!validationResult.ok()) {
       System.out.print(validationResult.first().get());
-    } else {
-      System.out.print("\"belongs\"");
+      System.exit(1);
     }
+//  System.out.print("\"belongs\"");
 
-//    CESKState cesk = xcesk.load((ProgramNode) AST);
-//    xcesk.runCESK(cesk);
-//    xcesk.unload(cesk);
+
+    CESKState cesk = xcesk.load((ProgramNode) AST);
+    xcesk.runCESK(cesk);
+    xcesk.unload(cesk);
   }
 }

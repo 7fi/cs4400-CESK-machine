@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ClassConstructor implements Expression, StepThrough {
   Variable className;
@@ -36,8 +38,22 @@ public class ClassConstructor implements Expression, StepThrough {
       System.out.print("\"run-time error\"");
       System.exit(1);
     }
+//    new C (x)
+//c-> x
+// class c (x)
+// (def x 10.0)
+// (def y = (new C (x)))
+// (y --> x)
 
-    cesk.control = new ClassNode(this.className, this.variables, List.of());
-    return null;
+    Map<Variable, Location> fields = new HashMap<>();
+    for(Variable variable: this.variables){
+      Value val = cesk.evaluateVar(variable);
+      Location l = new Location();
+      cesk.store.put(l, val);
+      fields.put(variable, l);
+    }
+
+    cesk.control = new ClassObject(this.className, fields);
+    return cesk;
   }
 }

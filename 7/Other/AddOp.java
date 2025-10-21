@@ -5,9 +5,15 @@ public class AddOp extends BinaryOp{
   }
 
   public GoodNumber evaluate(CESKState csk) {
-
-    return new GoodNumber(csk.evaluateVar((VariableNode) this.lhs).value + csk.evaluateVar((VariableNode) this.rhs).value);
-
+    Value rhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.rhs);
+    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
+    GoodNumber rhsGoodNumber = (GoodNumber) rhs;
+    return new GoodNumber(lhsGoodNumber.value + rhsGoodNumber.value);
   }
 
   @Override

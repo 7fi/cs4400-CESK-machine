@@ -5,8 +5,15 @@ public class CompareOp extends BinaryOp {
 
   public GoodNumber evaluate(CESKState csk) {
     double epsilon = 0.0000000001;
-
-    if(Math.abs(csk.evaluateVar((VariableNode) this.lhs).value - csk.evaluateVar((VariableNode) this.rhs).value) < epsilon){
+    Value rhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.rhs);
+    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
+    GoodNumber rhsGoodNumber = (GoodNumber) rhs;
+    if(Math.abs(lhsGoodNumber.value - rhsGoodNumber.value) < epsilon){
       return new GoodNumber(0);
     } else {
       return new GoodNumber(1);

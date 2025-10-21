@@ -19,6 +19,19 @@ public class FieldReference implements Expression, StepThrough {
 
   @Override
   public CESKState step(CESKState cesk) {
-    return null;
+    Value o = cesk.evaluateVar(this.lhs);
+    if (!o.isObject()) {
+      // run time error
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    ClassObject co = (ClassObject) o;
+    if (!co.fields.containsKey(this.fieldName)) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    cesk.control = cesk.store.get(co.fields.get(this.fieldName));
+
+    return cesk;
   }
 }

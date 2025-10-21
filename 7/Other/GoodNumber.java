@@ -1,4 +1,4 @@
-public class GoodNumber implements Expression, StepThrough {
+public class GoodNumber implements Expression, StepThrough, Value {
   public double value;
   GoodNumber(double v) {
 //    boolean withinRange = v >= -1000.0 && v <= 1000.0;
@@ -44,4 +44,14 @@ public class GoodNumber implements Expression, StepThrough {
       // STATEMENT LOGIC
       return cesk.getCurrentClosure().statements.get(0).transition(cesk, goodNumber);
     }
+
+  @Override
+  public boolean isGoodNumber() {
+    return true;
+  }
+
+  @Override
+  public boolean isObject() {
+    return false;
+  }
 }

@@ -5,7 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class ClassNode implements Class {
+public class ClassNode implements Class{
   Variable className;
   List<Variable> fields;
   List<iMethod> methods;

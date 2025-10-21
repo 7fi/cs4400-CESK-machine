@@ -9,7 +9,7 @@ public class CESKState {
 
   // store (only 1 of)
 // mapping <locations, expression>
-  public Map<Location, GoodNumber> store = new HashMap<Location, GoodNumber>();
+  public Map<Location, Value> store = new HashMap<Location, Value>();
   // kontinuation
   public Stack<Closure> kontinuation = new Stack<Closure>();
 //  public List<Statement> statements;
@@ -23,8 +23,12 @@ public class CESKState {
     this.kontinuation.push(new Closure(k, new Environment()));
   }
 
-  public GoodNumber evaluateVar(VariableNode var) {
-    Location loc = this.getEnvironment().get(var);
+  // variable node
+  // varaiblenode.value(
+
+  // class object
+  public Value evaluateVar(Variable var) {
+    Location loc = this.getEnvironment().get((VariableNode) var);
 
 //    System.err.println("Getting variable: " + var.name + " at location: " + loc + " With value" + store.get(loc).toString());
 //    System.err.println("Printing Store:");
@@ -35,13 +39,13 @@ public class CESKState {
     return store.get(loc);
   }
 
-  public void storeVar(VariableNode var, GoodNumber val) {
+  public void storeVar(VariableNode var, Value val) {
     Location loc = this.getEnvironment().get(var);
     store.put(loc, val);
   }
 
   public boolean isFinal(){
-    return control instanceof GoodNumber && this.kontinuation.isEmpty();
+    return control instanceof Value && this.kontinuation.isEmpty();
   }
 
   public Closure getCurrentClosure(){

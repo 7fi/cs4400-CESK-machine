@@ -5,12 +5,19 @@ public class DivideOp extends BinaryOp {
 
   public GoodNumber evaluate(CESKState csk) {
 
-    if(csk.evaluateVar((VariableNode) this.rhs).value != 0){
-      double lhs = csk.evaluateVar((VariableNode) this.lhs).value;
-     // System.err.println(lhs);
-      double rhs = csk.evaluateVar((VariableNode) this.rhs).value;
-      // System.err.println(rhs);
-      double ans = lhs / rhs;
+    Value rhs = csk.evaluateVar(this.rhs);
+    Value lhs = csk.evaluateVar(this.rhs);
+    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+
+    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
+    GoodNumber rhsGoodNumber = (GoodNumber) rhs;
+    if(rhsGoodNumber.value != 0){
+      double lhsVal = lhsGoodNumber.value;
+      double rhsVal = rhsGoodNumber.value;
+      double ans = lhsVal / rhsVal;
 
       return new GoodNumber(ans);
     } else { // divide by zero
