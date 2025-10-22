@@ -30,7 +30,7 @@ public class ValidatorUtil {
   public static void hasUndeclaredVariableError(Variable className,
                                                Environment env,
                                                ValidationResult vr) {
-    if (!env.classNames.contains(className)) {
+    if (!env.containsClass(className)) {
       vr.add("\"undeclared variable error\"");
     }
   }

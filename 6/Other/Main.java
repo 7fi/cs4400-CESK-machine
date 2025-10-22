@@ -7,12 +7,9 @@ public class Main {
 
     if (vr.ok()) {
       System.out.print("\"belongs\"");
-
-//      CESKState cesk = xcesk.load((ProgramNode) AST);
-//      xcesk.runCESK(cesk);
-//      xcesk.unload(cesk);
     } else {
-      System.out.print(vr.first().get());
+      String error = vr.getError();
+      System.out.print(error);
     }
   }
 }

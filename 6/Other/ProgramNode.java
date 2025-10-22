@@ -16,10 +16,6 @@ public class ProgramNode implements Program {
     this.statements =  new ArrayList<>(statements);
     this.finalExpression = finalExpression;
   }
-  @Override
-  public ASTNode deepCopy() {
-    return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
-  }
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
@@ -44,4 +40,10 @@ public class ProgramNode implements Program {
 
     ValidatorUtil.validateChildren(classes, env, vr);
   }
+
+  @Override
+  public ASTNode deepCopy() {
+    return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
+  }
+
 }

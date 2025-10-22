@@ -16,26 +16,26 @@ public class xparse {
 
   public static Program parse() {
 
+    Expr example = null; // badd
+
     try {
       String str = parseInput();
       LispParser parser = constructParser(str);
-      LispParser.Expr example = parser.parseExpr();
-      Program AST = parseProgram(example);
-
-      if (!errors.isEmpty()) {
-
-        System.out.print("\"parser error\"");
-
-        System.exit(1);
-      }
-      return AST;
-
+      example = parser.parseExpr();
     } catch (LispParser.ParseException | IOException e) {
       System.out.print("\"parser error\"");
       System.exit(1);
     }
 
-    return new ErrorNode("unable to parse", new Expr() {});
+    Program AST = parseProgram(example);
+
+    if (!errors.isEmpty()) {
+      System.out.print("\"parser error\"");
+
+      System.exit(1);
+    }
+
+    return AST;
   }
 
   private static String parseInput() throws IOException {
