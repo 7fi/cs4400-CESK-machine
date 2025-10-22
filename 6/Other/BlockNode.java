@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class BlockNode implements Block {
   List<Declaration> declarations;
   List<Statement> statements;
@@ -12,7 +11,7 @@ public class BlockNode implements Block {
 
   public void validate(Environment env, ValidationResult vr) {
     Environment newEnv = new Environment(env);
-    ValidatorUtil.validateDeclarations(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(declarations, newEnv, vr);
     ValidatorUtil.validateChildren(statements, newEnv, vr);
   }
 

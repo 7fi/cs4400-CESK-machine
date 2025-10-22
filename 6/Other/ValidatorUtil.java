@@ -3,15 +3,18 @@ import java.util.List;
 
 public class ValidatorUtil {
   public static <T extends ASTNode> void validateChildren(List<T> children, Environment env, ValidationResult vr) {
-    for(T node: children){
-      node.validate(env, vr);
+    if (!children.isEmpty() && children.get(0) instanceof Declaration) {
+      for (ASTNode node : children) {
+        Declaration dec = (Declaration) node;
+        dec.validate(env, vr);
+        env.variables.put(((DeclarationNode) dec).variable, new Location());
+      }
+    } else {
+      for(T node: children){
+        node.validate(env, vr);
+      }
     }
-  }
-  public static void validateDeclarations(List<Declaration> declarations, Environment env, ValidationResult vr) {
-    for (Declaration dec : declarations) {
-      dec.validate(env, vr);
-      env.variables.put(((DeclarationNode) dec).variable, new Location());
-    }
+
   }
 
   public static boolean notAllUnique(List<Variable> given) {

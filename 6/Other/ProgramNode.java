@@ -25,7 +25,7 @@ public class ProgramNode implements Program {
   public void validate(Environment env, ValidationResult vr) {
     Environment newEnv = new Environment(env);
     this.validateClasses(newEnv, vr);
-    ValidatorUtil.validateDeclarations(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(declarations, newEnv, vr);
     ValidatorUtil.validateChildren(statements, newEnv, vr);
     this.finalExpression.validate(newEnv, vr);
   }
