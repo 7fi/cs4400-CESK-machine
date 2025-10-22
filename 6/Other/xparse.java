@@ -72,7 +72,7 @@ public class xparse {
     return new ProgramNode(classes, declarations,statements, finalExpr);
   }
 
-  private static List<Class> getClasses(int startIndex,ExprList list){
+  private static List<Class> getClasses(int startIndex, ExprList list){
    List<Class> classes = new ArrayList<>();
    for(int i = startIndex; i < list.size() - 1; i++){
      if (!(list.get(i) instanceof ExprList innerList)) {
@@ -161,6 +161,10 @@ public class xparse {
     return methods;
   }
 
+  // Method      ::= (method MethodName (Parameter^*)
+  //                    Declaration^*
+  //                    Statement^*
+  //                    Expression)
   private static iMethod parseMethod(Expr expr){
     if (!(expr instanceof ExprList innerList)) {
       ErrorNode err = new ErrorNode("methods must be list", expr);
@@ -316,7 +320,7 @@ public class xparse {
               case "isa":
                 return new IsA(left, right);
               case "-->":
-                return new AccessField(left, right);
+                return new FieldReference(left, right);
               default:
                 ErrorNode err = new ErrorNode("Invalid operator", expr);
                 errors.add(err);

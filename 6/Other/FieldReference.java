@@ -1,8 +1,9 @@
-public class AccessField implements Expression{
+public class FieldReference implements Expression{
   Variable lhs;
   Variable fieldName;
 
-  AccessField(Variable lhs, Variable fieldName) {
+  // (Variable --> FieldName)
+  FieldReference(Variable lhs, Variable fieldName) {
     this.lhs = lhs;
     this.fieldName = fieldName;
   }

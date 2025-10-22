@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 public class Environment {
- // HashSet<Variable> variables = new HashSet<>();
   public Map<Variable, Class> classes;
   public Map<Variable, Location> variables;
 

@@ -1,8 +1,6 @@
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Optional;
 
 public class ProgramNode implements Program {
 
@@ -20,48 +18,30 @@ public class ProgramNode implements Program {
   }
   @Override
   public ASTNode deepCopy() {
-    // not actually a true copy
     return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
   }
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
-
     Environment newEnv = new Environment(env);
-  // def x 1000 def y (x+x)
+    this.validateClasses(newEnv, vr);
+    ValidatorUtil.validateDeclarations(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(statements, newEnv, vr);
+    this.finalExpression.validate(newEnv, vr);
+  }
+
+  private void validateClasses(Environment env, ValidationResult vr) {
     List<Variable> classNames = new ArrayList<>();
     for (Class c : classes) {
       classNames.add(((ClassNode) c).className);
     }
 
-    HashSet<Variable> uniqueNames = new HashSet<>(classNames);
-    if (uniqueNames.size() != classNames.size()) {
+    if (ValidatorUtil.notAllUnique(classNames)) {
       vr.add("\"duplicate class name\"");
     } else {
-      newEnv.classNames.addAll(uniqueNames);
+      env.classNames.addAll(new HashSet<>(classNames));
     }
 
-    for (Class ourClass : classes){
-      ourClass.validate(newEnv, vr);
-    }
-    for (Declaration dec : declarations) {
-      dec.validate(newEnv, vr);
-      newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
-    }
-  // good ordering
-    // ((def x 1.0)
-    //  (def y x)
-    //  y)
-    // bad ordering
-    // ((def y x)
-    //  (def x 1.0)
-    //  y)
-
-    for (Statement stmt : statements) {
-      stmt.validate(newEnv, vr);
-    }
-
-
-    this.finalExpression.validate(newEnv, vr);
+    ValidatorUtil.validateChildren(classes, env, vr);
   }
 }

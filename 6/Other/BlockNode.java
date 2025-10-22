@@ -12,16 +12,8 @@ public class BlockNode implements Block {
 
   public void validate(Environment env, ValidationResult vr) {
     Environment newEnv = new Environment(env);
-
-    for (Declaration dec : declarations) {
-      dec.validate(newEnv, vr);
-
-      newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
-    }
-
-    for (Statement stmt : statements) {
-      stmt.validate(newEnv, vr);
-    }
+    ValidatorUtil.validateDeclarations(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(statements, newEnv, vr);
   }
 
   @Override

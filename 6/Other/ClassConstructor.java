@@ -5,6 +5,7 @@ public class ClassConstructor implements Expression {
   Variable className;
   List<Variable> variables;
 
+  // (new ClassName (Variable^*))
   public ClassConstructor(Variable className, List<Variable> variables) {
     this.className = className;
     this.variables = new ArrayList<>(variables);
@@ -15,15 +16,9 @@ public class ClassConstructor implements Expression {
     return null;
   }
 
-  //  (new ClassName (Variable^*))
   @Override
   public void validate(Environment env, ValidationResult vr) {
-    if(!env.classNames.contains(this.className)){
-      vr.add("\"undeclared variable error\"");
-    }
-
-    for(Variable variable: variables){
-      variable.validate(env, vr);
-    }
+    ValidatorUtil.hasUndeclaredVariableError(className, env, vr);
+    ValidatorUtil.validateChildren(this.variables, env, vr);
   }
 }

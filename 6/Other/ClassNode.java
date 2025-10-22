@@ -18,32 +18,14 @@ public class ClassNode implements Class {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
-    // is class name alr in enviroment?
-    // are there methods with the same name?
-    // are there fields with the same name?
-    // within a method no paramters are the same --> dispatch
-//    if (env.classNames.contains(this.className)) {
-//      vr.add("\"duplicate class nam2\"");
-    // ERROR LOGIC THROWN IN PROGRAM NOW
-//    }
-
     Environment classEnv = new Environment();
     classEnv.classNames.addAll(env.classNames);
+    ValidatorUtil.notAllUnique(fields, vr);
+    ValidatorUtil.notAllUnique(methodNames(), vr);
 
-
-    if (!allUnique(fields)) {
-      vr.add("\"duplicate method, field, or parameter name\"");
-    }
-
-    if (!allUnique(methodNames())) {
-      vr.add("\"duplicate method, field, or parameter name\"");
-    }
-
+    // this --> ? should be valid within methods
     classEnv.put(new VariableNode("this"));
-
-    for (iMethod m : methods) {
-      m.validate(classEnv, vr);
-    }
+    ValidatorUtil.validateChildren(this.methods,classEnv, vr);
   }
 
   private List<Variable> methodNames() {
@@ -54,9 +36,6 @@ public class ClassNode implements Class {
     return names;
   }
 
-  private static boolean allUnique(List<Variable> given) {
-    return new HashSet<>(given).size() == given.size();
-  }
 
   @Override
   public ASTNode deepCopy() {
@@ -67,11 +46,7 @@ public class ClassNode implements Class {
   @Override
   public boolean equals(Object o) {
     if (o instanceof ClassNode) {
-      if (this.className == ((ClassNode) o).className) {
-        return true;
-      } else {
-        return false;
-      }
+      return (this.className == ((ClassNode) o).className);
     } else {
       return false;
     }
