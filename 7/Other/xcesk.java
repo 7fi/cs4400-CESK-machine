@@ -3,6 +3,7 @@ public class xcesk {
   public static void runCESK(CESKState cesk){
     // limit for while loop
     int tickCount = Integer.MAX_VALUE;
+//    int tickCount = 100;
 
     while (!cesk.isFinal() && tickCount > 0) {
       cesk = xcesk.transition(cesk);
@@ -17,15 +18,19 @@ public class xcesk {
 
   public static CESKState transition(CESKState cesk){
     // TODO: make this a match
+//    System.err.println("Control: " + cesk.control);
+//    if(cesk.getCurrentClosure().statements.size() > 0){
+//     System.err.println("next/current statement: " + cesk.getCurrentClosure().statements.get(0));
+//    }
       if (cesk.control instanceof Search s){
         return s.step(cesk);
-      } else if (cesk.control instanceof GoodNumber gn) {
-        return gn.step(cesk);
+      } else if (cesk.control instanceof Value v) {
+        return v.step(cesk);
       } else if (cesk.control instanceof VariableNode variable) {
         return variable.step(cesk);
       } else if (cesk.control instanceof BinaryOp op) {
         return op.step(cesk);
-      } else if (cesk.control instanceof ClassConstructor cc) {
+      } else if (cesk.control instanceof ObjectConstructor cc) {
         return cc.step(cesk);
       } else if (cesk.control instanceof IsA isa) {
         return isa.step(cesk);

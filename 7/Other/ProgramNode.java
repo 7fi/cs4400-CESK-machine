@@ -45,7 +45,7 @@ public class ProgramNode implements Program {
     } else {
       for (Class c : classes) {
         env.classes.put(((ClassNode) c).className, c);
-      } 
+      }
     }
 
     ValidatorUtil.validateChildren(classes, env, vr);

@@ -23,7 +23,8 @@ for infile in "$TEST_DIR"/*-in.ss; do
   set +e
   diff_output=$($EXEC < "$infile" | diff - "$outfile")
   if [ $? -eq 0 ]; then
-    echo "Test $base passed"
+    # echo "Test $base passed"
+    continue
   else
     echo "Test $base failed:"
     echo "$diff_output"

@@ -2,5 +2,5 @@ import jfkbits.LispParser;
 
 public interface Statement extends ASTNode {
     void searchTransition(CESKState cesk);
-    CESKState transition(CESKState state, GoodNumber goodNumber);
+    CESKState transition(CESKState state, Value val);
 }

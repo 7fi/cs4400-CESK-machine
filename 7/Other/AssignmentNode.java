@@ -23,8 +23,8 @@ public class AssignmentNode implements Assignment {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
-    cesk.storeVar((VariableNode) this.lhs, goodNumber);
+  public CESKState transition(CESKState cesk, Value value) {
+    cesk.storeVar((VariableNode) this.lhs, value);
     cesk.getCurrentClosure().statements.remove(0);
     cesk.control = new Search();
     return cesk;

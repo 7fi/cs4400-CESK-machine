@@ -18,9 +18,9 @@ public class DeclarationNode implements Declaration {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+  public CESKState transition(CESKState cesk, Value val) {
     Location envLocation = cesk.getEnvironment().put((VariableNode) this.variable);
-    cesk.store.put(envLocation, goodNumber);
+    cesk.store.put(envLocation, val);
     cesk.control = new Search();
     cesk.getCurrentClosure().declarations.remove(0);
     return cesk;

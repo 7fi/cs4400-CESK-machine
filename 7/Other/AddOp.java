@@ -8,7 +8,7 @@ public class AddOp extends BinaryOp{
     Value rhs = csk.evaluateVar(this.rhs);
     Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-      System.out.print("\"run-time error\"");
+      System.out.print("\"run-time error\" add");
       System.exit(1);
     }
     GoodNumber lhsGoodNumber = (GoodNumber) lhs;
@@ -19,5 +19,10 @@ public class AddOp extends BinaryOp{
   @Override
   public ASTNode deepCopy() {
     return new AddOp((Variable) this.lhs.deepCopy(), (Variable) this.rhs.deepCopy());
+  }
+
+  @Override
+  public Expression incrementName() {
+    return new AddOp((Variable) this.lhs.incrementName(), (Variable) this.rhs.incrementName());
   }
 }

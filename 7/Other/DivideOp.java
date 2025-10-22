@@ -8,7 +8,7 @@ public class DivideOp extends BinaryOp {
     Value rhs = csk.evaluateVar(this.rhs);
     Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-      System.out.print("\"run-time error\"");
+      System.out.print("\"run-time error\" divide");
       System.exit(1);
     }
 
@@ -21,7 +21,7 @@ public class DivideOp extends BinaryOp {
 
       return new GoodNumber(ans);
     } else { // divide by zero
-      System.out.print("\"run-time error\"");
+      System.out.print("\"run-time error\" divide");
       System.exit(1);
       return null;
     }
@@ -30,6 +30,11 @@ public class DivideOp extends BinaryOp {
   @Override
   public ASTNode deepCopy() {
     return new DivideOp((Variable) this.lhs.deepCopy(), (Variable) this.rhs.deepCopy());
+  }
+
+  @Override
+  public Expression incrementName() {
+    return new DivideOp((Variable) this.lhs.incrementName(), (Variable) this.rhs.incrementName());
   }
 
 }

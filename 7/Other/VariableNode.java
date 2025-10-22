@@ -35,4 +35,9 @@ public class VariableNode implements Variable, StepThrough {
     cesk.control = cesk.evaluateVar(this);
     return cesk;
   }
+
+  @Override
+  public Expression incrementName() {
+    return new VariableNode("_" + this.name);
+  }
 }

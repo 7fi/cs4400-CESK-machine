@@ -36,7 +36,7 @@ public class BlockNode implements Block {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+  public CESKState transition(CESKState cesk, Value value) {
     return cesk;
   }
 

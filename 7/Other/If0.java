@@ -28,13 +28,20 @@ public class If0 implements Statement {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, GoodNumber goodNumber) {
+  public CESKState transition(CESKState cesk, Value value) {
+    if(!value.isGoodNumber()){
+      System.out.println("\"run-time error\" if");
+      System.exit(1);
+    }
+
+    GoodNumber gn = (GoodNumber)value;
+
     cesk.control = new Search();
 
     List<Statement> statements = new ArrayList<>();
     cesk.getCurrentClosure().statements.remove(0); // remove if branch
 
-    if(goodNumber.value == 0){ // true
+    if(gn.value == 0){ // true
       statements.add(this.thenBlock);
     }else { // false
       statements.add(this.elseBlock);

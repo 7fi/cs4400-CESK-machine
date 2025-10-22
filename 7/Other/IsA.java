@@ -26,8 +26,8 @@ public class IsA implements Expression,StepThrough {
   public CESKState step(CESKState cesk) {
     Value lhs = cesk.evaluateVar(this.lhs);
     if (!lhs.isObject()){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new GoodNumber(1.0);
+      return cesk;
     }
     ClassObject co = (ClassObject) lhs;
     if(co.className.equals(this.className)){
@@ -36,5 +36,10 @@ public class IsA implements Expression,StepThrough {
       cesk.control = new GoodNumber(1.0);
     }
     return cesk;
+  }
+
+  @Override
+  public Expression incrementName() {
+    return new IsA((Variable) this.lhs.incrementName(), (Variable) this.className);
   }
 }

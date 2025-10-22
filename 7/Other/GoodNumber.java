@@ -31,7 +31,8 @@ public class GoodNumber implements Expression, StepThrough, Value {
               && xcesk.closeureDeclerationsAreMt(cesk)
               && cesk.getCurrentClosure().finalExpression != null){
         // This should only be possible in the final state
-        cesk.kontinuation.pop();
+//        System.err.println("Popping in good number");
+//        cesk.kontinuation.pop();
         return cesk;
       }
 
@@ -53,5 +54,10 @@ public class GoodNumber implements Expression, StepThrough, Value {
   @Override
   public boolean isObject() {
     return false;
+  }
+
+  @Override
+  public Expression incrementName() {
+    return this;
   }
 }

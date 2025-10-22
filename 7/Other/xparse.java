@@ -32,6 +32,8 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
+    //  for(ErrorNode error : errors) System.out.println(error);
+
       System.exit(1);
     }
 
@@ -264,7 +266,7 @@ public class xparse {
           // (new ClassName (Variable^*))
           Variable className = parseVariable(list.get(1));
           List<Variable> variableList = parseVariableList(list.get(2));
-          return new ClassConstructor(className, variableList);
+          return new ObjectConstructor(className, variableList);
         }
 
         if (list.get(1) instanceof Atom) {

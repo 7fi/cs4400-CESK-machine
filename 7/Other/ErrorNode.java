@@ -28,7 +28,13 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   }
 
   @Override
-  public CESKState transition(CESKState state, GoodNumber goodNumber) {
+  public CESKState transition(CESKState cesk, Value value) {
     return null;
+  }
+
+
+  @Override
+  public Expression incrementName() {
+    return this;
   }
 }

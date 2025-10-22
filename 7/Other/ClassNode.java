@@ -40,6 +40,19 @@ public class ClassNode implements Class{
     return new HashSet<>(given).size() == given.size();
   }
 
+  public boolean containsMethod(Variable methodName) {
+    return this.getMethod(methodName) != null;
+  }
+
+  public iMethod getMethod(Variable methodName) {
+    for (iMethod m : methods) {
+      if(((MethodNode)m).methodName.equals(methodName)){
+        return m;
+      }
+    }
+    return null;
+  }
+
   @Override
   public ASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);
@@ -58,5 +71,15 @@ public class ClassNode implements Class{
   @Override
   public int hashCode() {
     return Objects.hash(className);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Classname: " + className);
+    for (Variable f : fields) {
+      sb.append("Field: " + f);
+    }
+    return sb.toString();
   }
 }

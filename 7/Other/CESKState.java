@@ -5,19 +5,22 @@ import java.util.Stack;
 
 public class CESKState {
   public ASTNode control = new Search();
-  public Map<Location, Value> store = new HashMap<Location, Value>();
-  public Stack<Closure> kontinuation = new Stack<Closure>();
+  public Map<Location, Value> store = new HashMap<>();
+  public Stack<Closure> kontinuation = new Stack<>();
 
 
   public CESKState() {}
   public CESKState(ProgramNode k) {
-    this.kontinuation.push(new Closure(k, new Environment()));
+    Environment env = new Environment();
+    for (Class c : k.classes){
+      env.classes.put(((ClassNode)c).className, c);
+    }
+    this.kontinuation.push(new Closure(k, env));
   }
 
   // class object
   public Value evaluateVar(Variable var) {
     Location loc = this.getEnvironment().get((VariableNode) var);
-
     return store.get(loc);
   }
 
@@ -27,7 +30,7 @@ public class CESKState {
   }
 
   public boolean isFinal(){
-    return control instanceof Value && this.kontinuation.isEmpty();
+    return control instanceof Value && this.getCurrentClosure().declarations.isEmpty() && this.getCurrentClosure().statements.isEmpty() && this.kontinuation.size() == 1;
   }
 
   public Closure getCurrentClosure(){

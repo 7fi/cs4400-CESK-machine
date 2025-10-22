@@ -1,0 +1,8 @@
+((class C (f)
+    (method a (x)
+        (this --> f = x)
+        (this --> f)))
+ (def one 1.0)
+ (def two 2.0)
+ (def c (new C (one)))
+ (c --> a (two)))
