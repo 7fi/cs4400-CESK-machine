@@ -17,16 +17,10 @@ public class ClassConstructor implements Expression, StepThrough {
     return null;
   }
 
-  //  (new ClassName (Variable^*))
   @Override
   public void validate(Environment env, ValidationResult vr) {
-    if(!env.containsClass(this.className)) {
-      vr.add("\"undeclared variable error\"");
-    }
-
-    for(Variable variable: variables){
-      variable.validate(env, vr);
-    }
+    ValidatorUtil.hasUndeclaredVariableError(className, env, vr);
+    ValidatorUtil.validateChildren(this.variables, env, vr);
   }
 
   @Override
@@ -38,12 +32,6 @@ public class ClassConstructor implements Expression, StepThrough {
       System.out.print("\"run-time error\"");
       System.exit(1);
     }
-//    new C (x)
-//c-> x
-// class c (x)
-// (def x 10.0)
-// (def y = (new C (x)))
-// (y --> x)
 
     Map<Variable, Location> fields = new HashMap<>();
     for(Variable variable: this.variables){

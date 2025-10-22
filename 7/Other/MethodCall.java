@@ -16,9 +16,7 @@ public class MethodCall implements Expression, StepThrough  {
   public void validate(Environment env, ValidationResult vr) {
     lhs.validate(env, vr);
     // Don't validate method name at this point because it is undecidable
-    for(Variable variable: variables){
-      variable.validate(env, vr);
-    }
+    ValidatorUtil.validateChildren(variables, env, vr);
   }
 
   @Override

@@ -27,33 +27,27 @@ public class ProgramNode implements Program {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
-
     Environment newEnv = new Environment(env);
+    this.validateClasses(newEnv, vr);
+    ValidatorUtil.validateChildren(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(statements, newEnv, vr);
+    this.finalExpression.validate(newEnv, vr);
+  }
 
+  private void validateClasses(Environment env, ValidationResult vr) {
     List<Variable> classNames = new ArrayList<>();
     for (Class c : classes) {
       classNames.add(((ClassNode) c).className);
-      newEnv.classes.put(((ClassNode) c).className, c);
     }
 
-    HashSet<Variable> uniqueNames = new HashSet<>(classNames);
-    if (uniqueNames.size() != classNames.size()) {
+    if (ValidatorUtil.notAllUnique(classNames)) {
       vr.add("\"duplicate class name\"");
+    } else {
+      for (Class c : classes) {
+        env.classes.put(((ClassNode) c).className, c);
+      } 
     }
 
-    for (Class ourClass : classes){
-      ourClass.validate(newEnv, vr);
-    }
-    for (Declaration dec : declarations) {
-      dec.validate(newEnv, vr);
-      newEnv.variables.put(((DeclarationNode) dec).variable, new Location());
-    }
-
-    for (Statement stmt : statements) {
-      stmt.validate(newEnv, vr);
-    }
-
-
-    this.finalExpression.validate(newEnv, vr);
+    ValidatorUtil.validateChildren(classes, env, vr);
   }
 }

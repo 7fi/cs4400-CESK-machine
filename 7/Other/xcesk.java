@@ -3,7 +3,6 @@ public class xcesk {
   public static void runCESK(CESKState cesk){
     // limit for while loop
     int tickCount = Integer.MAX_VALUE;
-//    int tickCount = 500;
 
     while (!cesk.isFinal() && tickCount > 0) {
       cesk = xcesk.transition(cesk);

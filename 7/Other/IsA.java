@@ -10,9 +10,7 @@ public class IsA implements Expression,StepThrough {
   @Override
   public void validate(Environment env, ValidationResult vr) {
     lhs.validate(env, vr);
-    if (!env.containsClass(this.className)) {
-      vr.add("\"undeclared variable error\"");
-    }
+    ValidatorUtil.hasUndeclaredVariableError(className, env, vr);
   }
 
   @Override
