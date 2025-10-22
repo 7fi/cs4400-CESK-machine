@@ -35,7 +35,6 @@ public class ProgramNode implements Program {
       classNames.add(((ClassNode) c).className);
       newEnv.classes.put(((ClassNode) c).className, c);
     }
-    System.err.println(newEnv.classes);
 
     HashSet<Variable> uniqueNames = new HashSet<>(classNames);
     if (uniqueNames.size() != classNames.size()) {

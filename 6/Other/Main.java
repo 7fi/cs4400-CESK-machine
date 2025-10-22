@@ -5,7 +5,6 @@ public class Main {
     ValidationResult vr = new ValidationResult();
     AST.validate(new Environment(), vr);
 
-    // TODO: duplicate class name, duplicate method, field, or parameter name, undeclared variable error
     if (vr.ok()) {
       System.out.print("\"belongs\"");
 

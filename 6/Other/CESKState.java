@@ -5,18 +5,11 @@ import java.util.Stack;
 
 public class CESKState {
   public ASTNode control = new Search();
-//   public Environment environment = new Environment();
 
   // store (only 1 of)
-// mapping <locations, expression>
   public Map<Location, GoodNumber> store = new HashMap<Location, GoodNumber>();
   // kontinuation
   public Stack<Closure> kontinuation = new Stack<Closure>();
-//  public List<Statement> statements;
-//  public Expression finalExpression;
-  // environment:
-// mapping< varaible, location>public Map<Variable, Location> environment = new HashMap<>();
-
 
   public CESKState() {}
   public CESKState(ProgramNode k) {
@@ -25,12 +18,6 @@ public class CESKState {
 
   public GoodNumber evaluateVar(VariableNode var) {
     Location loc = this.getEnvironment().get(var);
-
-//    System.err.println("Getting variable: " + var.name + " at location: " + loc + " With value" + store.get(loc).toString());
-//    System.err.println("Printing Store:");
-//    for (Map.Entry<Location, GoodNumber> pair : store.entrySet()) {
-//    System.err.println(pair.getKey().toString() + ", " + pair.getValue().toString());
-//    }
 
     return store.get(loc);
   }
@@ -45,7 +32,6 @@ public class CESKState {
   }
 
   public Closure getCurrentClosure(){
-//    System.err.println(kontinuation.size());
     return kontinuation.peek();
   }
 

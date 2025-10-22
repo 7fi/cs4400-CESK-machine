@@ -29,6 +29,7 @@ public class xparse {
 //        for (ErrorNode error : errors) {
 //          System.err.println(error);
 //        }
+
         System.exit(1);
       }
       return AST;
@@ -50,7 +51,7 @@ public class xparse {
     return new LispParser(tzr);
   }
 
-  // Program ::= (Statement^* Expression)
+  // Program ::= (Class^* Declaration^* Statement^* Expression)
   private static Program parseProgram(Expr expr) {
     if (!(expr instanceof ExprList list)) {
       ErrorNode err = new ErrorNode("Program must be list", expr);
@@ -105,6 +106,7 @@ public class xparse {
     }
     return declarations;
   }
+
 /**
  *
  * endIndex := list.size() --> Statements || list.size() -1 --> program
@@ -150,6 +152,7 @@ public class xparse {
 
     return new ClassNode(className, fieldNames, methods);
   }
+
   private static List<iMethod> parseMethods(List<Expr> list){
     List<iMethod> methods = new ArrayList<>();
     for(Expr expr: list){

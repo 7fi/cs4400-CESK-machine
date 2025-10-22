@@ -8,5 +8,6 @@ public final class ValidationResult {
   public boolean ok() { return errors.isEmpty(); }
   public List<String> messages() { return errors; }
   public Optional<String> first() {
-    return errors.isEmpty() ? Optional.empty() : Optional.of(errors.getFirst()); }
+    return errors.isEmpty() ? Optional.empty() : Optional.of(errors.getFirst());
+  }
 }
