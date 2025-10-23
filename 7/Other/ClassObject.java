@@ -22,8 +22,8 @@ public class ClassObject implements Value {
 
   @Override
   public CESKState step(CESKState cesk) {
-    if (xcesk.closureStatementsAreMt(cesk)
-            && xcesk.closeureDeclerationsAreMt(cesk)
+    if (cesk.closureStatementsAreMt()
+            && cesk.closeureDeclerationsAreMt()
             && cesk.getCurrentClosure().finalExpression != null){
       // This should only be possible in the final state
 //      System.err.println("Popping in class object");
@@ -33,7 +33,7 @@ public class ClassObject implements Value {
 
     ClassObject classObject = (ClassObject) cesk.control;
     // DECLARATION LOGIC
-    if (!xcesk.closeureDeclerationsAreMt(cesk)){
+    if (!cesk.closeureDeclerationsAreMt()){
       return cesk.getCurrentClosure().declarations.get(0).transition(cesk, classObject);
     }
 

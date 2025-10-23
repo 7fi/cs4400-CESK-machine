@@ -41,4 +41,16 @@ public class CESKState {
     return getCurrentClosure().environment;
   }
 
+  public boolean closureStatementsAreMt() {
+    return this.getCurrentClosure().statements.isEmpty();
+  }
+
+  public boolean kontinutationIsAtBase() {
+    return this.kontinuation.size() == 1;
+  }
+  public boolean closeureDeclerationsAreMt() {
+    return  this.getCurrentClosure().declarations.isEmpty();
+  }
+
+
 }

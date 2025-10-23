@@ -48,27 +48,31 @@ public class MethodCall implements Expression, StepThrough  {
     // after
     cesk.control = new Search();
 
-    Environment env = new Environment();
-    env.classes.putAll(cesk.getEnvironment().classes);
-    //Environment newEnv = new Environment(cesk.getEnvironment()); // TODO dont include variables declared outside
+    Environment methodEnv = new Environment();
+    methodEnv.classes.putAll(cesk.getEnvironment().classes);
 
     // thisL = ...
     // s = [thisL = obj],...
     VariableNode thisvar = new VariableNode("this");
-    env.put(thisvar);
-    cesk.store.put(env.get(thisvar),o);
-   // System.err.print(env.toString());
-
-    // add parameters to the environment (and the store)
+    methodEnv.put(thisvar);
+    cesk.store.put(methodEnv.get(thisvar),o);
 
     //s[xl* = v*]
     for(int i = 0; i < variables.size(); i++){
-      cesk.store.put(env.put((VariableNode) m.parameters.get(i)), cesk.evaluateVar(this.variables.get(i)));
-//      cesk.storeVar((VariableNode) m.parameters.get(i), cesk.evaluateVar(this.variables.get(i)));
+      // Put parameter into method environment
+      VariableNode parami =(VariableNode) m.parameters.get(i);
+      Location newLoc = methodEnv.put(parami);
+
+      // get value of variable being passed in
+      VariableNode variableNodeI = (VariableNode) this.variables.get(i);
+      Value newVal = cesk.evaluateVar(variableNodeI);
+
+      // store corresponding parameters with the value passed in
+      cesk.store.put(newLoc, newVal);
     }
 
     // push[cl, k]
-    Closure closure = new Closure(new BlockNode(m.declarations, m.statements), env, m.finalExpression);
+    Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
     cesk.kontinuation.push(closure);
 
     return cesk;

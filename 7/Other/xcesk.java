@@ -42,14 +42,6 @@ public class xcesk {
       return cesk;
   }
 
-  public static boolean closureStatementsAreMt(CESKState cesk) {
-    return cesk.getCurrentClosure().statements.isEmpty();
-  }
-
-  public static boolean closeureDeclerationsAreMt(CESKState cesk) {
-    return  cesk.getCurrentClosure().declarations.isEmpty();
-  }
-
   public static CESKState load(ProgramNode AST){
     return new CESKState(AST);
   }
