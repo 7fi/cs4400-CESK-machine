@@ -7,7 +7,7 @@ public class xcesk {
 
     while (!cesk.isFinal() && tickCount > 0) {
       if (Integer.MAX_VALUE - tickCount < 60){
-        System.err.println(cesk.kontinuation.size());
+//        System.err.println(cesk.kontinuation.size());
 //        System.err.println(cesk.getEnvironment());
       }
       cesk = xcesk.transition(cesk);
@@ -53,8 +53,8 @@ public class xcesk {
 
   public static void unload(CESKState cesk){
     if(cesk.control instanceof GoodNumber g){
-      System.out.print(Double.toString(g.value));
-    } else if (cesk.control instanceof ClassNode c){
+      System.out.print(g.value);
+    } else if (cesk.control instanceof ClassObject){
       System.out.print("\"object\"");
     } else {
       System.out.print("\"run-time error\"");
