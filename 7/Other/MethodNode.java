@@ -3,18 +3,18 @@ import java.util.HashSet;
 import java.util.List;
 
 public class MethodNode implements iMethod{
-  Variable methodName;
-  List<Variable> parameters;
+  iVariable methodName;
+  List<iVariable> parameters;
   // class
-  List<Declaration> declarations;
-  List<Statement> statements;
-  Expression finalExpression;
+  List<iDeclaration> declarations;
+  List<iStatement> statements;
+  iExpression finalExpression;
 
-  public MethodNode(Variable methodName,
-                    List<Variable> parameters,
-                    List<Declaration> declarations,
-                    List<Statement> statements,
-                    Expression finalExpression){
+  public MethodNode(iVariable methodName,
+                    List<iVariable> parameters,
+                    List<iDeclaration> declarations,
+                    List<iStatement> statements,
+                    iExpression finalExpression){
     this.methodName = methodName;
     this.parameters = new ArrayList<>(parameters);
     this.declarations = new ArrayList<>(declarations);
@@ -23,7 +23,7 @@ public class MethodNode implements iMethod{
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return null;
   }
 
@@ -38,7 +38,7 @@ public class MethodNode implements iMethod{
   }
 
   private void addParametersToEnvironment(Environment env, ValidationResult vr) {
-    for(Variable var : parameters){
+    for(iVariable var : parameters){
       env.variables.put(var, new Location());
     }
   }

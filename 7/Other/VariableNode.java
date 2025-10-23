@@ -1,4 +1,4 @@
-public class VariableNode implements Variable, StepThrough {
+public class VariableNode implements iVariable, iStepThrough {
   String name;
   VariableNode(String n) { this.name = n; }
   public String toString() { return name; }
@@ -26,7 +26,7 @@ public class VariableNode implements Variable, StepThrough {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new VariableNode(this.name);
   }
 
@@ -37,7 +37,7 @@ public class VariableNode implements Variable, StepThrough {
   }
 
   @Override
-  public Expression incrementName() {
+  public iExpression incrementName() {
     return new VariableNode("_" + this.name);
   }
 }

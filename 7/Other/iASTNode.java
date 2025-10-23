@@ -1,4 +1,4 @@
-public interface ASTNode {
+public interface iASTNode {
   void validate(Environment env, ValidationResult vr);
-  ASTNode deepCopy();
+  iASTNode deepCopy();
 }

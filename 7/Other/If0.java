@@ -1,11 +1,11 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class If0 implements Statement {
-  Expression condition;
-  Block thenBlock;
-  Block elseBlock;
-  If0(Expression cond, Block t, Block e) {
+public class If0 implements iStatement {
+  iExpression condition;
+  iBlock thenBlock;
+  iBlock elseBlock;
+  If0(iExpression cond, iBlock t, iBlock e) {
     this.condition = cond;
     this.thenBlock = t;
     this.elseBlock = e;
@@ -18,8 +18,9 @@ public class If0 implements Statement {
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new If0((Expression) this.condition.deepCopy(), (Block) this.thenBlock.deepCopy(), (Block) this.elseBlock.deepCopy());
+  public iASTNode deepCopy() {
+    return new If0((iExpression) this.condition.deepCopy(), (iBlock) this.thenBlock.deepCopy(),
+            (iBlock) this.elseBlock.deepCopy());
   }
 
   @Override
@@ -28,7 +29,7 @@ public class If0 implements Statement {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
     if(!value.isGoodNumber()){
       System.out.println("\"run-time error\" if");
       System.exit(1);
@@ -38,7 +39,7 @@ public class If0 implements Statement {
 
     cesk.control = new Search();
 
-    List<Statement> statements = new ArrayList<>();
+    List<iStatement> statements = new ArrayList<>();
     cesk.getCurrentClosure().statements.remove(0); // remove if branch
 
     if(gn.value == 0){ // true

@@ -5,22 +5,22 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 
-public class ProgramNode implements Program {
+public class ProgramNode implements iProgram {
 
-  List<Class> classes;
-  List<Declaration> declarations;
-  List<Statement> statements;
-  Expression finalExpression;
+  List<iClass> classes;
+  List<iDeclaration> declarations;
+  List<iStatement> statements;
+  iExpression finalExpression;
 
-  ProgramNode(List<Class> classes,List<Declaration> declarations,List<Statement> statements,
-               Expression finalExpression) {
+  ProgramNode(List<iClass> classes,List<iDeclaration> declarations,List<iStatement> statements,
+              iExpression finalExpression) {
     this.classes = new ArrayList<>(classes);
     this.declarations = new ArrayList<>(declarations);
     this.statements =  new ArrayList<>(statements);
     this.finalExpression = finalExpression;
   }
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     // not actually a true copy
     return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
   }
@@ -35,15 +35,15 @@ public class ProgramNode implements Program {
   }
 
   private void validateClasses(Environment env, ValidationResult vr) {
-    List<Variable> classNames = new ArrayList<>();
-    for (Class c : classes) {
+    List<iVariable> classNames = new ArrayList<>();
+    for (iClass c : classes) {
       classNames.add(((ClassNode) c).className);
     }
 
     if (ValidatorUtil.notAllUnique(classNames)) {
       vr.add("\"duplicate class name\"");
     } else {
-      for (Class c : classes) {
+      for (iClass c : classes) {
         env.classes.put(((ClassNode) c).className, c);
       }
     }

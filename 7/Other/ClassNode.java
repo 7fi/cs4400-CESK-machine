@@ -5,12 +5,12 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class ClassNode implements Class{
-  Variable className;
-  List<Variable> fields;
+public class ClassNode implements iClass{
+  iVariable className;
+  List<iVariable> fields;
   List<iMethod> methods;
 
-  public ClassNode(Variable name, List<Variable> fields, List<iMethod> methods){
+  public ClassNode(iVariable name, List<iVariable> fields, List<iMethod> methods){
     this.className = name;
     this.fields = new ArrayList<>(fields);
     this.methods = new ArrayList<>(methods);
@@ -28,23 +28,23 @@ public class ClassNode implements Class{
     ValidatorUtil.validateChildren(this.methods,classEnv, vr);
   }
 
-  private List<Variable> methodNames() {
-    List<Variable> names = new ArrayList<>();
+  private List<iVariable> methodNames() {
+    List<iVariable> names = new ArrayList<>();
     for (iMethod m : methods) {
       names.add(((MethodNode)m).methodName);
     }
     return names;
   }
 
-  private static boolean allUnique(List<Variable> given) {
+  private static boolean allUnique(List<iVariable> given) {
     return new HashSet<>(given).size() == given.size();
   }
 
-  public boolean containsMethod(Variable methodName) {
+  public boolean containsMethod(iVariable methodName) {
     return this.getMethod(methodName) != null;
   }
 
-  public iMethod getMethod(Variable methodName) {
+  public iMethod getMethod(iVariable methodName) {
     for (iMethod m : methods) {
       if(((MethodNode)m).methodName.equals(methodName)){
         return m;
@@ -54,7 +54,7 @@ public class ClassNode implements Class{
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);
   }
 
@@ -77,7 +77,7 @@ public class ClassNode implements Class{
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("Classname: " + className);
-    for (Variable f : fields) {
+    for (iVariable f : fields) {
       sb.append("Field: " + f);
     }
     return sb.toString();

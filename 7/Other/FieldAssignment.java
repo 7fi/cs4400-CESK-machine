@@ -1,13 +1,13 @@
 public class FieldAssignment extends AssignmentNode {
-  Variable fieldName;
+  iVariable fieldName;
 
-  public FieldAssignment(Variable lhs, Variable fieldName, Expression rhs) {
+  public FieldAssignment(iVariable lhs, iVariable fieldName, iExpression rhs) {
     super(lhs, rhs);
     this.fieldName = fieldName;
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
 
     if(!cesk.evaluateVar(this.lhs).isObject()){
       System.out.print("\"run-time error\"");

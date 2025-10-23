@@ -2,14 +2,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-public class Search implements StepThrough, ASTNode {
+public class Search implements iStepThrough, iASTNode {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new Search();
   }
 
@@ -52,14 +52,14 @@ public class Search implements StepThrough, ASTNode {
 
     // method call: handle tail call
     // rename all variables in final expression
-    Expression finalExpression = cesk.getCurrentClosure().finalExpression;
-    Expression incrementedName = finalExpression.incrementName();
+    iExpression finalExpression = cesk.getCurrentClosure().finalExpression;
+    iExpression incrementedName = finalExpression.incrementName();
     cesk.control = incrementedName;
 
     // If coming out of method call, define all variables in larger scope
     Environment envLvlUp = cesk.kontinuation.get(cesk.kontinuation.size() -2).environment;
     // rename variables to unique name in larger scope
-    for (Variable v : cesk.getEnvironment().variables.keySet()) {
+    for (iVariable v : cesk.getEnvironment().variables.keySet()) {
       cesk.store.put(envLvlUp.put(new VariableNode("_" + v.toString())), cesk.evaluateVar(v));
     }
     https://code-with-me.global.jetbrains.com/Y8m0w-ic3MAVhN_uFJhBUQ

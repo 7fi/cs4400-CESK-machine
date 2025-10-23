@@ -14,7 +14,7 @@ import jfkbits.LispTokenizer;
 public class xparse {
   static List<ErrorNode> errors = new ArrayList<>();
 
-  public static Program parse() {
+  public static iProgram parse() {
 
     Expr example = null; // badd
 
@@ -27,7 +27,7 @@ public class xparse {
       System.exit(1);
     }
 
-    Program AST = parseProgram(example);
+    iProgram AST = parseProgram(example);
 
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
@@ -50,7 +50,7 @@ public class xparse {
   }
 
   // Program ::= (Class^* Declaration^* Statement^* Expression)
-  private static Program parseProgram(Expr expr) {
+  private static iProgram parseProgram(Expr expr) {
     if (!(expr instanceof ExprList list)) {
       return createError("Program must be list", expr);
     }
@@ -58,16 +58,16 @@ public class xparse {
       return createError("Empty program", expr);
     }
 
-    List<Class> classes = getClasses(0, list);
-    List<Declaration> declarations = getDeclarations(classes.size(),list);
-    List<Statement> statements = getStatements(classes.size()+ declarations.size(), list.size() -1,
+    List<iClass> classes = getClasses(0, list);
+    List<iDeclaration> declarations = getDeclarations(classes.size(),list);
+    List<iStatement> statements = getStatements(classes.size()+ declarations.size(), list.size() -1,
             list);
-    Expression finalExpr = parseExpression(list.getLast());
+    iExpression finalExpr = parseExpression(list.getLast());
     return new ProgramNode(classes, declarations,statements, finalExpr);
   }
 
-  private static List<Class> getClasses(int startIndex, ExprList list){
-    List<Class> classes = new ArrayList<>();
+  private static List<iClass> getClasses(int startIndex, ExprList list){
+    List<iClass> classes = new ArrayList<>();
     for(int i = startIndex; i < list.size() - 1; i++){
       if (!(list.get(i) instanceof ExprList)) {
         ErrorNode err = createError("Class must be list", list.get(i));
@@ -83,8 +83,8 @@ public class xparse {
     return classes;
   }
 
-  private static List<Declaration> getDeclarations(int startIndex, ExprList list) {
-    List<Declaration> declarations = new ArrayList<>();
+  private static List<iDeclaration> getDeclarations(int startIndex, ExprList list) {
+    List<iDeclaration> declarations = new ArrayList<>();
     for (int i = startIndex; i < list.size() - 1; i++) {
       if (!(list.get(i) instanceof ExprList )) {
         ErrorNode err = createError("Declaration must be list", list.get(i));
@@ -112,8 +112,8 @@ public class xparse {
    *    it will result in an error node HERE (not getdeclerations) sine we act as if
    *    stmt1 is the starting point for our stmts, not stmt2
    **/
-  private static List<Statement> getStatements(int startIndex, int endIndex, ExprList list) {
-    List<Statement> statements = new ArrayList<>();
+  private static List<iStatement> getStatements(int startIndex, int endIndex, ExprList list) {
+    List<iStatement> statements = new ArrayList<>();
     for (int i = startIndex; i < endIndex; i++) {
       statements.add(parseStatement(list.get(i)));
     }
@@ -121,7 +121,7 @@ public class xparse {
   }
 
   // Class ::= (class ClassName (FieldName*) Method*)
-  private static Class parseClass(Expr expr){
+  private static iClass parseClass(Expr expr){
     if (!(expr instanceof ExprList innerList)) {
       return createError("Classes must be list", expr);
     }
@@ -132,8 +132,8 @@ public class xparse {
       return createError("Invalid declaration", expr);
     }
 
-    Variable className = parseVariable(innerList.get(1));
-    List<Variable> fieldNames = parseVariableList(innerList.get(2));
+    iVariable className = parseVariable(innerList.get(1));
+    List<iVariable> fieldNames = parseVariableList(innerList.get(2));
     List<iMethod> methods = parseMethods(innerList.subList(3, innerList.size()));
 
     return new ClassNode(className, fieldNames, methods);
@@ -162,17 +162,17 @@ public class xparse {
       return createError("Invalid method declaration", expr);
     }
 
-    Variable methodName = parseVariable(innerList.get(1));
-    List<Variable> parameters = parseVariableList(innerList.get(2));
-    List<Declaration> declarations = getDeclarations(3, innerList);
-    List<Statement> statements = getStatements(3 + declarations.size(),
+    iVariable methodName = parseVariable(innerList.get(1));
+    List<iVariable> parameters = parseVariableList(innerList.get(2));
+    List<iDeclaration> declarations = getDeclarations(3, innerList);
+    List<iStatement> statements = getStatements(3 + declarations.size(),
             innerList.size() - 1, innerList);
-    Expression finalExpression = parseExpression(innerList.getLast());
+    iExpression finalExpression = parseExpression(innerList.getLast());
     return new MethodNode(methodName, parameters, declarations, statements, finalExpression);
   }
 
   // Declaration ::= (def Variable Expression)
-  private static Declaration parseDeclaration(Expr expr) {
+  private static iDeclaration parseDeclaration(Expr expr) {
     if (!(expr instanceof ExprList innerList)) {
       return createError("Declaration must be list", expr);
     }
@@ -184,12 +184,12 @@ public class xparse {
       return createError("Invalid declaration", expr);
     }
 
-    Variable v = parseVariable(innerList.get(1));
-    Expression e = parseExpression(innerList.get(2));
+    iVariable v = parseVariable(innerList.get(1));
+    iExpression e = parseExpression(innerList.get(2));
     return new DeclarationNode(v,e);
   }
 
-  private static Statement parseStatement(Expr expr) {
+  private static iStatement parseStatement(Expr expr) {
     return switch (expr) {
       case ExprList list when list.size() == 3 && isAtom(list.get(0), "while0") ->
               new While0(parseExpression(list.get(1)), parseBlock(list.get(2)));
@@ -217,7 +217,7 @@ public class xparse {
 
   // Block      ::= Statement
   //              | (block Decleration^* Statement^+)
-  private static Block parseBlock(Expr expr) {
+  private static iBlock parseBlock(Expr expr) {
     if (!(expr instanceof ExprList)) {
       return createError("Invalid block", expr);
     }
@@ -226,13 +226,13 @@ public class xparse {
 
     // Case 1: (block Declerations^* Statement+)
     if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
-      List<Declaration> declarations = getDeclarations(1, list);
-      List<Statement> stmts = getStatements(declarations.size() + 1, list.size(),list);
+      List<iDeclaration> declarations = getDeclarations(1, list);
+      List<iStatement> stmts = getStatements(declarations.size() + 1, list.size(),list);
       return new BlockNode(declarations,stmts);
     }
 
     // Case 2: A single statement
-    Statement single = parseStatement(expr);
+    iStatement single = parseStatement(expr);
     if (!(single instanceof ErrorNode)) {
       return new BlockNode(new ArrayList<>(), new ArrayList<>(List.of(single)));
     }
@@ -251,7 +251,7 @@ public class xparse {
   //                | (Variable --> FieldName) -- done
   //                | (Variable --> MethodName (Variable^*)) -- done
   //                | (Variable isa ClassName) -- done
-  private static Expression parseExpression(Expr expr) {
+  private static iExpression parseExpression(Expr expr) {
     if (isGoodNumber(expr)) {
       return new GoodNumber(Double.parseDouble(expr.toString()));
     }
@@ -264,16 +264,16 @@ public class xparse {
       if (list.size() == 3){
         if (isAtom(list.get(0), "new")) {
           // (new ClassName (Variable^*))
-          Variable className = parseVariable(list.get(1));
-          List<Variable> variableList = parseVariableList(list.get(2));
+          iVariable className = parseVariable(list.get(1));
+          List<iVariable> variableList = parseVariableList(list.get(2));
           return new ObjectConstructor(className, variableList);
         }
 
         if (list.get(1) instanceof Atom) {
           String op = list.get(1).toString();
           if (isOperation(op)) {
-            Variable left = parseVariable(list.get(0));
-            Variable right = parseVariable(list.get(2));
+            iVariable left = parseVariable(list.get(0));
+            iVariable right = parseVariable(list.get(2));
             return switch (op) {
               case "+"   -> new AddOp(left, right);
               case "/"   -> new DivideOp(left, right);
@@ -286,9 +286,9 @@ public class xparse {
         }
       } else if(list.size() == 4){
         // (Variable --> MethodName (Variable^*))
-        Variable var = parseVariable(list.get(0));
-        Variable methodName = parseVariable(list.get(2));
-        List<Variable> variables = parseVariableList(list.get(3));
+        iVariable var = parseVariable(list.get(0));
+        iVariable methodName = parseVariable(list.get(2));
+        List<iVariable> variables = parseVariableList(list.get(3));
         return new MethodCall(var, methodName, variables);
       }
     }
@@ -296,13 +296,13 @@ public class xparse {
     return createError("Invalid expression", expr);
   }
 
-  private static List<Variable> parseVariableList(Expr list){
+  private static List<iVariable> parseVariableList(Expr list){
     if(!(list instanceof ExprList varList)){
       ErrorNode err = createError("List of variables must be a list", list);;
-      return new ArrayList<Variable>(List.of(err));
+      return new ArrayList<iVariable>(List.of(err));
     }
 
-    List<Variable> variables = new ArrayList<>();
+    List<iVariable> variables = new ArrayList<>();
     for(Expr expr: varList){
       variables.add(parseVariable(expr));
     }
@@ -336,7 +336,7 @@ public class xparse {
 
 
 
-  private static Variable parseVariable(Expr expr) {
+  private static iVariable parseVariable(Expr expr) {
     if (isVariable(expr)) {
       return new VariableNode(expr.toString());
     }

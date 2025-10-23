@@ -1,14 +1,14 @@
-public class AssignmentNode implements Assignment {
-  Variable lhs;
-  Expression rhs;
-  AssignmentNode(Variable lhs, Expression rhs) {
+public class AssignmentNode implements iAssignment {
+  iVariable lhs;
+  iExpression rhs;
+  AssignmentNode(iVariable lhs, iExpression rhs) {
     this.lhs = lhs;
     this.rhs = rhs;
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new AssignmentNode((Variable) lhs.deepCopy(), (Expression) rhs.deepCopy());
+  public iASTNode deepCopy() {
+    return new AssignmentNode((iVariable) lhs.deepCopy(), (iExpression) rhs.deepCopy());
   }
 
   @Override
@@ -23,7 +23,7 @@ public class AssignmentNode implements Assignment {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
     cesk.storeVar((VariableNode) this.lhs, value);
     cesk.getCurrentClosure().statements.remove(0);
     cesk.control = new Search();

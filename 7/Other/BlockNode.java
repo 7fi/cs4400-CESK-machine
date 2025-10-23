@@ -2,10 +2,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class BlockNode implements Block {
-  List<Declaration> declarations;
-  List<Statement> statements;
-  BlockNode(List<Declaration> declarations,List<Statement> stmts) {
+public class BlockNode implements iBlock {
+  List<iDeclaration> declarations;
+  List<iStatement> statements;
+  BlockNode(List<iDeclaration> declarations,List<iStatement> stmts) {
     this.declarations =  new ArrayList<>(declarations);
     this.statements = new ArrayList<>(stmts);
   }
@@ -17,14 +17,14 @@ public class BlockNode implements Block {
   }
 
   @Override
-  public ASTNode deepCopy() {
-    List<Declaration> decCopies = new ArrayList<>(declarations.size());
-    List<Statement> stmtCopies = new ArrayList<>(statements.size());
-    for (Declaration dec : declarations) {
-      decCopies.add((Declaration) dec.deepCopy());
+  public iASTNode deepCopy() {
+    List<iDeclaration> decCopies = new ArrayList<>(declarations.size());
+    List<iStatement> stmtCopies = new ArrayList<>(statements.size());
+    for (iDeclaration dec : declarations) {
+      decCopies.add((iDeclaration) dec.deepCopy());
     }
-    for (Statement stmt : statements) {
-      stmtCopies.add((Statement) stmt.deepCopy());
+    for (iStatement stmt : statements) {
+      stmtCopies.add((iStatement) stmt.deepCopy());
     }
     return new BlockNode(decCopies, stmtCopies);
   }
@@ -36,7 +36,7 @@ public class BlockNode implements Block {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
     return cesk;
   }
 

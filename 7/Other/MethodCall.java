@@ -1,13 +1,13 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class MethodCall implements Expression, StepThrough  {
-  Variable lhs;
-  Variable methodName;
-  List<Variable> variables;
+public class MethodCall implements iExpression, iStepThrough  {
+  iVariable lhs;
+  iVariable methodName;
+  List<iVariable> variables;
 
 
-  public MethodCall(Variable lhs, Variable methodName, List<Variable> variables){
+  public MethodCall(iVariable lhs, iVariable methodName, List<iVariable> variables){
     this.lhs = lhs;
     this.methodName = methodName;
     this.variables = new ArrayList<>(variables);
@@ -20,7 +20,7 @@ public class MethodCall implements Expression, StepThrough  {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return null;
   }
 
@@ -65,7 +65,7 @@ public class MethodCall implements Expression, StepThrough  {
 
       // get value of variable being passed in
       VariableNode variableNodeI = (VariableNode) this.variables.get(i);
-      Value newVal = cesk.evaluateVar(variableNodeI);
+      iValue newVal = cesk.evaluateVar(variableNodeI);
 
       // store corresponding parameters with the value passed in
       cesk.store.put(newLoc, newVal);
@@ -83,12 +83,12 @@ public class MethodCall implements Expression, StepThrough  {
   }
 
   @Override
-  public Expression incrementName() {
-    List<Variable> variables = new ArrayList<>();
-    for (Variable var : this.variables){
-      variables.add((Variable) var.incrementName());
+  public iExpression incrementName() {
+    List<iVariable> variables = new ArrayList<>();
+    for (iVariable var : this.variables){
+      variables.add((iVariable) var.incrementName());
     }
-    return new MethodCall((Variable)this.lhs.incrementName(), this.methodName, variables);
+    return new MethodCall((iVariable)this.lhs.incrementName(), this.methodName, variables);
   }
 }
 

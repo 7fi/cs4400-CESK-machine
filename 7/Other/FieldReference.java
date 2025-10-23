@@ -1,8 +1,8 @@
-public class FieldReference implements Expression, StepThrough {
-  Variable lhs;
-  Variable fieldName;
+public class FieldReference implements iExpression, iStepThrough {
+  iVariable lhs;
+  iVariable fieldName;
 
-  FieldReference(Variable lhs, Variable fieldName) {
+  FieldReference(iVariable lhs, iVariable fieldName) {
     this.lhs = lhs;
     this.fieldName = fieldName;
   }
@@ -13,13 +13,13 @@ public class FieldReference implements Expression, StepThrough {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return null;
   }
 
   @Override
   public CESKState step(CESKState cesk) {
-    Value o = cesk.evaluateVar(this.lhs);
+    iValue o = cesk.evaluateVar(this.lhs);
 
     if (!o.isObject()) {
       System.out.print("\"run-time error\"");
@@ -41,8 +41,8 @@ public class FieldReference implements Expression, StepThrough {
   }
 
   @Override
-  public Expression incrementName() {
-    return new FieldReference((Variable) this.lhs.incrementName(), this.fieldName);
+  public iExpression incrementName() {
+    return new FieldReference((iVariable) this.lhs.incrementName(), this.fieldName);
   }
 
   @Override

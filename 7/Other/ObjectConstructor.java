@@ -4,17 +4,17 @@ import java.util.List;
 import java.util.Map;
 
 
-public class ObjectConstructor implements Expression, StepThrough {
-  Variable className;
-  List<Variable> variables;
+public class ObjectConstructor implements iExpression, iStepThrough {
+  iVariable className;
+  List<iVariable> variables;
 
-  public ObjectConstructor(Variable className, List<Variable> variables) {
+  public ObjectConstructor(iVariable className, List<iVariable> variables) {
     this.className = className;
     this.variables = new ArrayList<>(variables);
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return null;
   }
 
@@ -27,7 +27,7 @@ public class ObjectConstructor implements Expression, StepThrough {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("ObjectConstructor: " + this.className.toString());
-    for (Variable var : this.variables) sb.append(", ").append(var.toString());
+    for (iVariable var : this.variables) sb.append(", ").append(var.toString());
     return sb.toString();
   }
 
@@ -41,10 +41,10 @@ public class ObjectConstructor implements Expression, StepThrough {
       System.exit(1);
     }
 
-    Map<Variable, Location> fields = new HashMap<>();
-    List<Variable> fieldNames =  ((ClassNode) env.classes.get(this.className)).fields;
+    Map<iVariable, Location> fields = new HashMap<>();
+    List<iVariable> fieldNames =  ((ClassNode) env.classes.get(this.className)).fields;
     for (int i = 0; i < fieldNames.size(); i++) {
-      Value val = cesk.evaluateVar(this.variables.get(i));
+      iValue val = cesk.evaluateVar(this.variables.get(i));
       Location l = new Location();
       cesk.store.put(l, val);
       fields.put(fieldNames.get(i), l);
@@ -55,10 +55,10 @@ public class ObjectConstructor implements Expression, StepThrough {
   }
 
   @Override
-  public Expression incrementName() {
-    List<Variable> variables = new ArrayList<>();
-    for (Variable var : this.variables){
-      variables.add((Variable) var.incrementName());
+  public iExpression incrementName() {
+    List<iVariable> variables = new ArrayList<>();
+    for (iVariable var : this.variables){
+      variables.add((iVariable) var.incrementName());
     }
     return new ObjectConstructor(this.className, variables);
   }

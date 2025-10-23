@@ -1,4 +1,4 @@
-public class GoodNumber implements Expression, StepThrough, Value {
+public class GoodNumber implements iExpression, iStepThrough, iValue {
   public double value;
   GoodNumber(double v) {
 //    boolean withinRange = v >= -1000.0 && v <= 1000.0;
@@ -21,7 +21,7 @@ public class GoodNumber implements Expression, StepThrough, Value {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new GoodNumber(this.value);
   }
 
@@ -57,7 +57,7 @@ public class GoodNumber implements Expression, StepThrough, Value {
   }
 
   @Override
-  public Expression incrementName() {
+  public iExpression incrementName() {
     return this;
   }
 }

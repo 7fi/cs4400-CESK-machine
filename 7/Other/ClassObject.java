@@ -1,11 +1,11 @@
 import java.util.List;
 import java.util.Map;
 
-public class ClassObject implements Value {
-  public Variable className;
-  public Map<Variable, Location> fields;
+public class ClassObject implements iValue {
+  public iVariable className;
+  public Map<iVariable, Location> fields;
 
-  public ClassObject(Variable className, Map<Variable, Location> fields) {
+  public ClassObject(iVariable className, Map<iVariable, Location> fields) {
     this.className = className;
     this.fields = fields;
   }
@@ -41,7 +41,7 @@ public class ClassObject implements Value {
     return cesk.getCurrentClosure().statements.get(0).transition(cesk, classObject);
   }
 
-  public void assignField(CESKState cesk, VariableNode field, Value val){
+  public void assignField(CESKState cesk, VariableNode field, iValue val){
     if(!fields.containsKey(field)){
       System.out.print("\"run-time error\"");
       System.exit(1);
@@ -57,7 +57,7 @@ public class ClassObject implements Value {
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new ClassObject(this.className, this.fields);
   }
 }

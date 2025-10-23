@@ -2,10 +2,10 @@ import java.util.HashSet;
 import java.util.List;
 
 public class ValidatorUtil {
-  public static <T extends ASTNode> void validateChildren(List<T> children, Environment env, ValidationResult vr) {
-    if (!children.isEmpty() && children.get(0) instanceof Declaration) {
-      for (ASTNode node : children) {
-        Declaration dec = (Declaration) node;
+  public static <T extends iASTNode> void validateChildren(List<T> children, Environment env, ValidationResult vr) {
+    if (!children.isEmpty() && children.get(0) instanceof iDeclaration) {
+      for (iASTNode node : children) {
+        iDeclaration dec = (iDeclaration) node;
         dec.validate(env, vr);
         env.variables.put(((DeclarationNode) dec).variable, new Location());
       }
@@ -17,17 +17,17 @@ public class ValidatorUtil {
 
   }
 
-  public static boolean notAllUnique(List<Variable> given) {
+  public static boolean notAllUnique(List<iVariable> given) {
     return new HashSet<>(given).size() != given.size();
   }
 
-  public static void notAllUnique(List<Variable> given, ValidationResult vr) {
+  public static void notAllUnique(List<iVariable> given, ValidationResult vr) {
     if(new HashSet<>(given).size() != given.size()) {
       vr.add("\"duplicate method, field, or parameter name\"");
     }
   }
 
-  public static void hasUndeclaredVariableError(Variable className,
+  public static void hasUndeclaredVariableError(iVariable className,
                                                Environment env,
                                                ValidationResult vr) {
     if (!env.containsClass(className)) {

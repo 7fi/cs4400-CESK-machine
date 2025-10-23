@@ -1,7 +1,8 @@
 import jfkbits.LispParser.Expr;
 
-public class ErrorNode implements Expression, Statement, Variable, Program, Block, Declaration,
- Class, iMethod, ASTNode  {
+public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, iBlock,
+        iDeclaration,
+ iClass, iMethod, iASTNode  {
   String message;
   Expr source;
 
@@ -13,7 +14,7 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   }
 
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return new ErrorNode(this.message, this.source);
   }
 
@@ -28,13 +29,13 @@ public class ErrorNode implements Expression, Statement, Variable, Program, Bloc
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
     return null;
   }
 
 
   @Override
-  public Expression incrementName() {
+  public iExpression incrementName() {
     return this;
   }
 }

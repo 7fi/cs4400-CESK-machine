@@ -1,12 +1,12 @@
 public class AddOp extends BinaryOp{
 
-  public AddOp(Variable lhs, Variable rhs) {
+  public AddOp(iVariable lhs, iVariable rhs) {
     super(lhs, rhs);
   }
 
   public GoodNumber evaluate(CESKState csk) {
-    Value rhs = csk.evaluateVar(this.rhs);
-    Value lhs = csk.evaluateVar(this.lhs);
+    iValue rhs = csk.evaluateVar(this.rhs);
+    iValue lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() ||
             !lhs.isGoodNumber()) {
       System.out.print("\"run-time error\"");
@@ -18,12 +18,12 @@ public class AddOp extends BinaryOp{
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new AddOp((Variable) this.lhs.deepCopy(), (Variable) this.rhs.deepCopy());
+  public iASTNode deepCopy() {
+    return new AddOp((iVariable) this.lhs.deepCopy(), (iVariable) this.rhs.deepCopy());
   }
 
   @Override
-  public Expression incrementName() {
-    return new AddOp((Variable) this.lhs.incrementName(), (Variable) this.rhs.incrementName());
+  public iExpression incrementName() {
+    return new AddOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
   }
 }

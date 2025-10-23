@@ -1,7 +1,7 @@
-public abstract class BinaryOp implements Expression, StepThrough {
-  Variable lhs;
-  Variable rhs;
-  BinaryOp(Variable lhs, Variable rhs) {
+public abstract class BinaryOp implements iExpression, iStepThrough {
+  iVariable lhs;
+  iVariable rhs;
+  BinaryOp(iVariable lhs, iVariable rhs) {
     this.lhs = lhs;
     this.rhs = rhs;
   }

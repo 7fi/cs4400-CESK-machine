@@ -1,8 +1,8 @@
-public class IsA implements Expression,StepThrough {
+public class IsA implements iExpression,iStepThrough {
 
-  Variable lhs;
-  Variable className;
-  public IsA(Variable lhs, Variable className){
+  iVariable lhs;
+  iVariable className;
+  public IsA(iVariable lhs, iVariable className){
     this.lhs = lhs;
     this.className = className;
   }
@@ -18,13 +18,13 @@ public class IsA implements Expression,StepThrough {
     return this.className.toString();
   }
   @Override
-  public ASTNode deepCopy() {
+  public iASTNode deepCopy() {
     return null;
   }
 
   @Override
   public CESKState step(CESKState cesk) {
-    Value lhs = cesk.evaluateVar(this.lhs);
+    iValue lhs = cesk.evaluateVar(this.lhs);
     if (!lhs.isObject()){
       cesk.control = new GoodNumber(1.0);
       return cesk;
@@ -39,7 +39,7 @@ public class IsA implements Expression,StepThrough {
   }
 
   @Override
-  public Expression incrementName() {
-    return new IsA((Variable) this.lhs.incrementName(), (Variable) this.className);
+  public iExpression incrementName() {
+    return new IsA((iVariable) this.lhs.incrementName(), (iVariable) this.className);
   }
 }

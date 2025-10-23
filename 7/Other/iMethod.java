@@ -1,2 +1,2 @@
-public interface iMethod extends ASTNode{
+public interface iMethod extends iASTNode{
 }

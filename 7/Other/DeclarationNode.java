@@ -1,8 +1,8 @@
-public class DeclarationNode implements Declaration {
-  public Variable variable;
-  public Expression expression;
+public class DeclarationNode implements iDeclaration {
+  public iVariable variable;
+  public iExpression expression;
 
-  public DeclarationNode(Variable v, Expression e) {
+  public DeclarationNode(iVariable v, iExpression e) {
     this.variable = v;
     this.expression = e;
   }
@@ -13,12 +13,13 @@ public class DeclarationNode implements Declaration {
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new DeclarationNode((Variable) variable.deepCopy(), (Expression) expression.deepCopy());
+  public iASTNode deepCopy() {
+    return new DeclarationNode((iVariable) variable.deepCopy(),
+            (iExpression) expression.deepCopy());
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value val) {
+  public CESKState transition(CESKState cesk, iValue val) {
     Location envLocation = cesk.getEnvironment().put((VariableNode) this.variable);
     cesk.store.put(envLocation, val);
     cesk.control = new Search();

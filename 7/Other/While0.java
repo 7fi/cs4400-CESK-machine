@@ -1,10 +1,10 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class While0 implements Statement {
-  public Expression condition;
-  public Block body;
-  While0(Expression cond, Block body) {
+public class While0 implements iStatement {
+  public iExpression condition;
+  public iBlock body;
+  While0(iExpression cond, iBlock body) {
     this.condition = cond;
     this.body = body;
   }
@@ -16,8 +16,8 @@ public class While0 implements Statement {
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new While0((Expression) this.condition.deepCopy(),(Block) body.deepCopy());
+  public iASTNode deepCopy() {
+    return new While0((iExpression) this.condition.deepCopy(),(iBlock) body.deepCopy());
   }
 
   @Override
@@ -26,7 +26,7 @@ public class While0 implements Statement {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, Value value) {
+  public CESKState transition(CESKState cesk, iValue value) {
     if(!value.isGoodNumber()){
       System.out.println("\"run-time error\"");
       System.exit(1);
@@ -37,8 +37,8 @@ public class While0 implements Statement {
     cesk.control = new Search();
     if (Double.compare(goodNumber.value, 0.0) == 0){ // true
       // Add block to front of list
-      List<Statement> statements = new ArrayList<>();
-      statements.add((Block) this.body.deepCopy());
+      List<iStatement> statements = new ArrayList<>();
+      statements.add((iBlock) this.body.deepCopy());
       statements.addAll(cesk.getCurrentClosure().statements);
       cesk.getCurrentClosure().statements = statements;
     } else { // false

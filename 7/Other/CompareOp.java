@@ -1,14 +1,14 @@
 import java.util.Map;
 
 public class CompareOp extends BinaryOp {
-  public CompareOp (Variable lhs, Variable rhs) {
+  public CompareOp (iVariable lhs, iVariable rhs) {
     super(lhs, rhs);
   }
 
   public GoodNumber evaluate(CESKState cesk) {
 
-    Value rhs = cesk.evaluateVar(this.rhs);
-    Value lhs = cesk.evaluateVar(this.lhs);
+    iValue rhs = cesk.evaluateVar(this.rhs);
+    iValue lhs = cesk.evaluateVar(this.lhs);
 
     boolean equal = false; // assume not structurally equal
     if((rhs.isGoodNumber() && lhs.isGoodNumber())){
@@ -35,15 +35,15 @@ public class CompareOp extends BinaryOp {
       return false;
     };
 
-    Map<Variable, Location> leftFields = lhs.fields;
-    Map<Variable, Location> rightFields = rhs.fields;
+    Map<iVariable, Location> leftFields = lhs.fields;
+    Map<iVariable, Location> rightFields = rhs.fields;
     if (leftFields.size() != rightFields.size()) {
       return false;
     }
     boolean equal = false;
-    for(Variable v : leftFields.keySet()){
-      Value leftVal = cesk.store.get(rightFields.get(v));
-      Value rightVal = cesk.store.get(rightFields.get(v));
+    for(iVariable v : leftFields.keySet()){
+      iValue leftVal = cesk.store.get(rightFields.get(v));
+      iValue rightVal = cesk.store.get(rightFields.get(v));
       if(leftVal.isObject() && rightVal.isObject()){
         if (!compareObjects(cesk,(ClassObject) leftVal,(ClassObject)rightVal)) {
           return false;
@@ -60,12 +60,12 @@ public class CompareOp extends BinaryOp {
   }
 
   @Override
-  public ASTNode deepCopy() {
-    return new  CompareOp((Variable) lhs.deepCopy(), (VariableNode) rhs.deepCopy());
+  public iASTNode deepCopy() {
+    return new  CompareOp((iVariable) lhs.deepCopy(), (VariableNode) rhs.deepCopy());
   }
 
   @Override
-  public Expression incrementName() {
-    return new CompareOp((Variable) this.lhs.incrementName(), (Variable) this.rhs.incrementName());
+  public iExpression incrementName() {
+    return new CompareOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
   }
 }

@@ -1,6 +1,6 @@
 public class Main {
   public static void main(String[] args) {
-    Program AST = xparse.parse();
+    iProgram AST = xparse.parse();
 
     ValidationResult vr = new ValidationResult();
     AST.validate(new Environment(), vr);

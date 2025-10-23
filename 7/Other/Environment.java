@@ -4,8 +4,8 @@ import java.util.List;
 import java.util.Map;
 
 public class Environment {
-  public Map<Variable, Class> classes;
-  public Map<Variable, Location> variables;
+  public Map<iVariable, iClass> classes;
+  public Map<iVariable, Location> variables;
 
   public Environment() {
     this.classes = new HashMap<>();
@@ -18,14 +18,14 @@ public class Environment {
     this.variables.putAll(parent.variables);
   }
 
-  public boolean containsVariable(Variable v) {
+  public boolean containsVariable(iVariable v) {
     return variables.containsKey(v);
   }
-  public boolean containsClass(Variable className) {
+  public boolean containsClass(iVariable className) {
     return classes.containsKey(className);
   }
 
-  public Location get(Variable var) {
+  public Location get(iVariable var) {
     return variables.get(var);
   }
 
@@ -39,11 +39,11 @@ public class Environment {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("Environment:\n Classes:\n");
-    for(Map.Entry<Variable, Class> entry : classes.entrySet()) {
+    for(Map.Entry<iVariable, iClass> entry : classes.entrySet()) {
       sb.append(entry.getKey().toString() + ": " + entry.getValue().toString() + "\n");
     }
     sb.append("Variables: \n");
-    for(Map.Entry<Variable, Location> entry : variables.entrySet()) {
+    for(Map.Entry<iVariable, Location> entry : variables.entrySet()) {
       sb.append(entry.getKey().toString() + ": " + entry.getValue().toString() + "\n");
     }
     return sb.toString();

@@ -1,3 +1,3 @@
-public interface StepThrough {
+public interface iStepThrough {
   CESKState step(CESKState cesk);
 }

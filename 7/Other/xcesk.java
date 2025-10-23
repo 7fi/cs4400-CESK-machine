@@ -29,7 +29,7 @@ public class xcesk {
 
       if (cesk.control instanceof Search s){
         return s.step(cesk);
-      } else if (cesk.control instanceof Value v) {
+      } else if (cesk.control instanceof iValue v) {
         return v.step(cesk);
       } else if (cesk.control instanceof VariableNode variable) {
         return variable.step(cesk);
