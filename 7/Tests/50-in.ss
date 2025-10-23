@@ -1,0 +1,13 @@
+((class While (count)
+(method w ()
+     (def d (this --> count))
+     (def one -1.0)
+     (def e (d + one))
+     (if0 e
+          (e = e)
+        (block (this --> count = e)
+                (e = (this --> w ()))))
+        e))
+(def u 1000.0)
+(def w (new While (u)))
+(w --> w ()))

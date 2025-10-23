@@ -43,7 +43,7 @@ public class ClassObject implements Value {
 
   public void assignField(CESKState cesk, VariableNode field, Value val){
     if(!fields.containsKey(field)){
-      System.out.print("\"run-time error\"doesnt contain field");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 

@@ -22,7 +22,7 @@ public class FieldReference implements Expression, StepThrough {
     Value o = cesk.evaluateVar(this.lhs);
 
     if (!o.isObject()) {
-      System.out.print("\"run-time error\" field reference");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 

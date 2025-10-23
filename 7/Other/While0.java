@@ -28,7 +28,7 @@ public class While0 implements Statement {
   @Override
   public CESKState transition(CESKState cesk, Value value) {
     if(!value.isGoodNumber()){
-      System.out.println("\"run-time 56error\"");
+      System.out.println("\"run-time error\"");
       System.exit(1);
     }
 

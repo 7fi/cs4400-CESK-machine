@@ -37,7 +37,7 @@ public class ObjectConstructor implements Expression, StepThrough {
 
     // class C does not have the same number of fields as x* has elements
     if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
-      System.out.print("\"run-time error\" obj construction");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 

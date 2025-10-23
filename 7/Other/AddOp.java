@@ -9,7 +9,7 @@ public class AddOp extends BinaryOp{
     Value lhs = csk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() ||
             !lhs.isGoodNumber()) {
-      System.out.print("\"run-time error\" add");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
     GoodNumber lhsGoodNumber = (GoodNumber) lhs;

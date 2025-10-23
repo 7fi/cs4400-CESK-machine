@@ -6,6 +6,10 @@ public class xcesk {
 //    int tickCount = 100;
 
     while (!cesk.isFinal() && tickCount > 0) {
+      if (Integer.MAX_VALUE - tickCount < 60){
+        System.err.println(cesk.kontinuation.size());
+//        System.err.println(cesk.getEnvironment());
+      }
       cesk = xcesk.transition(cesk);
       tickCount--;
     }
@@ -22,6 +26,7 @@ public class xcesk {
 //    if(cesk.getCurrentClosure().statements.size() > 0){
 //     System.err.println("next/current statement: " + cesk.getCurrentClosure().statements.get(0));
 //    }
+
       if (cesk.control instanceof Search s){
         return s.step(cesk);
       } else if (cesk.control instanceof Value v) {

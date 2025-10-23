@@ -4,7 +4,7 @@ public class GoodNumber implements Expression, StepThrough, Value {
 //    boolean withinRange = v >= -1000.0 && v <= 1000.0;
 //
 //    if (!withinRange) {
-//      System.out.print("\"run-time2 error\"");
+//      System.out.print("\"run-time error\"");
 //      System.exit(1);
 //    }
 

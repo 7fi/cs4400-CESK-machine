@@ -28,20 +28,20 @@ public class MethodCall implements Expression, StepThrough  {
   @Override
   public CESKState step(CESKState cesk) {
     if(!cesk.evaluateVar(this.lhs).isObject()){
-      System.out.print("\"run-time error\" method call");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 
     ClassObject o = (ClassObject) cesk.evaluateVar(this.lhs);
     ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
     if(!c.containsMethod(methodName)){
-      System.out.print("\"run-time error\" method call");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 
     MethodNode m = (MethodNode) c.getMethod(methodName);
     if(m.parameters.size() != variables.size()){
-      System.out.print("\"run-time error\" method call");
+      System.out.print("\"run-time error\"");
       System.exit(1);
     }
 
