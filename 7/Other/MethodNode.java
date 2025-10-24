@@ -35,6 +35,7 @@ public class MethodNode implements iMethod{
     ValidatorUtil.notAllUnique(parameters, vr);
     Environment methodEnv = new Environment(env);
     this.addParametersToEnvironment(methodEnv, vr);
+    methodEnv.put(new VariableNode("this"));
     ValidatorUtil.validateChildren(declarations, methodEnv, vr);
     ValidatorUtil.validateChildren(statements, methodEnv, vr);
     finalExpression.validate(methodEnv, vr);
@@ -42,7 +43,7 @@ public class MethodNode implements iMethod{
 
   private void addParametersToEnvironment(Environment env, ValidationResult vr) {
     for(iVariable var : parameters){
-      env.variables.put(var, new Location());
+      env.put((VariableNode) var);
     }
   }
 

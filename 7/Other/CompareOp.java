@@ -54,13 +54,14 @@ public class CompareOp extends BinaryOp {
     }
     boolean equal = false;
     for(iVariable v : leftFields.keySet()){
-      iValue leftVal = cesk.store.get(rightFields.get(v));
+      iValue leftVal = cesk.store.get(leftFields.get(v));
       iValue rightVal = cesk.store.get(rightFields.get(v));
+
       if(leftVal.isObject() && rightVal.isObject()){
         if (!compareObjects(cesk,(ClassObject) leftVal,(ClassObject)rightVal, seen)) {
           return false;
         }
-      } else if(leftVal.isGoodNumber() && rightVal.isGoodNumber()){
+      } else if (leftVal.isGoodNumber() && rightVal.isGoodNumber()){
         if (!compareGoodNums((GoodNumber) leftVal, (GoodNumber) rightVal)) {
           return false;
         }

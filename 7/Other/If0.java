@@ -30,22 +30,23 @@ public class If0 implements iStatement {
 
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
-    if(!value.isGoodNumber()){
-      System.out.println("\"run-time error\"");
-      System.exit(1);
-    }
-
-    GoodNumber gn = (GoodNumber)value;
 
     cesk.control = new Search();
 
     List<iStatement> statements = new ArrayList<>();
     cesk.getCurrentClosure().statements.remove(0); // remove if branch
 
-    if(gn.value == 0){ // true
-      statements.add(this.thenBlock);
-    }else { // false
+    if(!value.isGoodNumber()){
       statements.add(this.elseBlock);
+
+    } else {
+      GoodNumber gn = (GoodNumber) value;
+
+      if(gn.value == 0){ // true
+        statements.add(this.thenBlock);
+      } else { // false
+        statements.add(this.elseBlock);
+      }
     }
 
     statements.addAll(cesk.getCurrentClosure().statements);
