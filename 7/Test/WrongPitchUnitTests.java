@@ -23,7 +23,7 @@ public class WrongPitchUnitTests {
     methodEnv.put(xParam);
 
     // finalExpression = (x + x) to force variable capture/renaming at PITCH
-    Expression added = new AddOp(xParam, xParam);
+    iExpression added = new AddOp(xParam, xParam);
 
     // Push method frame on top (so it's current)
     Closure methodClosure = new Closure(methodBlock, methodEnv, added);
