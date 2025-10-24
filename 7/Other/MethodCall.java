@@ -52,7 +52,9 @@ public class MethodCall implements iExpression, iStepThrough  {
 
     Environment methodEnv = new Environment();
     methodEnv.classes.putAll(cesk.getEnvironment().classes);
-
+    VariableNode thisvar = new VariableNode("this");
+    methodEnv.put(thisvar);
+    cesk.store.put(methodEnv.get(thisvar),o);
     // thisL = ...
     // s = [thisL = obj],...
 
@@ -73,9 +75,7 @@ public class MethodCall implements iExpression, iStepThrough  {
       // store corresponding parameters with the value passed in
       cesk.store.put(newLoc, newVal);
     }
-    VariableNode thisvar = new VariableNode("this");
-//    methodEnv.put(thisvar);
-    cesk.store.put(methodEnv.get(thisvar),o);
+
 
     // push[cl, k]
     Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
