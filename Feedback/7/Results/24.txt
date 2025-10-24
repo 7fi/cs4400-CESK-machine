@@ -1,0 +1,60 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./7/xrun)
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((class C
+     (v)
+     (method
+      checkSelf
+      ()
+      (if0 this (this --> v = 1.0) (this --> v = 88.0))
+      0.0))
+   (def zero 0.0)
+   (def c (new C (zero)))
+   (def garbage (c --> checkSelf ()))
+   (c --> v)))
+(*** expected)
+'(88.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("run-time error"
+    "ERROR subprocess-stdout::18: read-json: bad input starting #\"if\\n\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((class C
+     (x)
+     (method
+      loop
+      (y)
+      (while0
+       (this --> x)
+       (block (def x 50.0) (y = (y + x)) (this --> x = 1.0)))
+      (this --> x)))
+   (def zero 0.0)
+   (def c (new C (zero)))
+   (c --> loop (zero))))
+(*** expected)
+'(1.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/7/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/7/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/7/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/7/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/7/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/7/???/Tests/9-out.ss))
+((passed 5) (total 7) (partial-score 5))
