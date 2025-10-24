@@ -1,1 +1,1 @@
-"undeclared variable error"
+"run-time error"
