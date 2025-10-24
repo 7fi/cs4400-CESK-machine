@@ -14,7 +14,7 @@ public class FieldReference implements iExpression, iStepThrough {
 
   @Override
   public iASTNode deepCopy() {
-    return null;
+    return new FieldReference((iVariable)this.lhs.deepCopy(), (iVariable)this.fieldName.deepCopy());
   }
 
   @Override

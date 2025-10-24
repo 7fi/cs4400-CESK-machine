@@ -19,7 +19,7 @@ public class IsA implements iExpression,iStepThrough {
   }
   @Override
   public iASTNode deepCopy() {
-    return null;
+    return new IsA((iVariable) lhs.deepCopy(),  (iVariable) className.deepCopy());
   }
 
   @Override

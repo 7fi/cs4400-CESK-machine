@@ -15,7 +15,7 @@ public class ObjectConstructor implements iExpression, iStepThrough {
 
   @Override
   public iASTNode deepCopy() {
-    return null;
+    return new ObjectConstructor(this.className, new ArrayList<>(this.variables));
   }
 
   @Override

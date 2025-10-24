@@ -21,7 +21,9 @@ public class MethodCall implements iExpression, iStepThrough  {
 
   @Override
   public iASTNode deepCopy() {
-    return null;
+    return new MethodCall((VariableNode) this.lhs.deepCopy(),
+            (VariableNode)this.methodName.deepCopy(),
+            new ArrayList<>(this.variables));
   }
 
 

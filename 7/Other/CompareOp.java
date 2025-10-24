@@ -1,4 +1,6 @@
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class CompareOp extends BinaryOp {
   public CompareOp (iVariable lhs, iVariable rhs) {
@@ -14,7 +16,8 @@ public class CompareOp extends BinaryOp {
     if((rhs.isGoodNumber() && lhs.isGoodNumber())){
       equal = compareGoodNums((GoodNumber) lhs, (GoodNumber) rhs);
     } else if(rhs.isObject() && lhs.isObject()){
-      equal = compareObjects(cesk, (ClassObject) lhs, (ClassObject) rhs);
+      equal = compareObjects(cesk, (ClassObject) lhs, (ClassObject) rhs,
+              new HashSet<ObjPair>());
     }
 
     return equal ? new GoodNumber(0.0) : new GoodNumber(1.0);
@@ -30,7 +33,16 @@ public class CompareOp extends BinaryOp {
     }
   }
 
-  private boolean compareObjects(CESKState cesk, ClassObject lhs, ClassObject rhs) {
+  private boolean compareObjects(CESKState cesk,
+                                 ClassObject lhs,
+                                 ClassObject rhs,
+                                 Set<ObjPair> seen) {
+    if (lhs == rhs) return true;
+    ObjPair key = new ObjPair(lhs, rhs);
+    if (seen.contains(key)) {
+      return true;
+    }
+    seen.add(key);
     if(!lhs.className.equals(rhs.className)){
       return false;
     };
@@ -45,7 +57,7 @@ public class CompareOp extends BinaryOp {
       iValue leftVal = cesk.store.get(rightFields.get(v));
       iValue rightVal = cesk.store.get(rightFields.get(v));
       if(leftVal.isObject() && rightVal.isObject()){
-        if (!compareObjects(cesk,(ClassObject) leftVal,(ClassObject)rightVal)) {
+        if (!compareObjects(cesk,(ClassObject) leftVal,(ClassObject)rightVal, seen)) {
           return false;
         }
       } else if(leftVal.isGoodNumber() && rightVal.isGoodNumber()){
@@ -68,4 +80,19 @@ public class CompareOp extends BinaryOp {
   public iExpression incrementName() {
     return new CompareOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
   }
+  // identity-based pair for cycle guard
+  private static final class ObjPair {
+    final Object a, b;
+    ObjPair(Object a, Object b) { this.a = a; this.b = b; }
+    @Override public boolean equals(Object o) {
+      if (!(o instanceof ObjPair)) return false;
+      ObjPair p = (ObjPair) o; return p.a == a && p.b == b;
+    }
+    @Override public int hashCode() {
+      return System.identityHashCode(a) * 31 + System.identityHashCode(b);
+    }
+  }
 }
+
+
+

@@ -22,4 +22,10 @@ public class FieldAssignment extends AssignmentNode {
 
     return cesk;
   }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new FieldAssignment((iVariable) lhs.deepCopy(), (iVariable) fieldName.deepCopy(),
+            (iExpression) rhs.deepCopy());
+  }
 }

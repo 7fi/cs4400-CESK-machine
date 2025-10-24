@@ -24,7 +24,10 @@ public class MethodNode implements iMethod{
 
   @Override
   public iASTNode deepCopy() {
-    return null;
+    return new MethodNode((VariableNode) this.methodName.deepCopy(),
+            new ArrayList<>(this.parameters),
+            new ArrayList<>(declarations), new ArrayList<>(statements),
+            (VariableNode)this.finalExpression.deepCopy());
   }
 
   @Override
