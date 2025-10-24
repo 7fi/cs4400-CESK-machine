@@ -24,9 +24,16 @@ public class AssignmentNode implements iAssignment {
 
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
+    //System.err.println("env before" + cesk.getEnvironment().toString());
     cesk.storeVar((VariableNode) this.lhs, value);
     cesk.getCurrentClosure().statements.remove(0);
+  //  System.err.println("env after " + cesk.getEnvironment().toString());
     cesk.control = new Search();
     return cesk;
+  }
+
+  @Override
+  public String toString() {
+    return this.lhs.toString() + this.rhs.toString();
   }
 }

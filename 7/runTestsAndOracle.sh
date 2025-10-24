@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-ROOT="../Feedback/6/Tests"
+ROOT="../Feedback/7/Tests"
 EXEC="./xrun"
 
 if [[ ! -x "$EXEC" ]]; then

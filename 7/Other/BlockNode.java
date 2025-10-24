@@ -31,6 +31,7 @@ public class BlockNode implements iBlock {
 
   @Override
   public void searchTransition(CESKState cesk) {
+   // System.err.println("this block: " + this.toString());
     cesk.getCurrentClosure().statements.remove(0);
     cesk.kontinuation.push(new Closure(this, new Environment(cesk.getEnvironment())));
   }
@@ -42,6 +43,16 @@ public class BlockNode implements iBlock {
 
   @Override
   public String toString() {
-    return this.statements.toString() +  declarations.toString();
+//    if (this.declarations.isEmpty()) {
+    //  return "declerations were empty";
+  //  }
+    StringBuilder sb = new StringBuilder();
+    for (iDeclaration d : declarations) {
+      DeclarationNode dd = (DeclarationNode) d;
+     // System.err.println("adding " + dd.variable.toString());
+      sb.append(d.toString());
+    }
+    return sb.toString()+
+            this.statements.toString();
   }
 }

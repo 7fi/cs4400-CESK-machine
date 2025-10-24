@@ -31,7 +31,7 @@ public class If0 implements iStatement {
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
     if(!value.isGoodNumber()){
-      System.out.println("\"run-time error\" if");
+      System.out.println("\"run-time error\"");
       System.exit(1);
     }
 

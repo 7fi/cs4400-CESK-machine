@@ -26,4 +26,9 @@ public class DeclarationNode implements iDeclaration {
     cesk.getCurrentClosure().declarations.remove(0);
     return cesk;
   }
+
+  @Override
+  public String toString() {
+    return this.variable.toString() + this.expression.toString();
+  }
 }
