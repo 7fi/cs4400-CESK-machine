@@ -1,1 +1,1 @@
-"duplicate class name"
+1.0

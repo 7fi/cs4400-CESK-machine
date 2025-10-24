@@ -8,4 +8,4 @@
 (def field (instance --> f))
 (instance --> f = (instance --> m(one)))
 (one = (instance --> f))
-instance)
+one)
