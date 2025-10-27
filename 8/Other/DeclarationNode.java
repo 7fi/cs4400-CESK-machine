@@ -1,0 +1,34 @@
+public class DeclarationNode implements iDeclaration {
+  public iVariable variable;
+  public iExpression expression;
+
+  public DeclarationNode(iVariable v, iExpression e) {
+    this.variable = v;
+    this.expression = e;
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    this.expression.validate(env, vr);
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new DeclarationNode((iVariable) variable.deepCopy(),
+            (iExpression) expression.deepCopy());
+  }
+
+  @Override
+  public CESKState transition(CESKState cesk, iValue val) {
+    Location envLocation = cesk.getEnvironment().put((VariableNode) this.variable);
+    cesk.store.put(envLocation, val);
+    cesk.control = new Search();
+    cesk.getCurrentClosure().declarations.remove(0);
+    return cesk;
+  }
+
+  @Override
+  public String toString() {
+    return this.variable.toString() + this.expression.toString();
+  }
+}

@@ -1,0 +1,29 @@
+public class AddOp extends BinaryOp{
+
+  public AddOp(iVariable lhs, iVariable rhs) {
+    super(lhs, rhs);
+  }
+
+  public GoodNumber evaluate(CESKState csk) {
+    iValue rhs = csk.evaluateVar(this.rhs);
+    iValue lhs = csk.evaluateVar(this.lhs);
+    if (!rhs.isGoodNumber() ||
+            !lhs.isGoodNumber()) {
+      System.out.print("\"run-time error\"");
+      System.exit(1);
+    }
+    GoodNumber lhsGoodNumber = (GoodNumber) lhs;
+    GoodNumber rhsGoodNumber = (GoodNumber) rhs;
+    return new GoodNumber(lhsGoodNumber.value + rhsGoodNumber.value);
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new AddOp((iVariable) this.lhs.deepCopy(), (iVariable) this.rhs.deepCopy());
+  }
+
+  @Override
+  public iExpression incrementName() {
+    return new AddOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
+  }
+}

@@ -1,0 +1,43 @@
+public class VariableNode implements iVariable, iStepThrough {
+  String name;
+  VariableNode(String n) { this.name = n; }
+  public String toString() { return name; }
+
+  @Override
+  public boolean equals(Object o) {
+    if (o instanceof VariableNode) {
+      return this.name.equals(((VariableNode)o).name);
+    }
+    return false;
+  }
+  public int hashCode() {
+    return this.name.hashCode();
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+//    if(!env.containsVariable(this)){
+//      System.err.println(env.variables);
+//      System.err.println(this.toString());
+//    }
+    if(!env.containsVariable(this)){
+      vr.add("\"undeclared variable error\"");
+    }
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new VariableNode(this.name);
+  }
+
+  @Override
+  public CESKState step(CESKState cesk) {
+    cesk.control = cesk.evaluateVar(this);
+    return cesk;
+  }
+
+  @Override
+  public iExpression incrementName() {
+    return new VariableNode("_" + this.name);
+  }
+}
