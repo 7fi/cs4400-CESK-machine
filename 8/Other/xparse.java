@@ -32,7 +32,7 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
-     // for(ErrorNode error : errors) System.out.println(error);
+      for(ErrorNode error : errors) System.err.println(error);
 
       System.exit(1);
     }
@@ -49,6 +49,11 @@ public class xparse {
     return new LispParser(tzr);
   }
 
+  // System      ::= (Module^*
+  //                   Import^*
+  //                   Declaration^*
+  //                   Statement^*
+  //                   Expression)
   private static iSystem parseSystem(Expr expr) {
     if (!(expr instanceof ExprList list)) {
       return createError("Program must be list", expr);
@@ -56,17 +61,16 @@ public class xparse {
     if (list.isEmpty()) {
       return createError("Empty program", expr);
     }
-    List<Expr> unparsedModules = getItems(0, list, "module");
-    List<iModule> modules = parseModules(unparsedModules);
-    List<Expr> unparsedimports = getItems(modules.size(), list, "import");
-    List<iImport> inputs = parseImports(unparsedimports);
-    List<Expr> unparseddeclarations = getItems(modules.size() + inputs.size(), list, "def");
-    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
-    List<iStatement> statements = getStatements(modules.size() + inputs.size() + declarations.size(), list.size() -1,
-            list);
+    List<iModule> modules = getAndParseItems(0, list.size() -1, list, "module");
+    List<iImport> imports = getAndParseItems(modules.size(),list.size() -1, list, "import");
+    List<iDeclaration> declarations = getAndParseItems(modules.size() + imports.size(),
+            list.size() - 1, list, "def");
+    // special
+    List<iStatement> statements = getAndParseItems(modules.size() + imports.size() + declarations.size(),
+            list.size() -1, list, "statement");
     iExpression finalExpr = parseExpression(list.getLast());
 
-    return new SystemNode(modules, inputs, declarations, statements, finalExpr);
+    return new SystemNode(modules, imports, declarations, statements, finalExpr);
   }
 
 
@@ -79,67 +83,35 @@ public class xparse {
       return createError("Empty program", expr);
     }
 
-    List<Expr> unparsedClasses = getItems(0, list, "class");
-    List<iClass> classes = parseClasses(unparsedClasses);
-    List<Expr> unparseddeclarations = getItems(classes.size(), list, "def");
-    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
-    List<iStatement> statements = getStatements(classes.size()+ declarations.size(), list.size() -1,
-            list);
+    List<iClass> classes = getAndParseItems(0, list.size() -1, list, "class");
+    List<iDeclaration> declarations = getAndParseItems(classes.size(), list.size() -1, list, "def");
+    List<iStatement> statements = getAndParseItems(classes.size()+ declarations.size(), list.size() -1,
+            list, "statement");
     iExpression finalExpr = parseExpression(list.getLast());
     return new ProgramNode(classes, declarations,statements, finalExpr);
   }
 
-  private static List<iClass> parseClasses(List<Expr> list) {
-    List<iClass> classes = new ArrayList<>();
-    for (Expr expr : list) {
-      classes.add(parseClass(expr));
-    }
-    return classes;
-  }
 
-  private static List<iDeclaration> parseDeclerations(List<Expr> list) {
-    List<iDeclaration> declarations = new ArrayList<>();
-    for (Expr expr : list) {
-      declarations.add(parseDeclaration(expr));
-    }
-    return declarations;
-  }
-
-  private static List<iModule> parseModules(List<Expr> list) {
-    List<iModule> modules = new ArrayList<>();
-    for (Expr expr : list) {
-      modules.add(parseModule(expr));
-    }
-    return modules;
-  }
-  private static List<iImport> parseImports(List<Expr> list) {
-    List<iImport> imports = new ArrayList<>();
-    for (Expr expr : list) {
-      imports.add(parseImport(expr));
-    }
-    return imports;
-  }
-
+  //   Module      ::= (module ModuleName Import^* Class)
   private static iModule parseModule(Expr expr) {
-    if (!(expr instanceof ExprList innerList)) {
+    if (!(expr instanceof ExprList list)) {
       return createError("Modules must be list", expr);
     }
-    if (innerList.size() < 3) {
+    if (list.size() < 3) {
       return createError("Module missing required parts ", expr);
     }
-    if (!isAtom(innerList.get(0), "module")) {
+    if (!isAtom(list.get(0), "module")) {
       return createError("Invalid module", expr);
     }
 
-    iVariable moduleName = parseVariable(innerList.get(1));
-    List<Expr> unparsedImports = getItems(2, innerList, "import");
-    List<iImport> imports = parseImports(unparsedImports);
-    iClass classObj = parseClass(innerList.getLast());
+    iVariable moduleName = parseVariable(list.get(1));
+    List<iImport> imports = getAndParseItems(2,list.size() -1, list, "import");
+    iClass classObj = parseClass(list.getLast());
 
     return new ModuleNode(moduleName,imports,classObj);
   }
 
-
+// Import      ::= (import ModuleName)
   private static iImport parseImport(Expr expr) {
     if (!(expr instanceof ExprList innerList)) {
       return createError("Import must be list", expr);
@@ -155,59 +127,32 @@ public class xparse {
     return new ImportNode(moduleName);
   }
 
-  private static List<Expr> getItems(int startIndex, ExprList list, String keyword){
-    List<Expr> listItems = new ArrayList<>();
-    for(int i = startIndex; i < list.size() - 1; i++){
+  private static <T extends iASTNode> List<T> getAndParseItems(int startIndex, int endIndex, ExprList list, String keyword) {
+    List<T> listItems = new ArrayList<>();
+
+    for (int i = startIndex; i < endIndex; i++) {
       if (!(list.get(i) instanceof ExprList)) {
         ErrorNode err = createError("Item must be list", list.get(i));
-//        listItems.add(err);
+        listItems.add((T) err);
+        continue;
       }
+
       ExprList innerList = (ExprList) list.get(i);
-      if(!isAtom(innerList.getFirst(), keyword)){
-        break;
-      }
-      listItems.add(innerList);
+      if (!keyword.equals("statement") && !isAtom(innerList.getFirst(), keyword)) break;
+
+      iASTNode parsed = switch (keyword) {
+        case "import" -> parseImport(innerList);
+        case "module" -> parseModule(innerList);
+        case "class"  -> parseClass(innerList);
+        case "def"    -> parseDeclaration(innerList);
+        case "statement" -> parseStatement(innerList);
+        default       -> createError("Unknown keyword: " + keyword, innerList);
+      };
+
+      listItems.add((T) parsed);
     }
 
     return listItems;
-  }
-
-//
-//  private static List<iDeclaration> getDeclarations(int startIndex, ExprList list) {
-//    List<iDeclaration> declarations = new ArrayList<>();
-//    for (int i = startIndex; i < list.size() - 1; i++) {
-//      if (!(list.get(i) instanceof ExprList )) {
-//        ErrorNode err = createError("Declaration must be list", list.get(i));
-//        declarations.add(err);
-//      }
-//      ExprList innerList = (ExprList) list.get(i);
-//      if(!isAtom(innerList.getFirst(), "def")){
-//        break;
-//      }
-//      declarations.add(parseDeclaration(list.get(i)));
-//    }
-//    return declarations;
-//  }
-
-  /**
-   *
-   * endIndex := list.size() --> Statements || list.size() -1 --> program
-   *  Note to self:
-   *  case:
-   *    dec, dec dec, stmt1, dec, dec stmt2 --> BAD :(
-   *    dec dec dec dec stmt1 stmt1 --> good
-   *    will throw an error when we run parseStatement(Dec)
-   *    this is called once getdeclerations finds a stmt, so in the case of
-   *    ex: dec dec dec stmt1 dec stmt2
-   *    it will result in an error node HERE (not getdeclerations) sine we act as if
-   *    stmt1 is the starting point for our stmts, not stmt2
-   **/
-  private static List<iStatement> getStatements(int startIndex, int endIndex, ExprList list) {
-    List<iStatement> statements = new ArrayList<>();
-    for (int i = startIndex; i < endIndex; i++) {
-      statements.add(parseStatement(list.get(i)));
-    }
-    return statements;
   }
 
   // Class ::= (class ClassName (FieldName*) Method*)
@@ -254,10 +199,9 @@ public class xparse {
 
     iVariable methodName = parseVariable(innerList.get(1));
     List<iVariable> parameters = parseVariableList(innerList.get(2));
-    List<Expr> unparseddeclarations = getItems(3, innerList, "def");
-    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
-    List<iStatement> statements = getStatements(3 + declarations.size(),
-            innerList.size() - 1, innerList);
+    List<iDeclaration> declarations = getAndParseItems(3, innerList.size() -1,innerList, "def");
+    List<iStatement> statements = getAndParseItems(3 + declarations.size(),
+            innerList.size() - 1, innerList, "statement");
     iExpression finalExpression = parseExpression(innerList.getLast());
     return new MethodNode(methodName, parameters, declarations, statements, finalExpression);
   }
@@ -317,9 +261,8 @@ public class xparse {
 
     // Case 1: (block Declerations^* Statement+)
     if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
-      List<Expr> unparseddeclarations = getItems(1, list, "def");
-      List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
-      List<iStatement> stmts = getStatements(declarations.size() + 1, list.size(),list);
+      List<iDeclaration> declarations = getAndParseItems(1, list.size() -1, list, "def");
+      List<iStatement> stmts = getAndParseItems(declarations.size() + 1, list.size(),list, "statement");
       return new BlockNode(declarations,stmts);
     }
 

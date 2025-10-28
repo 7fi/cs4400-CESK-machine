@@ -1,6 +1,0 @@
-((class A () (method a ()
-        (new B ())))
-(class B () (method a ()
-		(new A ())))
-(def x (new A ()))
-(x --> a ()))

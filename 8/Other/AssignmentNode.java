@@ -6,6 +6,8 @@ public class AssignmentNode implements iAssignment {
     this.rhs = rhs;
   }
 
+
+
   @Override
   public iASTNode deepCopy() {
     return new AssignmentNode((iVariable) lhs.deepCopy(), (iExpression) rhs.deepCopy());

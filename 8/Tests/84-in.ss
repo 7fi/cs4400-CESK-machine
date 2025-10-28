@@ -1,0 +1,5 @@
+(class C () (method m (x) (x isa D)))
+(class D () (method m (x) (x isa C)))
+(def c (new C()))
+(def d (new D()))
+(c --> m(d))
