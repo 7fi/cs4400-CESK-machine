@@ -14,7 +14,7 @@ import jfkbits.LispTokenizer;
 public class xparse {
   static List<ErrorNode> errors = new ArrayList<>();
 
-  public static iProgram parse() {
+  public static iSystem parse() {
 
     Expr example = null; // badd
 
@@ -27,7 +27,7 @@ public class xparse {
       System.exit(1);
     }
 
-    iProgram AST = parseProgram(example);
+    iSystem AST = parseSystem(example);
 
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
@@ -49,6 +49,27 @@ public class xparse {
     return new LispParser(tzr);
   }
 
+  private static iSystem parseSystem(Expr expr) {
+    if (!(expr instanceof ExprList list)) {
+      return createError("Program must be list", expr);
+    }
+    if (list.isEmpty()) {
+      return createError("Empty program", expr);
+    }
+    List<Expr> unparsedModules = getItems(0, list, "module");
+    List<iModule> modules = parseModules(unparsedModules);
+    List<Expr> unparsedimports = getItems(modules.size(), list, "import");
+    List<iImport> inputs = parseImports(unparsedimports);
+    List<Expr> unparseddeclarations = getItems(modules.size() + inputs.size(), list, "def");
+    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
+    List<iStatement> statements = getStatements(modules.size() + inputs.size() + declarations.size(), list.size() -1,
+            list);
+    iExpression finalExpr = parseExpression(list.getLast());
+
+    return new SystemNode(modules, inputs, declarations, statements, finalExpr);
+  }
+
+
   // Program ::= (Class^* Declaration^* Statement^* Expression)
   private static iProgram parseProgram(Expr expr) {
     if (!(expr instanceof ExprList list)) {
@@ -58,46 +79,115 @@ public class xparse {
       return createError("Empty program", expr);
     }
 
-    List<iClass> classes = getClasses(0, list);
-    List<iDeclaration> declarations = getDeclarations(classes.size(),list);
+    List<Expr> unparsedClasses = getItems(0, list, "class");
+    List<iClass> classes = parseClasses(unparsedClasses);
+    List<Expr> unparseddeclarations = getItems(classes.size(), list, "def");
+    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
     List<iStatement> statements = getStatements(classes.size()+ declarations.size(), list.size() -1,
             list);
     iExpression finalExpr = parseExpression(list.getLast());
     return new ProgramNode(classes, declarations,statements, finalExpr);
   }
 
-  private static List<iClass> getClasses(int startIndex, ExprList list){
+  private static List<iClass> parseClasses(List<Expr> list) {
     List<iClass> classes = new ArrayList<>();
-    for(int i = startIndex; i < list.size() - 1; i++){
-      if (!(list.get(i) instanceof ExprList)) {
-        ErrorNode err = createError("Class must be list", list.get(i));
-        classes.add(err);
-      }
-      ExprList innerList = (ExprList) list.get(i);
-      if(!isAtom(innerList.getFirst(), "class")){
-        break;
-      }
-      classes.add(parseClass(innerList));
+    for (Expr expr : list) {
+      classes.add(parseClass(expr));
     }
-
     return classes;
   }
 
-  private static List<iDeclaration> getDeclarations(int startIndex, ExprList list) {
+  private static List<iDeclaration> parseDeclerations(List<Expr> list) {
     List<iDeclaration> declarations = new ArrayList<>();
-    for (int i = startIndex; i < list.size() - 1; i++) {
-      if (!(list.get(i) instanceof ExprList )) {
-        ErrorNode err = createError("Declaration must be list", list.get(i));
-        declarations.add(err);
-      }
-      ExprList innerList = (ExprList) list.get(i);
-      if(!isAtom(innerList.getFirst(), "def")){
-        break;
-      }
-      declarations.add(parseDeclaration(list.get(i)));
+    for (Expr expr : list) {
+      declarations.add(parseDeclaration(expr));
     }
     return declarations;
   }
+
+  private static List<iModule> parseModules(List<Expr> list) {
+    List<iModule> modules = new ArrayList<>();
+    for (Expr expr : list) {
+      modules.add(parseModule(expr));
+    }
+    return modules;
+  }
+  private static List<iImport> parseImports(List<Expr> list) {
+    List<iImport> imports = new ArrayList<>();
+    for (Expr expr : list) {
+      imports.add(parseImport(expr));
+    }
+    return imports;
+  }
+
+  private static iModule parseModule(Expr expr) {
+    if (!(expr instanceof ExprList innerList)) {
+      return createError("Modules must be list", expr);
+    }
+    if (innerList.size() < 3) {
+      return createError("Module missing required parts ", expr);
+    }
+    if (!isAtom(innerList.get(0), "module")) {
+      return createError("Invalid module", expr);
+    }
+
+    iVariable moduleName = parseVariable(innerList.get(1));
+    List<Expr> unparsedImports = getItems(2, innerList, "import");
+    List<iImport> imports = parseImports(unparsedImports);
+    iClass classObj = parseClass(innerList.getLast());
+
+    return new ModuleNode(moduleName,imports,classObj);
+  }
+
+
+  private static iImport parseImport(Expr expr) {
+    if (!(expr instanceof ExprList innerList)) {
+      return createError("Import must be list", expr);
+    }
+    if (innerList.size() != 2) {
+      return createError("Import missing required parts ", expr);
+    }
+    if (!isAtom(innerList.get(0), "import")) {
+      return createError("Invalid import", expr);
+    }
+    iVariable moduleName = parseVariable(innerList.get(1));
+
+    return new ImportNode(moduleName);
+  }
+
+  private static List<Expr> getItems(int startIndex, ExprList list, String keyword){
+    List<Expr> listItems = new ArrayList<>();
+    for(int i = startIndex; i < list.size() - 1; i++){
+      if (!(list.get(i) instanceof ExprList)) {
+        ErrorNode err = createError("Item must be list", list.get(i));
+//        listItems.add(err);
+      }
+      ExprList innerList = (ExprList) list.get(i);
+      if(!isAtom(innerList.getFirst(), keyword)){
+        break;
+      }
+      listItems.add(innerList);
+    }
+
+    return listItems;
+  }
+
+//
+//  private static List<iDeclaration> getDeclarations(int startIndex, ExprList list) {
+//    List<iDeclaration> declarations = new ArrayList<>();
+//    for (int i = startIndex; i < list.size() - 1; i++) {
+//      if (!(list.get(i) instanceof ExprList )) {
+//        ErrorNode err = createError("Declaration must be list", list.get(i));
+//        declarations.add(err);
+//      }
+//      ExprList innerList = (ExprList) list.get(i);
+//      if(!isAtom(innerList.getFirst(), "def")){
+//        break;
+//      }
+//      declarations.add(parseDeclaration(list.get(i)));
+//    }
+//    return declarations;
+//  }
 
   /**
    *
@@ -164,7 +254,8 @@ public class xparse {
 
     iVariable methodName = parseVariable(innerList.get(1));
     List<iVariable> parameters = parseVariableList(innerList.get(2));
-    List<iDeclaration> declarations = getDeclarations(3, innerList);
+    List<Expr> unparseddeclarations = getItems(3, innerList, "def");
+    List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
     List<iStatement> statements = getStatements(3 + declarations.size(),
             innerList.size() - 1, innerList);
     iExpression finalExpression = parseExpression(innerList.getLast());
@@ -226,7 +317,8 @@ public class xparse {
 
     // Case 1: (block Declerations^* Statement+)
     if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {
-      List<iDeclaration> declarations = getDeclarations(1, list);
+      List<Expr> unparseddeclarations = getItems(1, list, "def");
+      List<iDeclaration> declarations = parseDeclerations(unparseddeclarations);
       List<iStatement> stmts = getStatements(declarations.size() + 1, list.size(),list);
       return new BlockNode(declarations,stmts);
     }
@@ -354,7 +446,7 @@ public class xparse {
 
   private static boolean isNotKeyword(String s) {
     HashSet<String> keywords = new HashSet<>(Arrays.asList("def","block", "while0", "if0", "+", "=",
-            "/", "==", "class", "method", "isa", "-->", "new"));
+            "/", "==", "class", "method", "isa", "-->", "new", "module", "import"));
     return !keywords.contains(s);
   }
 

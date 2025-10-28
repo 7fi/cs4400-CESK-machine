@@ -67,8 +67,6 @@ public class MethodCall implements iExpression, iStepThrough  {
         continue;
       }
       Location newLoc = methodEnv.put(parami);
-      //System.err.println(methodEnv);
-
 
       // get value of variable being passed in
       VariableNode variableNodeI = (VariableNode) this.variables.get(i);

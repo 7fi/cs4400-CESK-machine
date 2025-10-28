@@ -2,7 +2,7 @@ import jfkbits.LispParser.Expr;
 
 public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, iBlock,
         iDeclaration,
- iClass, iMethod, iASTNode  {
+ iClass, iMethod, iASTNode, iSystem,iModule, iImport  {
   String message;
   Expr source;
 
