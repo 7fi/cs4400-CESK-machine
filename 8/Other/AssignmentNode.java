@@ -43,6 +43,6 @@ public class AssignmentNode implements iAssignment {
 
   @Override
   public String toString() {
-    return this.lhs.toString() + this.rhs.toString();
+    return "( " + this.lhs.toString() + " = " + this.rhs.toString() + ")";
   }
 }

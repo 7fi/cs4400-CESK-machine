@@ -29,4 +29,9 @@ public class AddOp extends BinaryOp{
   public iExpression incrementName() {
     return new AddOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
   }
+
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " + "+ this.rhs.toString() + ")";
+  }
 }

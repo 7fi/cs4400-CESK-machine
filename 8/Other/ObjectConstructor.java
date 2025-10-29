@@ -32,10 +32,14 @@ public class ObjectConstructor implements iExpression, iStepThrough {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("ObjectConstructor: " + this.className.toString());
-    for (iVariable var : this.variables) sb.append(", ").append(var.toString());
+    sb.append("(new ");
+    sb.append(this.className.toString());
+    sb.append("(");
+    for (iVariable var : this.variables) sb.append(var.toString()).append(" ");
+    sb.append(" ))");
     return sb.toString();
   }
+
 
   @Override
   public CESKState step(CESKState cesk) {

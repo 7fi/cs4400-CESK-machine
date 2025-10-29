@@ -38,7 +38,7 @@ public class ValidatorUtil {
                                                Environment env,
                                                ValidationResult vr) {
     if (!env.containsClass(className)) {
-      vr.add(new ASTErrorNode(new VariableNode(""), "\"undeclared variable error\""));
+      vr.add(new ASTErrorNode(className, "\"undeclared variable error\""));
     }
   }
 }

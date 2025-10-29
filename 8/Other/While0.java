@@ -53,4 +53,9 @@ public class While0 implements iStatement {
     }
     return cesk;
   }
+
+  @Override
+  public String toString() {
+    return "(while0 " + this.condition.toString() + " " + this.body.toString() + ")";
+  }
 }

@@ -11,6 +11,6 @@ public final class ValidationResult {
     return errors.isEmpty();
   }
   public String getError() {
-    return errors.isEmpty() ? "" : errors.getFirst().message + errors.getFirst().nodeWhereErrorOccured.toString();
+    return errors.isEmpty() ? "" : errors.getFirst().message;
   }
 }

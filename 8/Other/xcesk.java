@@ -47,8 +47,8 @@ public class xcesk {
       return cesk;
   }
 
-  public static CESKState load(ProgramNode AST){
-    return new CESKState(AST);
+  public static CESKState load(iProgram AST){
+    return new CESKState((ProgramNode) AST);
   }
 
   public static void unload(CESKState cesk){

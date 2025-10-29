@@ -93,6 +93,10 @@ public class CompareOp extends BinaryOp {
       return System.identityHashCode(a) * 31 + System.identityHashCode(b);
     }
   }
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " == "+ this.rhs.toString() + ")";
+  }
 }
 
 

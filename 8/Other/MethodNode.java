@@ -55,8 +55,18 @@ public class MethodNode implements iMethod{
     }
   }
 
-//  @Override
-//  public String toString() {
-//    return "(method " + methodName + "(" + ")" + ")";
-//  }
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(method ");
+    sb.append(this.methodName.toString());
+    sb.append(" (");
+    for (iVariable  param: this.parameters) sb.append(param.toString()).append(" ");
+    sb.append(") ");
+    for (iDeclaration dec: this.declarations) sb.append(dec.toString()).append(" ");
+    for (iStatement stmt: this.statements) sb.append(stmt.toString()).append(" ");
+    sb.append(this.finalExpression.toString());
+    sb.append(")");
+    return sb.toString();
+  }
 }

@@ -53,4 +53,17 @@ public class SystemNode implements iSystem{
     }
     return new ProgramNode(classes, this.declarations,this.statements, this.finalExpression);
   }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(");
+    for (iModule m : modules) sb.append(m.toString()).append(" ");
+    for (iImport i : imports) sb.append(i.toString()).append(" ");
+    for (iDeclaration dec : declarations) sb.append(dec.toString()).append(" ");
+    for (iStatement stmt: statements) sb.append(stmt.toString()).append(" ");
+    sb.append(this.finalExpression.toString());
+    sb.append(")");
+    return sb.toString();
+  }
 }

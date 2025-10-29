@@ -31,4 +31,9 @@ public class FieldAssignment extends AssignmentNode {
     return new FieldAssignment((iVariable) lhs.deepCopy(), (iVariable) fieldName.deepCopy(),
             (iExpression) rhs.deepCopy());
   }
+
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " --> " + this.fieldName.toString() + " = " + this.rhs.toString() + ")";
+  }
 }

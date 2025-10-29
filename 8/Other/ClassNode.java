@@ -88,10 +88,13 @@ public class ClassNode implements iClass{
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("Classname: " + className);
-    for (iVariable f : fields) {
-      sb.append("Field: " + f);
-    }
+    sb.append("(class ");
+    sb.append(this.className.toString());
+    sb.append("(");
+    for (iVariable p: this.fields) sb.append(p.toString()).append(" ");
+    sb.append(")");
+    for (iMethod var : this.methods) sb.append(var.toString()).append(" ");
+    sb.append(")");
     return sb.toString();
   }
 }

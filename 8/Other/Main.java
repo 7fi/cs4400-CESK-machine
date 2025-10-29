@@ -8,16 +8,20 @@ public class Main {
     ValidationResult vr = new ValidationResult();
     AST.validate(new Environment(), vr);
 
+    System.err.println(AST);
+    System.err.println("^ before --Linker-- after v");
+
     Map<iVariable, iVariable> renamed = new HashMap<>();
     AST.link(renamed, new VariableNode(""));
+
     iProgram programAST = ((SystemNode)AST).transformToProgram();
     programAST.validate(new Environment(), vr);
+    System.err.println(programAST);
 
     if (vr.ok()) {
-      System.out.println("belongs");
-//      CESKState cesk = xcesk.load((ProgramNode) AST);
-//      xcesk.runCESK(cesk);
-//      xcesk.unload(cesk);
+      CESKState cesk = xcesk.load(programAST);
+      xcesk.runCESK(cesk);
+      xcesk.unload(cesk);
     } else {
       String error = vr.getError();
       System.out.print(error);

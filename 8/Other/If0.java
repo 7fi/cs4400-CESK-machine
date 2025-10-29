@@ -63,4 +63,9 @@ public class If0 implements iStatement {
 
     return cesk;
   }
+
+  @Override
+  public String toString() {
+    return "(if0 " + this.condition.toString() + " " + this.thenBlock.toString() + " " + this.elseBlock.toString() + ")";
+  }
 }

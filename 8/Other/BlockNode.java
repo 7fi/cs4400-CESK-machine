@@ -50,16 +50,15 @@ public class BlockNode implements iBlock {
 
   @Override
   public String toString() {
-//    if (this.declarations.isEmpty()) {
-    //  return "declerations were empty";
-  //  }
     StringBuilder sb = new StringBuilder();
+    sb.append("(block ");
     for (iDeclaration d : declarations) {
-      DeclarationNode dd = (DeclarationNode) d;
-     // System.err.println("adding " + dd.variable.toString());
       sb.append(d.toString());
     }
-    return sb.toString()+
-            this.statements.toString();
+    for (iStatement stmt : statements) {
+      sb.append(stmt.toString());
+    }
+    sb.append(")");
+    return sb.toString();
   }
 }

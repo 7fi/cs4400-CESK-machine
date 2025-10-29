@@ -24,4 +24,9 @@ public class ImportNode implements iImport {
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
   }
+
+  @Override
+  public String toString() {
+    return "(import " + moduleName + ")";
+  }
 }

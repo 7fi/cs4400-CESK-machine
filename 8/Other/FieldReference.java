@@ -54,6 +54,7 @@ public class FieldReference implements iExpression, iStepThrough {
 
   @Override
   public String toString() {
-    return this.lhs.toString() + "-->" + this.fieldName.toString();
+    return "(" + this.lhs.toString() + " --> " + this.fieldName.toString() + ")";
   }
+
 }

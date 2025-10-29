@@ -17,13 +17,11 @@ public class IsA implements iExpression,iStepThrough {
 
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
-    this.className = old2New.get(this.className);
+    if(old2New.containsKey(this.className)) {
+      this.className = old2New.get(this.className);
+    }
   }
 
-  @Override
-  public String toString() {
-    return this.className.toString();
-  }
   @Override
   public iASTNode deepCopy() {
     return new IsA((iVariable) lhs.deepCopy(),  (iVariable) className.deepCopy());
@@ -48,5 +46,10 @@ public class IsA implements iExpression,iStepThrough {
   @Override
   public iExpression incrementName() {
     return new IsA((iVariable) this.lhs.incrementName(), (iVariable) this.className);
+  }
+
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " isa "+ this.className.toString() + ")";
   }
 }

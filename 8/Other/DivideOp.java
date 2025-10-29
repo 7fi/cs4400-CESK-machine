@@ -37,4 +37,8 @@ public class DivideOp extends BinaryOp {
     return new DivideOp((iVariable) this.lhs.incrementName(), (iVariable) this.rhs.incrementName());
   }
 
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " / "+ this.rhs.toString() + ")";
+  }
 }

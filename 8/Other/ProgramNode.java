@@ -55,4 +55,16 @@ public class ProgramNode implements iProgram {
 
     ValidatorUtil.validateChildren(classes, env, vr);
   }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(");
+    for (iClass c : classes) sb.append(c.toString()).append(" ");
+    for (iDeclaration dec : declarations) sb.append(dec.toString()).append(" ");
+    for (iStatement stmt: statements) sb.append(stmt.toString()).append(" ");
+    sb.append(this.finalExpression.toString());
+    sb.append(")");
+    return sb.toString();
+  }
 }
