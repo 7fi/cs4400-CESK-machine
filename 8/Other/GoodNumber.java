@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class GoodNumber implements iExpression, iStepThrough, iValue {
   public double value;
   GoodNumber(double v) {
@@ -17,6 +19,11 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
+
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
   }
 

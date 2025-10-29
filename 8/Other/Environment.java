@@ -5,9 +5,11 @@ import java.util.Map;
 
 public class Environment {
   public Map<iVariable, iClass> classes;
+  public Map<iVariable, iModule> modules;
   public Map<iVariable, Location> variables;
 
   public Environment() {
+    this.modules = new HashMap<>();
     this.classes = new HashMap<>();
     this.variables = new HashMap<>();
   }
@@ -15,6 +17,7 @@ public class Environment {
   public Environment(Environment parent) {
     this();
     this.classes.putAll(parent.classes);
+    this.modules.putAll(parent.modules);
     this.variables.putAll(parent.variables);
   }
 

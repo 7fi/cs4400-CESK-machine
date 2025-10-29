@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class FieldAssignment extends AssignmentNode {
   iVariable fieldName;
 
@@ -5,6 +7,7 @@ public class FieldAssignment extends AssignmentNode {
     super(lhs, rhs);
     this.fieldName = fieldName;
   }
+
 
   @Override
   public CESKState transition(CESKState cesk, iValue value) {

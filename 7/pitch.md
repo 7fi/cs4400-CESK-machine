@@ -30,7 +30,7 @@ We expect this to return 1.0 because x should NOT be shadowed by the tail call.
      (if0 e
           (e = e)
         (block (this --> count = e)
-                (this --> w ())))
+                (e = (this --> w ()))))
         e))
 (def u 1000.0)
 (def w (new While (u)))
@@ -106,17 +106,21 @@ Start:
 ((class While (count)
     (method w(other)
         (def d (this --> count))
-        (if0 d
+        (def one -1.0)
+        (def e (d + one))
+        (if0 e
             (d = d)
-            (block (this --> count = (d - 1.0))
-(one = (other --> w (this)))))
-            d))
+            (block (this --> count = e)
+            (e = (other --> w (this)))))
+        e))
+
 (class Repeat ()
     (method w(other)
          (other --> w (this))))
 
+(def u 1000.0)
 (def r (new Repeat ()))
-(def w (new While ()))
+(def w (new While (u)))
 (w --> w(r)))
 ```
 

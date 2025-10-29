@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class While0 implements iStatement {
   public iExpression condition;
@@ -18,6 +19,12 @@ public class While0 implements iStatement {
   @Override
   public iASTNode deepCopy() {
     return new While0((iExpression) this.condition.deepCopy(),(iBlock) body.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.condition.link(old2New, prefix);
+    this.body.link(old2New, prefix);
   }
 
   @Override

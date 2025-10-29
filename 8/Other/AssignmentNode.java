@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class AssignmentNode implements iAssignment {
   iVariable lhs;
   iExpression rhs;
@@ -11,6 +13,11 @@ public class AssignmentNode implements iAssignment {
   @Override
   public iASTNode deepCopy() {
     return new AssignmentNode((iVariable) lhs.deepCopy(), (iExpression) rhs.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.rhs.link(old2New, prefix);
   }
 
   @Override

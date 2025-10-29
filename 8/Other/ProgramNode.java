@@ -3,6 +3,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class ProgramNode implements iProgram {
@@ -25,6 +26,10 @@ public class ProgramNode implements iProgram {
     return new ProgramNode(this.classes, this.declarations, this.statements, this.finalExpression);
   }
 
+  public void link(Map<iVariable,iVariable> renamed, iVariable prefix) {
+  }
+
+
   @Override
   public void validate(Environment env, ValidationResult vr) {
     Environment newEnv = new Environment(env);
@@ -41,7 +46,7 @@ public class ProgramNode implements iProgram {
     }
 
     if (ValidatorUtil.notAllUnique(classNames)) {
-      vr.add("\"duplicate class name\"");
+      vr.add(new ASTErrorNode(this,"\"duplicate class name\""));
     } else {
       for (iClass c : classes) {
         env.classes.put(((ClassNode) c).className, c);

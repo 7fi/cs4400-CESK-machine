@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class IsA implements iExpression,iStepThrough {
 
   iVariable lhs;
@@ -11,6 +13,11 @@ public class IsA implements iExpression,iStepThrough {
   public void validate(Environment env, ValidationResult vr) {
     lhs.validate(env, vr);
     ValidatorUtil.hasUndeclaredVariableError(className, env, vr);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.className = old2New.get(this.className);
   }
 
   @Override

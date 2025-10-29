@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public abstract class BinaryOp implements iExpression, iStepThrough {
   iVariable lhs;
   iVariable rhs;
@@ -10,6 +12,11 @@ public abstract class BinaryOp implements iExpression, iStepThrough {
   public void validate(Environment env, ValidationResult vr) {
     lhs.validate(env, vr);
     rhs.validate(env, vr);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
   }
 
   public CESKState step(CESKState cesk) {

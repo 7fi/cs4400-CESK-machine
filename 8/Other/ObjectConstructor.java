@@ -19,10 +19,16 @@ public class ObjectConstructor implements iExpression, iStepThrough {
   }
 
   @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.className = old2New.get(this.className);
+  }
+
+  @Override
   public void validate(Environment env, ValidationResult vr) {
     ValidatorUtil.hasUndeclaredVariableError(className, env, vr);
     ValidatorUtil.validateChildren(this.variables, env, vr);
   }
+
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();

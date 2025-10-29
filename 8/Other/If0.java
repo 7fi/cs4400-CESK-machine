@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class If0 implements iStatement {
   iExpression condition;
@@ -21,6 +22,13 @@ public class If0 implements iStatement {
   public iASTNode deepCopy() {
     return new If0((iExpression) this.condition.deepCopy(), (iBlock) this.thenBlock.deepCopy(),
             (iBlock) this.elseBlock.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.condition.link(old2New, prefix);
+    this.thenBlock.link(old2New, prefix);
+    this.elseBlock.link(old2New, prefix);
   }
 
   @Override

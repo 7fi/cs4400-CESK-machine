@@ -1,3 +1,5 @@
+import java.util.Map;
+
 import jfkbits.LispParser.Expr;
 
 public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, iBlock,
@@ -16,6 +18,11 @@ public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, 
   @Override
   public iASTNode deepCopy() {
     return new ErrorNode(this.message, this.source);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
   }
 
   @Override

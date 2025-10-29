@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 public class Search implements iStepThrough, iASTNode {
@@ -11,6 +12,11 @@ public class Search implements iStepThrough, iASTNode {
   @Override
   public iASTNode deepCopy() {
     return new Search();
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
   }
 
   @Override

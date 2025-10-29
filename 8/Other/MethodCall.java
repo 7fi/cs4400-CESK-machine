@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class MethodCall implements iExpression, iStepThrough  {
   iVariable lhs;
@@ -17,6 +18,11 @@ public class MethodCall implements iExpression, iStepThrough  {
     lhs.validate(env, vr);
     // Don't validate method name at this point because it is undecidable
     ValidatorUtil.validateChildren(variables, env, vr);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
   }
 
   @Override

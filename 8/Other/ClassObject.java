@@ -21,6 +21,11 @@ public class ClassObject implements iValue {
   }
 
   @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
+  }
+
+  @Override
   public CESKState step(CESKState cesk) {
     if (cesk.closureStatementsAreMt()
             && cesk.closeureDeclerationsAreMt()

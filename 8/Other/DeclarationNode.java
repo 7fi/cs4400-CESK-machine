@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class DeclarationNode implements iDeclaration {
   public iVariable variable;
   public iExpression expression;
@@ -16,6 +18,11 @@ public class DeclarationNode implements iDeclaration {
   public iASTNode deepCopy() {
     return new DeclarationNode((iVariable) variable.deepCopy(),
             (iExpression) expression.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    this.expression.link(old2New, prefix);
   }
 
   @Override

@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -56,6 +57,17 @@ public class ClassNode implements iClass{
   @Override
   public iASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> renamed, iVariable prefix) {
+    VariableNode oldName = (VariableNode) this.className.deepCopy();
+    this.className.link(renamed, prefix);
+    renamed.put(oldName, this.className);
+
+    for(iMethod m : methods){
+      m.link(renamed, new VariableNode(""));
+    }
   }
 
 

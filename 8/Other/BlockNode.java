@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 public class BlockNode implements iBlock {
@@ -27,6 +28,12 @@ public class BlockNode implements iBlock {
       stmtCopies.add((iStatement) stmt.deepCopy());
     }
     return new BlockNode(decCopies, stmtCopies);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    ValidatorUtil.linkChildren(declarations, old2New, prefix);
+    ValidatorUtil.linkChildren(statements, old2New, prefix);
   }
 
   @Override

@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class VariableNode implements iVariable, iStepThrough {
   String name;
   VariableNode(String n) { this.name = n; }
@@ -21,7 +23,7 @@ public class VariableNode implements iVariable, iStepThrough {
 //      System.err.println(this.toString());
 //    }
     if(!env.containsVariable(this)){
-      vr.add("\"undeclared variable error\"");
+      vr.add(new ASTErrorNode(this,"\"undeclared variable error\""));
     }
   }
 
@@ -40,4 +42,10 @@ public class VariableNode implements iVariable, iStepThrough {
   public iExpression incrementName() {
     return new VariableNode("_" + this.name);
   }
+
+  public void link(Map<iVariable,iVariable> old2New, iVariable prefix) {
+    String newName = ((VariableNode) prefix).name + "$" + this.name;
+    this.name = newName;
+  }
+
 }

@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 
 public class MethodNode implements iMethod{
   iVariable methodName;
@@ -31,6 +32,13 @@ public class MethodNode implements iMethod{
   }
 
   @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    ValidatorUtil.linkChildren(declarations, old2New, prefix);
+    ValidatorUtil.linkChildren(statements, old2New, prefix);
+    finalExpression.link(old2New, prefix);
+  }
+
+  @Override
   public void validate(Environment env, ValidationResult vr) {
     ValidatorUtil.notAllUnique(parameters, vr);
     Environment methodEnv = new Environment(env);
@@ -47,4 +55,8 @@ public class MethodNode implements iMethod{
     }
   }
 
+//  @Override
+//  public String toString() {
+//    return "(method " + methodName + "(" + ")" + ")";
+//  }
 }

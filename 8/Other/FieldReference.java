@@ -1,3 +1,5 @@
+import java.util.Map;
+
 public class FieldReference implements iExpression, iStepThrough {
   iVariable lhs;
   iVariable fieldName;
@@ -15,6 +17,11 @@ public class FieldReference implements iExpression, iStepThrough {
   @Override
   public iASTNode deepCopy() {
     return new FieldReference((iVariable)this.lhs.deepCopy(), (iVariable)this.fieldName.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
   }
 
   @Override
