@@ -44,8 +44,10 @@ public class VariableNode implements iVariable, iStepThrough {
   }
 
   public void link(Map<iVariable,iVariable> old2New, iVariable prefix) {
-    String newName = ((VariableNode) prefix).name + "$" + this.name;
-    this.name = newName;
+    if(!((VariableNode) prefix).name.equals("")){
+      String newName = ((VariableNode) prefix).name + "$" + this.name;
+      this.name = newName;
+    }
   }
 
 }

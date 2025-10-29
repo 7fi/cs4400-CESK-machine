@@ -36,21 +36,21 @@ public class MethodCall implements iExpression, iStepThrough  {
   @Override
   public CESKState step(CESKState cesk) {
     if(!cesk.evaluateVar(this.lhs).isObject()){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "error occured in evaluating a variable in method call, and was not given an object");
+      return cesk;
     }
 
     ClassObject o = (ClassObject) cesk.evaluateVar(this.lhs);
     ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
     if(!c.containsMethod(methodName)){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "method name does not exist");
+      return cesk;
     }
 
     MethodNode m = (MethodNode) c.getMethod(methodName);
     if(m.parameters.size() != variables.size()){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "different amount of params and variables");
+      return cesk;
     }
 
     // after

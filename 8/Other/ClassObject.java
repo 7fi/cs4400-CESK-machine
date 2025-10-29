@@ -48,8 +48,8 @@ public class ClassObject implements iValue {
 
   public void assignField(CESKState cesk, VariableNode field, iValue val){
     if(!fields.containsKey(field)){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "Field assignment field not found");
+      return;
     }
 
     Location fieldLocation = fields.get(field);

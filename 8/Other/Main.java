@@ -8,15 +8,16 @@ public class Main {
     ValidationResult vr = new ValidationResult();
     AST.validate(new Environment(), vr);
 
-    System.err.println(AST);
-    System.err.println("^ before --Linker-- after v");
 
     Map<iVariable, iVariable> renamed = new HashMap<>();
     AST.link(renamed, new VariableNode(""));
 
     iProgram programAST = ((SystemNode)AST).transformToProgram();
     programAST.validate(new Environment(), vr);
-    System.err.println(programAST);
+
+//    System.err.println(AST);
+//    System.err.println("^ before --Linker-- after v");
+//    System.err.println(programAST);
 
     if (vr.ok()) {
       CESKState cesk = xcesk.load(programAST);

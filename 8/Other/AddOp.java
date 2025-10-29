@@ -6,13 +6,13 @@ public class AddOp extends BinaryOp{
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CESKState csk) {
-    iValue rhs = csk.evaluateVar(this.rhs);
-    iValue lhs = csk.evaluateVar(this.lhs);
+  public GoodNumber evaluate(CESKState cesk) {
+    iValue rhs = cesk.evaluateVar(this.rhs);
+    iValue lhs = cesk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() ||
             !lhs.isGoodNumber()) {
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "Both sides of add operation must be a number");
+      return new GoodNumber(-1);
     }
     GoodNumber lhsGoodNumber = (GoodNumber) lhs;
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;

@@ -5,9 +5,9 @@ import java.util.Stack;
 
 public class CESKState {
   public iASTNode control = new Search();
+  public Environment environment = new Environment(); // not currently used
   public Map<Location, iValue> store = new HashMap<>();
   public Stack<Closure> kontinuation = new Stack<>();
-
 
   public CESKState() {}
   public CESKState(ProgramNode k) {
@@ -30,7 +30,10 @@ public class CESKState {
   }
 
   public boolean isFinal(){
-    return control instanceof iValue && this.getCurrentClosure().declarations.isEmpty() && this.getCurrentClosure().statements.isEmpty() && this.kontinuation.size() == 1;
+    return (control instanceof iValue || control instanceof ErrorNode)
+            && this.getCurrentClosure().declarations.isEmpty()
+            && this.getCurrentClosure().statements.isEmpty()
+            && this.kontinuation.size() == 1;
   }
 
   public Closure getCurrentClosure(){

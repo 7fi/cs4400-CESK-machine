@@ -32,7 +32,7 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
-      for(ErrorNode error : errors) System.err.println(error);
+//      for(ErrorNode error : errors) System.err.println(error);
 
       System.exit(1);
     }

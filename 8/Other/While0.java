@@ -35,8 +35,8 @@ public class While0 implements iStatement {
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
     if(!value.isGoodNumber()){
-      System.out.println("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "was not given a good number in case");
+      return cesk;
     }
 
     GoodNumber goodNumber = (GoodNumber)value;

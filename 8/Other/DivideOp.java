@@ -3,13 +3,13 @@ public class DivideOp extends BinaryOp {
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CESKState csk) {
+  public GoodNumber evaluate(CESKState cesk) {
 
-    iValue rhs = csk.evaluateVar(this.rhs);
-    iValue lhs = csk.evaluateVar(this.lhs);
+    iValue rhs = cesk.evaluateVar(this.rhs);
+    iValue lhs = cesk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "Both sides of divide operation must be a number");
+      return new GoodNumber(-1);
     }
 
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;
@@ -21,9 +21,8 @@ public class DivideOp extends BinaryOp {
 
       return new GoodNumber(ans);
     } else { // divide by zero
-      System.out.print("\"run-time error\"");
-      System.exit(1);
-      return null;
+      cesk.control = new ASTErrorNode(this, "tried to divide by 0");
+      return new GoodNumber(-1);
     }
   }
 

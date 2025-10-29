@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -41,9 +42,22 @@ public class SystemNode implements iSystem{
 
   public void link(Map<iVariable,iVariable> renamed, iVariable prefix) {
     ValidatorUtil.linkChildren(modules, renamed, prefix);
-    ValidatorUtil.linkChildren(declarations, renamed, prefix);
-    ValidatorUtil.linkChildren(statements, renamed, prefix);
-    finalExpression.link(renamed, prefix);
+
+    List<iVariable> importedModuleNames = new ArrayList<>();
+    for (iImport imp : imports) importedModuleNames.add(((ImportNode)imp).moduleName);
+
+    Map<iVariable, iVariable> renamedInScope = new HashMap<>();
+    for(Map.Entry<iVariable, iVariable> entry: renamed.entrySet()){
+      iVariable classNamePrefix = new VariableNode(entry.getValue().toString().split("\\$")[0]);
+
+      if(importedModuleNames.contains(classNamePrefix)){
+        renamedInScope.put(entry.getKey(), entry.getValue());
+      }
+    }
+
+    ValidatorUtil.linkChildren(declarations, renamedInScope, prefix);
+    ValidatorUtil.linkChildren(statements, renamedInScope, prefix);
+    finalExpression.link(renamedInScope, prefix);
   }
 
   public iProgram transformToProgram(){

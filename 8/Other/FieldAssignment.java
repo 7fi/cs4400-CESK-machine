@@ -13,8 +13,8 @@ public class FieldAssignment extends AssignmentNode {
   public CESKState transition(CESKState cesk, iValue value) {
 
     if(!cesk.evaluateVar(this.lhs).isObject()){
-      System.out.print("\"run-time error\"");
-      System.exit(1);
+      cesk.control = new ASTErrorNode(this, "expected an object to assign a field to");
+      return cesk;
     }
 
     cesk.control = new Search();
