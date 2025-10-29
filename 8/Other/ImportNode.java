@@ -27,6 +27,6 @@ public class ImportNode implements iImport {
 
   @Override
   public String toString() {
-    return "(import " + moduleName + ")";
+    return "(import " + moduleName + ")\n";
   }
 }

@@ -31,6 +31,8 @@ public class ModuleNode implements iModule{
 
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+    //TODO: Only link class names that have been imported
+    // currently links all class names regardless of if they were imported
     classNode.link(old2New, this.moduleName);
   }
 
@@ -41,7 +43,7 @@ public class ModuleNode implements iModule{
     sb.append(moduleName).append(" ");
     for (iImport i : imports) sb.append(i.toString()).append(" ");
     sb.append(classNode.toString());
-    sb.append(")");
+    sb.append(")\n");
     return sb.toString();
   }
 }

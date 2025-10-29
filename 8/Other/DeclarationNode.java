@@ -36,6 +36,6 @@ public class DeclarationNode implements iDeclaration {
 
   @Override
   public String toString() {
-    return "(def " + this.variable.toString() + " " + this.expression.toString() + ")";
+    return "(def " + this.variable.toString() + " " + this.expression.toString() + ")\n";
   }
 }

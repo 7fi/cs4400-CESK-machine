@@ -66,7 +66,7 @@ public class MethodNode implements iMethod{
     for (iDeclaration dec: this.declarations) sb.append(dec.toString()).append(" ");
     for (iStatement stmt: this.statements) sb.append(stmt.toString()).append(" ");
     sb.append(this.finalExpression.toString());
-    sb.append(")");
+    sb.append(")\n");
     return sb.toString();
   }
 }

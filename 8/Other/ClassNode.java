@@ -94,7 +94,7 @@ public class ClassNode implements iClass{
     for (iVariable p: this.fields) sb.append(p.toString()).append(" ");
     sb.append(")");
     for (iMethod var : this.methods) sb.append(var.toString()).append(" ");
-    sb.append(")");
+    sb.append(")\n");
     return sb.toString();
   }
 }

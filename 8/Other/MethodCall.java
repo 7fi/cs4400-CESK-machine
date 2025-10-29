@@ -116,7 +116,7 @@ public class MethodCall implements iExpression, iStepThrough  {
     sb.append(this.methodName.toString());
     sb.append(" (");
     for (iVariable var : this.variables) sb.append(var.toString()).append(" ");
-    sb.append(" ))");
+    sb.append("))");
     return sb.toString();
   }
 

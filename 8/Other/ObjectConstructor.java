@@ -20,7 +20,9 @@ public class ObjectConstructor implements iExpression, iStepThrough {
 
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
-    this.className = old2New.get(this.className);
+    if(old2New.containsKey(this.className)) {
+      this.className = old2New.get(this.className);
+    }
   }
 
   @Override
@@ -36,7 +38,7 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     sb.append(this.className.toString());
     sb.append("(");
     for (iVariable var : this.variables) sb.append(var.toString()).append(" ");
-    sb.append(" ))");
+    sb.append("))");
     return sb.toString();
   }
 

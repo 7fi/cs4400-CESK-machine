@@ -27,24 +27,17 @@ public class xcesk {
 //     System.err.println("next/current statement: " + cesk.getCurrentClosure().statements.get(0));
 //    }
 
-      if (cesk.control instanceof Search s){
-        return s.step(cesk);
-      } else if (cesk.control instanceof iValue v) {
-        return v.step(cesk);
-      } else if (cesk.control instanceof VariableNode variable) {
-        return variable.step(cesk);
-      } else if (cesk.control instanceof BinaryOp op) {
-        return op.step(cesk);
-      } else if (cesk.control instanceof ObjectConstructor cc) {
-        return cc.step(cesk);
-      } else if (cesk.control instanceof IsA isa) {
-        return isa.step(cesk);
-      } else if (cesk.control instanceof FieldReference fr) {
-        return fr.step(cesk);
-      } else if (cesk.control instanceof MethodCall mc) {
-        return mc.step(cesk);
-      }
-      return cesk;
+    return switch (cesk.control) {
+      case Search s        -> s.step(cesk);
+      case iValue v        -> v.step(cesk);
+      case VariableNode v  -> v.step(cesk);
+      case BinaryOp op     -> op.step(cesk);
+      case ObjectConstructor cc -> cc.step(cesk);
+      case IsA isa         -> isa.step(cesk);
+      case FieldReference fr -> fr.step(cesk);
+      case MethodCall mc   -> mc.step(cesk);
+      default -> cesk;
+    };
   }
 
   public static CESKState load(iProgram AST){
