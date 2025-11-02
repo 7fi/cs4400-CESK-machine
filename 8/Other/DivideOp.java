@@ -1,15 +1,15 @@
+
 public class DivideOp extends BinaryOp {
   public DivideOp(iVariable lhs, iVariable rhs) {
     super(lhs, rhs);
   }
 
-  public GoodNumber evaluate(CESKState cesk) {
+  public iValue evaluate(CESKState cesk) {
 
     iValue rhs = cesk.evaluateVar(this.rhs);
     iValue lhs = cesk.evaluateVar(this.lhs);
     if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-      cesk.control = new ASTErrorNode(this, "Both sides of divide operation must be a number");
-      return new GoodNumber(-1);
+      return new ASTErrorNode(this, "Both sides of divide operation must be a number");
     }
 
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;
@@ -21,8 +21,7 @@ public class DivideOp extends BinaryOp {
 
       return new GoodNumber(ans);
     } else { // divide by zero
-      cesk.control = new ASTErrorNode(this, "tried to divide by 0");
-      return new GoodNumber(-1);
+      return  new ASTErrorNode(this, "tried to divide by 0");
     }
   }
 

@@ -4,7 +4,7 @@ import jfkbits.LispParser.Expr;
 
 public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, iBlock,
         iDeclaration,
- iClass, iMethod, iASTNode, iSystem,iModule, iImport  {
+ iClass, iMethod, iASTNode, iSystem,iModule, iImport, iValue {
   String message;
   Expr source;
 
@@ -24,7 +24,6 @@ public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, 
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
   }
-
   @Override
   public String toString() {
     return "ErrorNode(" + message + " at " + source + ")";
@@ -44,5 +43,20 @@ public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, 
   @Override
   public iExpression incrementName() {
     return this;
+  }
+
+  @Override
+  public boolean isGoodNumber() {
+    return false;
+  }
+
+  @Override
+  public boolean isObject() {
+    return false;
+  }
+
+  @Override
+  public CESKState step(CESKState cesk) {
+    return null;
   }
 }

@@ -8,7 +8,6 @@ public class Main {
     ValidationResult vr = new ValidationResult();
     AST.validate(new Environment(), vr);
 
-
     Map<iVariable, iVariable> renamed = new HashMap<>();
     AST.link(renamed, new VariableNode(""));
 
@@ -20,7 +19,7 @@ public class Main {
 //    System.err.println(programAST);
 
     if (vr.ok()) {
-      CESKState cesk = xcesk.load(programAST);
+    CESKState cesk = xcesk.load(programAST);
       xcesk.runCESK(cesk);
       xcesk.unload(cesk);
     } else {

@@ -131,7 +131,7 @@ public class xparse {
     List<T> listItems = new ArrayList<>();
 
     for (int i = startIndex; i < endIndex; i++) {
-      if (!(list.get(i) instanceof ExprList)) {
+      if (!(list.get(i) instanceof ExprList listInner) || listInner.isEmpty()) {
         ErrorNode err = createError("Item must be list", list.get(i));
         listItems.add((T) err);
         continue;

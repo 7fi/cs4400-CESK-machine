@@ -6,7 +6,7 @@ public class Main {
     if (programIsValid) {
       System.out.print("\"belongs\"");
     } else {
-      System.out.print("\"undeclared 23variable error\"");
+      System.out.print("\"undeclared variable error\"");
     }
 
 //    CSKState csk = xcsk.load((ProgramNode) AST);

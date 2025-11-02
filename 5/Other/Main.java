@@ -8,7 +8,7 @@ public class Main {
       xcesk.runCESK(csk);
       xcesk.unload(csk);
     } else {
-      System.out.print("\"undeclared 33variable error\"");
+      System.out.print("\"undeclared variable error\"");
     }
   }
 }

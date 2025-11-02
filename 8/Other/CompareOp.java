@@ -8,7 +8,6 @@ public class CompareOp extends BinaryOp {
   }
 
   public GoodNumber evaluate(CESKState cesk) {
-
     iValue rhs = cesk.evaluateVar(this.rhs);
     iValue lhs = cesk.evaluateVar(this.lhs);
 
@@ -52,7 +51,7 @@ public class CompareOp extends BinaryOp {
     if (leftFields.size() != rightFields.size()) {
       return false;
     }
-    boolean equal = false;
+
     for(iVariable v : leftFields.keySet()){
       iValue leftVal = cesk.store.get(leftFields.get(v));
       iValue rightVal = cesk.store.get(rightFields.get(v));

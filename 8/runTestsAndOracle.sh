@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-
 set -euo pipefail
 
 ROOT="../Feedback/8/Tests"
 EXEC="./xmodule"
+FAIL_LOG="./failed-tests.log"
+
+: > "$FAIL_LOG"
 
 if [[ ! -x "$EXEC" ]]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."
@@ -28,12 +30,13 @@ for dir in "$ROOT"/*/; do
     expected_clean=$(printf "%s" "$expected" | tr -d '\r')
 
     if [[ "$output_clean" == "$expected_clean" ]]; then
-     # echo "$folder/ test $base passed"
-     continue
+      # echo "$folder/ test $base passed"
+      continue
     else
       diff_output=$(diff <(printf "%s" "$output_clean") <(printf "%s" "$expected_clean"))
       echo "$folder/ test $base failed:"
       echo "$diff_output"
+      echo "${dir}${base}" >> "$FAIL_LOG"
     fi
   done
 done

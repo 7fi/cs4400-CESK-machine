@@ -40,6 +40,7 @@ public class FieldReference implements iExpression, iStepThrough {
       return cesk;
     }
     cesk.control = cesk.store.get(co.fields.get(this.fieldName));
+   // System.err.println("Got Field:" + this.fieldName + " " + cesk.control);
 
     return cesk;
   }
@@ -53,5 +54,4 @@ public class FieldReference implements iExpression, iStepThrough {
   public String toString() {
     return "(" + this.lhs.toString() + " --> " + this.fieldName.toString() + ")";
   }
-
 }

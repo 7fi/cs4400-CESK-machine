@@ -24,7 +24,6 @@ public abstract class BinaryOp implements iExpression, iStepThrough {
     return cesk;
   }
 
-
-  public abstract GoodNumber evaluate(CESKState csk);
+  public abstract iValue evaluate(CESKState csk);
 
 }

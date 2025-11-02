@@ -32,18 +32,32 @@ public class ModuleNode implements iModule{
     List<iVariable> importedModuleNames = new ArrayList<>();
     for (iImport imp : imports) importedModuleNames.add(((ImportNode)imp).moduleName);
 
+    // OldClassName, NewClassName
     Map<iVariable, iVariable> renamedInScope = new HashMap<>();
-    for(Map.Entry<iVariable, iVariable> entry: globalRenamed.entrySet()){
-      String renamedClassName = entry.getValue().toString();
-      iVariable moduleNamePrefixOfClass = new VariableNode(renamedClassName.split("\\$")[0]);
+    for (iVariable importName : importedModuleNames) {
 
-      if(importedModuleNames.contains(moduleNamePrefixOfClass)){
-        renamedInScope.put(entry.getKey(), entry.getValue());
+      // ModuleName, ClassName(not renamed yet)
+      for(Map.Entry<iVariable, iVariable> entry: globalRenamed.entrySet()){
+        if(!entry.getKey().equals(importName)){
+          continue;
+        }
+        // Renames the class name to have the prefix
+        iVariable newName = (iVariable) entry.getValue().deepCopy();
+        newName.link(new HashMap<>(), entry.getKey());
+
+        // Now its used as oldClassName, newClassName
+        renamedInScope.put(entry.getValue(), newName);
       }
     }
 
+    // Now its used as oldClassName, newClassName
     classNode.link(renamedInScope, this.moduleName);
-    globalRenamed.putAll(renamedInScope);
+    for(Map.Entry<iVariable, iVariable> entry: renamedInScope.entrySet()){
+      iVariable moduleName = new VariableNode(entry.getValue().toString().split("\\$")[0]);
+      iVariable oldClassName = entry.getKey();
+
+      globalRenamed.put(moduleName, oldClassName);
+    }
   }
 
   @Override

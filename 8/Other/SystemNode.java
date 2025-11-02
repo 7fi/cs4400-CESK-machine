@@ -40,18 +40,28 @@ public class SystemNode implements iSystem{
     return null;
   }
 
-  public void link(Map<iVariable,iVariable> renamed, iVariable prefix) {
-    ValidatorUtil.linkChildren(modules, renamed, prefix);
+  public void link(Map<iVariable,iVariable> module2Class, iVariable prefix) {
+    ValidatorUtil.linkChildren(modules, module2Class, prefix);
 
     List<iVariable> importedModuleNames = new ArrayList<>();
     for (iImport imp : imports) importedModuleNames.add(((ImportNode)imp).moduleName);
 
+    // build a map of OldClassName, NewClassName
     Map<iVariable, iVariable> renamedInScope = new HashMap<>();
-    for(Map.Entry<iVariable, iVariable> entry: renamed.entrySet()){
-      iVariable classNamePrefix = new VariableNode(entry.getValue().toString().split("\\$")[0]);
+    for (iVariable importModuleName : importedModuleNames) {
 
-      if(importedModuleNames.contains(classNamePrefix)){
-        renamedInScope.put(entry.getKey(), entry.getValue());
+      // ModuleName, oldClassName(not renamed yet)
+      for(Map.Entry<iVariable, iVariable> entry: module2Class.entrySet()){
+        if(!entry.getKey().equals(importModuleName)){
+          continue;
+        }
+
+        // Renames the class name to have the prefix
+        iVariable newName = (iVariable) entry.getValue().deepCopy();
+        newName.link(new HashMap<>(), entry.getKey());
+
+        // Now its used as oldClassName, newClassName
+        renamedInScope.put(entry.getValue(), newName);
       }
     }
 

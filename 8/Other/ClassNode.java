@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class ClassNode implements iClass{
-  iVariable className;
+  public iVariable className;
   List<iVariable> fields;
   List<iMethod> methods;
 

@@ -30,10 +30,15 @@ public class CESKState {
   }
 
   public boolean isFinal(){
-    return (control instanceof iValue || control instanceof ErrorNode)
+//    System.err.println("Checking if final:" + (control instanceof ErrorNode));
+//    System.err.println(this.getCurrentClosure().declarations.isEmpty());
+//    System.err.println(this.getCurrentClosure().statements.isEmpty());
+//    System.err.println(this.kontinuation.size() == 1);
+
+    return (control instanceof iValue
             && this.getCurrentClosure().declarations.isEmpty()
             && this.getCurrentClosure().statements.isEmpty()
-            && this.kontinuation.size() == 1;
+            && this.kontinuation.size() == 1) || control instanceof ASTErrorNode;
   }
 
   public Closure getCurrentClosure(){
