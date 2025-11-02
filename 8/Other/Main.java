@@ -1,4 +1,6 @@
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Main {
@@ -17,9 +19,12 @@ public class Main {
 //    System.err.println(AST);
 //    System.err.println("^ before --Linker-- after v");
 //    System.err.println(programAST);
+//    for(ErrorNode error: vr.errors) {
+//      System.err.println(error.toString());
+//    }
 
-    if (vr.ok()) {
-    CESKState cesk = xcesk.load(programAST);
+     if (vr.ok()) {
+      CESKState cesk = xcesk.load(programAST);
       xcesk.runCESK(cesk);
       xcesk.unload(cesk);
     } else {

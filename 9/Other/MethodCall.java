@@ -1,0 +1,124 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+public class MethodCall implements iExpression, iStepThrough  {
+  iVariable lhs;
+  iVariable methodName;
+  List<iVariable> variables;
+
+
+  public MethodCall(iVariable lhs, iVariable methodName, List<iVariable> variables){
+    this.lhs = lhs;
+    this.methodName = methodName;
+    this.variables = new ArrayList<>(variables);
+  }
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+    // Don't validate method name at this point because it is undecidable
+    ValidatorUtil.validateChildren(variables, env, vr);
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new MethodCall((VariableNode) this.lhs.deepCopy(),
+            (VariableNode)this.methodName.deepCopy(),
+            new ArrayList<>(this.variables));
+  }
+
+
+  @Override
+  public CESKState step(CESKState cesk) {
+    if(!cesk.evaluateVar(this.lhs).isObject()){
+      cesk.control = new ASTErrorNode(this, "error occured in evaluating a variable in method call, and was not given an object");
+      return cesk;
+    }
+
+    ClassObject o = (ClassObject) cesk.evaluateVar(this.lhs);
+    ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
+    if(!c.containsMethod(methodName)){
+      cesk.control = new ASTErrorNode(this, "method name does not exist");
+      return cesk;
+    }
+
+    MethodNode m = (MethodNode) c.getMethod(methodName);
+    if(m.parameters.size() != variables.size()){
+      cesk.control = new ASTErrorNode(this, "different amount of params and variables");
+      return cesk;
+    }
+
+    // after
+    cesk.control = new Search();
+
+    Environment methodEnv = new Environment();
+    methodEnv.classes.putAll(cesk.getEnvironment().classes);
+
+    // thisL = ...
+    // s = [thisL = obj],...
+
+//    System.err.println(methodEnv);
+
+    //s[xl* = v*]
+    for(int i = 0; i < variables.size(); i++){
+      // Put parameter into method environment
+      VariableNode parami = (VariableNode) m.parameters.get(i);
+
+      if ("this".equals(parami.name)){
+        continue;
+      }
+      Location newLoc = methodEnv.put(parami);
+      //System.err.println(methodEnv);
+
+
+      // get value of variable being passed in
+      VariableNode variableNodeI = (VariableNode) this.variables.get(i);
+      iValue newVal = cesk.evaluateVar(variableNodeI);
+
+      // store corresponding parameters with the value passed in
+      cesk.store.put(newLoc, newVal);
+    }
+    VariableNode thisvar = new VariableNode("this");
+    methodEnv.put(thisvar);
+    cesk.store.put(methodEnv.get(thisvar),o);
+
+    // push[cl, k]
+    Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
+    cesk.kontinuation.push(closure);
+
+    return cesk;
+  }
+
+  public void searchTransition(CESKState cesk){
+    cesk.control = this;
+  }
+
+  @Override
+  public iExpression incrementName() {
+    List<iVariable> variables = new ArrayList<>();
+    for (iVariable var : this.variables){
+      variables.add((iVariable) var.incrementName());
+    }
+    return new MethodCall((iVariable)this.lhs.incrementName(), this.methodName, variables);
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(");
+    sb.append(this.lhs.toString());
+    sb.append(" --> ");
+    sb.append(this.methodName.toString());
+    sb.append(" (");
+    for (iVariable var : this.variables) sb.append(var.toString()).append(" ");
+    sb.append("))");
+    return sb.toString();
+  }
+
+}
+

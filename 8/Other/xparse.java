@@ -103,9 +103,14 @@ public class xparse {
     if (!isAtom(list.get(0), "module")) {
       return createError("Invalid module", expr);
     }
-
+    // module modName imports import class
+    // module modName imports* class+
     iVariable moduleName = parseVariable(list.get(1));
     List<iImport> imports = getAndParseItems(2,list.size() -1, list, "import");
+    int numberOfClasses = list.size() - 2 - imports.size();
+    if(numberOfClasses != 1) {
+      return createError("Too many/few classes", expr);
+    }
     iClass classObj = parseClass(list.getLast());
 
     return new ModuleNode(moduleName,imports,classObj);

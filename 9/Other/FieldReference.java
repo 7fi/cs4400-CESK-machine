@@ -1,0 +1,57 @@
+import java.util.Map;
+
+public class FieldReference implements iExpression, iStepThrough {
+  iVariable lhs;
+  iVariable fieldName;
+
+  FieldReference(iVariable lhs, iVariable fieldName) {
+    this.lhs = lhs;
+    this.fieldName = fieldName;
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+    lhs.validate(env, vr);
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return new FieldReference((iVariable)this.lhs.deepCopy(), (iVariable)this.fieldName.deepCopy());
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
+  }
+
+  @Override
+  public CESKState step(CESKState cesk) {
+    iValue o = cesk.evaluateVar(this.lhs);
+
+    if (!o.isObject()) {
+      cesk.control = new ASTErrorNode(this, "Must be an object to reference field");
+      return cesk;
+    }
+
+    ClassObject co = (ClassObject) o;
+   // System.err.print(cesk.getEnvironment().toString());
+    if (!co.fields.containsKey(this.fieldName)) {
+      cesk.control = new ASTErrorNode(this, "Object field not found");
+      return cesk;
+    }
+    cesk.control = cesk.store.get(co.fields.get(this.fieldName));
+   // System.err.println("Got Field:" + this.fieldName + " " + cesk.control);
+
+    return cesk;
+  }
+
+  @Override
+  public iExpression incrementName() {
+    return new FieldReference((iVariable) this.lhs.incrementName(), this.fieldName);
+  }
+
+  @Override
+  public String toString() {
+    return "(" + this.lhs.toString() + " --> " + this.fieldName.toString() + ")";
+  }
+}
