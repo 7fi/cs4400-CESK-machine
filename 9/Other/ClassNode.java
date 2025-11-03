@@ -62,6 +62,10 @@ public class ClassNode implements iClass{
     return null;
   }
 
+  public boolean typeCheck(){
+    return false;
+  }
+
   @Override
   public iASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);

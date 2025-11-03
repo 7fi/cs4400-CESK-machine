@@ -14,7 +14,7 @@ import jfkbits.LispTokenizer;
 public class xparse {
   static List<ErrorNode> errors = new ArrayList<>();
 
-  public static iSystem parse() {
+  public static TypedSystemNode parse() {
 
     Expr example = null; // badd
 
@@ -27,7 +27,7 @@ public class xparse {
       System.exit(1);
     }
 
-    iSystem AST = parseSystem(example);
+    TypedSystemNode AST = (TypedSystemNode) parseSystem(example);
 
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
@@ -79,27 +79,8 @@ public class xparse {
             list.size() -1, list, "statement");
     iExpression finalExpr = parseExpression(list.getLast());
 
-    return new SystemNode(modules, imports, declarations, statements, finalExpr);
+    return new TypedSystemNode(modules, imports, declarations, statements, finalExpr);
   }
-
-
-  // Program ::= (Class^* Declaration^* Statement^* Expression)
-  private static iProgram parseProgram(Expr expr) {
-    if (!(expr instanceof ExprList list)) {
-      return createError("Program must be list", expr);
-    }
-    if (list.isEmpty()) {
-      return createError("Empty program", expr);
-    }
-
-    List<iClass> classes = getAndParseItems(0, list.size() -1, list, "class");
-    List<iDeclaration> declarations = getAndParseItems(classes.size(), list.size() -1, list, "def");
-    List<iStatement> statements = getAndParseItems(classes.size()+ declarations.size(), list.size() -1,
-            list, "statement");
-    iExpression finalExpr = parseExpression(list.getLast());
-    return new ProgramNode(classes, declarations,statements, finalExpr);
-  }
-
 
   // old
   //   Module      ::= (module ModuleName Import^* Class)

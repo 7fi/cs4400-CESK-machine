@@ -5,31 +5,35 @@ import java.util.Map;
 
 public class Main {
   public static void main(String[] args) {
-    iSystem AST = xparse.parse();
+    TypedSystemNode wfAST = xparse.parse();
 
-//    ValidationResult vr = new ValidationResult();
-//    AST.validate(new Environment(), vr);
-//
+    ValidationResult vr = new ValidationResult();
+    wfAST.validate(new Environment(), vr);
+
+    // Check types here
+    wfAST.typeCheck();
+
+    SystemNode wfUntypedAST = (SystemNode) wfAST.transformToUntypedSystem();
+
 //    Map<iVariable, iVariable> renamed = new HashMap<>();
-//    AST.link(renamed, new VariableNode(""));
-//
-//    iProgram programAST = ((SystemNode)AST).transformToProgram();
-//    programAST.validate(new Environment(), vr);
+//    wfAST.link(renamed, new VariableNode(""));
 
-    System.err.println(AST);
+    iProgram programAST = (wfAST).transformToProgram();
+    programAST.validate(new Environment(), vr);
+
+//    System.err.println(wfAST);
 //    System.err.println("^ before --Linker-- after v");
 //    System.err.println(programAST);
-//    for(ErrorNode error: vr.errors) {
-//      System.err.println(error.toString());
-//    }
 
-//     if (vr.ok()) {
+//    vr.printAllErrors();
+
+     if (vr.ok()) {
 //      CESKState cesk = xcesk.load(programAST);
 //      xcesk.runCESK(cesk);
 //      xcesk.unload(cesk);
-//    } else {
-//      String error = vr.getError();
-//      System.out.print(error);
-//    }
+    } else {
+      String error = vr.getError();
+      System.out.print(error);
+    }
   }
 }

@@ -19,4 +19,8 @@ public class TypedModuleNode extends ModuleNode {
     sb.append(")\n");
     return sb.toString();
   }
+
+  public iModule transformToUntypedModule() {
+    return new ModuleNode(moduleName, imports, classNode);
+  }
 }

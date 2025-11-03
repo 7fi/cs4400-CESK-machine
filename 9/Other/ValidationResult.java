@@ -16,6 +16,11 @@ public final class ValidationResult {
   public boolean ok() {
     return errors.isEmpty();
   }
+  public void printAllErrors() {
+    for (ASTErrorNode errorNode : errors) {
+      System.err.println(errorNode.toString());
+    }
+  }
   public String getError() {
     if (errors.isEmpty()) {
       return "";

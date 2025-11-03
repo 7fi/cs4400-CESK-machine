@@ -4,7 +4,7 @@
 set -e
 
 TEST_DIR="Tests"
-EXEC="./xmodule"
+EXEC="./xtypes"
 
 if [ ! -x "$EXEC" ]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."

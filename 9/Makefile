@@ -6,7 +6,7 @@ MAIN = Main
 
 SOURCES = $(shell find $(SRC_DIR) -name "*.java")
 
-all: xmodule
+all: xtypes
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -14,10 +14,10 @@ $(BUILD_DIR):
 classes: $(SOURCES) | $(BUILD_DIR)
 	$(JAVAC) -d $(BUILD_DIR) $(SOURCES)
 
-xmodule: classes
-	@echo '#!/usr/bin/env bash' > xmodule
-	@echo 'exec $(JAVA) -cp $(BUILD_DIR) $(MAIN) "$$@"' >> xmodule
-	chmod +x xmodule
+xtypes: classes
+	@echo '#!/usr/bin/env bash' > xtypes
+	@echo 'exec $(JAVA) -cp $(BUILD_DIR) $(MAIN) "$$@"' >> xtypes
+	chmod +x xtypes
 
 clean:
-	rm -rf $(BUILD_DIR) xmodule
+	rm -rf $(BUILD_DIR) xtypes

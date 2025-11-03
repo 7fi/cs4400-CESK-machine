@@ -8,8 +8,14 @@ public class TypedSystemNode extends SystemNode {
   }
 
   public iSystem transformToUntypedSystem(){
-    //TODO implement this
-    return null;
-//    return super();
+    List<iModule> untypedModules = new ArrayList<>();
+    for (iModule module : modules){
+      untypedModules.add(((TypedModuleNode)module).transformToUntypedModule());
+    }
+    return new SystemNode(modules, imports, declarations, statements, finalExpression);
+  }
+
+  public boolean typeCheck(){
+    return false;
   }
 }

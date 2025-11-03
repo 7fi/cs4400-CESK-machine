@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="../Feedback/8/Tests"
-EXEC="./xmodule"
+EXEC="./xtypes"
 FAIL_LOG="./failed-tests.log"
 
 : > "$FAIL_LOG"
