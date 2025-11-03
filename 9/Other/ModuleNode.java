@@ -38,13 +38,12 @@ public class ModuleNode implements iModule{
       oldClassName2NewClassName.put(oldClassName, newClassName);
     }
 
-    // Now its used as oldClassName, newClassName
-    classNode.link(renamedInScope, this.moduleName);
-    for(Map.Entry<iVariable, iVariable> entry: renamedInScope.entrySet()){
+    classNode.link(oldClassName2NewClassName, this.moduleName);
+
+    for(Map.Entry<iVariable, iVariable> entry: oldClassName2NewClassName.entrySet()){
       iVariable moduleName = new VariableNode(entry.getValue().toString().split("\\$")[0]);
       iVariable oldClassName = entry.getKey();
-
-      globalRenamed.put(moduleName, oldClassName);
+      module2Class.put(moduleName, oldClassName);
     }
   }
 

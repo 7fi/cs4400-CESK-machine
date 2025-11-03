@@ -50,4 +50,9 @@ public class VariableNode implements iVariable, iStepThrough {
     }
   }
 
+  @Override
+  public iVariable prefixName(iVariable prefix) {
+    return new VariableNode(prefix + "$" + this.name);
+  }
+
 }
