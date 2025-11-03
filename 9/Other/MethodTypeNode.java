@@ -1,0 +1,43 @@
+import java.util.List;
+import java.util.Map;
+
+public class MethodTypeNode implements iMethodType{
+  iVariable methodName;
+  List<iType> parameters;
+  iType returnType;
+
+  public MethodTypeNode(iVariable methodName, List<iType> parameters ,iType returnType) {
+    this.methodName = methodName;
+    this.parameters = parameters;
+    this.returnType = returnType;
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return null;
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
+  }
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(");
+    sb.append(methodName.toString()).append(" ");
+    sb.append("(");
+    for(iType type: parameters){
+      sb.append(type.toString()).append(" ");
+    }
+    sb.append(")");
+    sb.append(returnType.toString());
+    sb.append(")");
+    return sb.toString();
+  }
+}

@@ -32,7 +32,7 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
-//      for(ErrorNode error : errors) System.err.println(error);
+      for(ErrorNode error : errors) System.err.println(error);
 
       System.exit(1);
     }
@@ -49,11 +49,20 @@ public class xparse {
     return new LispParser(tzr);
   }
 
+  // old
   // System      ::= (Module^*
   //                   Import^*
   //                   Declaration^*
   //                   Statement^*
   //                   Expression)
+
+  // new
+  // TypedSystem ::= (TypedModule^*
+  //                   Import^*
+  //                   Declaration^*
+  //                   Statement^*
+  //                   Expression)
+
   private static iSystem parseSystem(Expr expr) {
     if (!(expr instanceof ExprList list)) {
       return createError("Program must be list", expr);
@@ -61,7 +70,7 @@ public class xparse {
     if (list.isEmpty()) {
       return createError("Empty program", expr);
     }
-    List<iModule> modules = getAndParseItems(0, list.size() -1, list, "module");
+    List<iModule> modules = getAndParseItems(0, list.size() -1, list, "tmodule");
     List<iImport> imports = getAndParseItems(modules.size(),list.size() -1, list, "import");
     List<iDeclaration> declarations = getAndParseItems(modules.size() + imports.size(),
             list.size() - 1, list, "def");
@@ -92,7 +101,10 @@ public class xparse {
   }
 
 
+  // old
   //   Module      ::= (module ModuleName Import^* Class)
+  // new
+  // TypedModule ::= (tmodule ModuleName Import^* Class Shape)
   private static iModule parseModule(Expr expr) {
     if (!(expr instanceof ExprList list)) {
       return createError("Modules must be list", expr);
@@ -100,20 +112,45 @@ public class xparse {
     if (list.size() < 3) {
       return createError("Module missing required parts ", expr);
     }
-    if (!isAtom(list.get(0), "module")) {
+    if (!isAtom(list.get(0), "tmodule")) {
       return createError("Invalid module", expr);
     }
-    // module modName imports import class
-    // module modName imports* class+
-    iVariable moduleName = parseVariable(list.get(1));
-    List<iImport> imports = getAndParseItems(2,list.size() -1, list, "import");
-    int numberOfClasses = list.size() - 2 - imports.size();
-    if(numberOfClasses != 1) {
-      return createError("Too many/few classes", expr);
-    }
-    iClass classObj = parseClass(list.getLast());
 
-    return new ModuleNode(moduleName,imports,classObj);
+    // tmodule moduleName import import import class shape
+    iVariable moduleName = parseVariable(list.get(1));
+    List<iImport> imports = getAndParseItems(2,list.size() - 2, list, "import");
+
+    int numberOfClasses = list.size() - 3 - imports.size();
+    if(numberOfClasses != 1) {
+      return createError("Too many/few classes" + numberOfClasses, expr);
+    }
+
+    iClass classObj = parseClass(list.get(list.size() -2));
+
+    iShape moduleShape = parseShape(list.getLast());
+    return new TypedModuleNode(moduleName, imports, classObj, moduleShape);
+//    return new ModuleNode(moduleName,imports,classObj);
+  }
+
+  // Shape      ::= ((FieldType^*) (MethodType^*))
+  private static iShape parseShape(Expr expr) {
+    if (!(expr instanceof ExprList list)) {
+      return createError("Shape must be list", expr);
+    }
+    if(list.size() != 2){
+      return createError("Ill formed shape", expr);
+    }
+    if (!(list.getFirst() instanceof ExprList listOfFieldTypes)) {
+      return createError("Shape must contain a list of field types (even if empty)", expr);
+    }
+    if (!(list.getLast() instanceof ExprList listOfMethodTypes)) {
+      return createError("Shape must contain a list of method types (even if empty)", expr);
+    }
+
+    List<iFieldType> fieldTypes = getAndParseItems(0, listOfFieldTypes.size(), listOfFieldTypes, "fieldtype");
+    List<iMethodType> methodTypes = getAndParseItems(0, listOfMethodTypes.size(), listOfMethodTypes, "methodtype");
+
+    return new ShapeNode(fieldTypes, methodTypes);
   }
 
 // Import      ::= (import ModuleName)
@@ -132,6 +169,54 @@ public class xparse {
     return new ImportNode(moduleName);
   }
 
+  private static iFieldType parseFieldType(Expr expr) {
+    if (!(expr instanceof ExprList list)) {
+      return createError("Field type must be list", expr);
+    }
+    if (list.size() != 2) {
+      return createError("Field type ill formed", expr);
+    }
+    iVariable fieldName = parseVariable(list.getFirst());
+    iType type = parseType(list.getLast());
+
+    return new FieldTypeNode(fieldName,type);
+  }
+
+  private static iType parseType(Expr expr) {
+    if (expr instanceof ExprList ) {
+      return createError("Type must not be a list", expr);
+    }
+    if(!isAtom(expr, "Number") && !isAtom(expr, "Shape")){
+      return createError("Invalid type", expr);
+    }
+    String typeName = expr.toString();
+
+    return new TypeNode(typeName);
+  }
+
+  private static iMethodType parseMethodType(Expr expr) {
+    if (!(expr instanceof ExprList list)) {
+      return createError("Method type must be list", expr);
+    }
+    if (list.size() != 3) {
+      return createError("Method type ill formed", expr);
+    }
+    if(!(list.get(1) instanceof ExprList paramTypeList)){
+      return createError("Method type must contain a list of parameter types", expr);
+    }
+
+    iVariable methodName = parseVariable(list.getFirst());
+//    List<iType> paramTypes = getAndParseItems(0, list.size(), paramTypeList, "paramtype");
+    List<iType> paramTypes = new ArrayList<>();
+    for(Expr paramType : paramTypeList){
+      paramTypes.add(parseType(paramType));
+    }
+
+    iType type = parseType(list.getLast());
+
+    return new MethodTypeNode(methodName, paramTypes, type);
+  }
+
   private static <T extends iASTNode> List<T> getAndParseItems(int startIndex, int endIndex, ExprList list, String keyword) {
     List<T> listItems = new ArrayList<>();
 
@@ -143,21 +228,33 @@ public class xparse {
       }
 
       ExprList innerList = (ExprList) list.get(i);
-      if (!keyword.equals("statement") && !isAtom(innerList.getFirst(), keyword)) break;
-
-      iASTNode parsed = switch (keyword) {
-        case "import" -> parseImport(innerList);
-        case "module" -> parseModule(innerList);
-        case "class"  -> parseClass(innerList);
-        case "def"    -> parseDeclaration(innerList);
-        case "statement" -> parseStatement(innerList);
-        default       -> createError("Unknown keyword: " + keyword, innerList);
-      };
-
+      if (mustMatchKeywordHead(keyword) && !isAtom(innerList.getFirst(), keyword)) {
+        break;
+      }
+      iASTNode parsed = parseByKeyword(keyword, innerList);
       listItems.add((T) parsed);
     }
 
     return listItems;
+  }
+
+  private static boolean mustMatchKeywordHead(String keyword) {
+    return !(keyword.equals("statement")
+            || keyword.equals("fieldtype")
+            || keyword.equals("methodtype"));
+  }
+
+  private static iASTNode parseByKeyword(String keyword, ExprList inner) {
+    return switch (keyword) {
+      case "import" -> parseImport(inner);
+      case "tmodule" -> parseModule(inner);
+      case "class" -> parseClass(inner);
+      case "def" -> parseDeclaration(inner);
+      case "statement" -> parseStatement(inner);
+      case "fieldtype" -> parseFieldType(inner);
+      case "methodtype" -> parseMethodType(inner);
+      default -> createError("Unknown keyword: " + keyword, inner);
+    };
   }
 
   // Class ::= (class ClassName (FieldName*) Method*)

@@ -1,0 +1,36 @@
+import java.util.Map;
+
+public class FieldTypeNode implements iFieldType {
+  iVariable fieldName;
+  iType fieldType;
+
+  public FieldTypeNode(iVariable fieldName, iType fieldType) {
+    this.fieldName = fieldName;
+    this.fieldType = fieldType;
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
+
+  }
+
+  @Override
+  public iASTNode deepCopy() {
+    return null;
+  }
+
+  @Override
+  public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
+
+  }
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("(");
+    sb.append(fieldName.toString()).append(" ");
+    sb.append(fieldType.toString());
+    sb.append(")");
+    return sb.toString();
+  }
+}

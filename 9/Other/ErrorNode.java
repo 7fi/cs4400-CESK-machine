@@ -2,9 +2,23 @@ import java.util.Map;
 
 import jfkbits.LispParser.Expr;
 
-public class ErrorNode implements iExpression, iStatement, iVariable, iProgram, iBlock,
+public class ErrorNode implements iExpression,
+        iStatement,
+        iVariable,
+        iProgram,
+        iBlock,
         iDeclaration,
- iClass, iMethod, iASTNode, iSystem,iModule, iImport, iValue {
+        iClass,
+        iMethod,
+        iASTNode,
+        iSystem,
+        iModule,
+        iImport,
+        iValue,
+        iMethodType,
+        iFieldType,
+        iShape,
+        iType {
   String message;
   Expr source;
 

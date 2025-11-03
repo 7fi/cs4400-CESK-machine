@@ -1,20 +1,28 @@
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 public class ClassNode implements iClass{
   public iVariable className;
   List<iVariable> fields;
   List<iMethod> methods;
+  iShape shape;
 
   public ClassNode(iVariable name, List<iVariable> fields, List<iMethod> methods){
     this.className = name;
     this.fields = new ArrayList<>(fields);
     this.methods = new ArrayList<>(methods);
+    this.shape = null;
+  }
+
+  public ClassNode(iVariable name, List<iVariable> fields, List<iMethod> methods, iShape shape){
+    this.className = name;
+    this.fields = new ArrayList<>(fields);
+    this.methods = new ArrayList<>(methods);
+    this.shape = shape;
   }
 
   @Override
