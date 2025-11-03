@@ -28,26 +28,14 @@ public class ModuleNode implements iModule{
   }
 
   @Override
-  public void link(Map<iVariable, iVariable> globalRenamed, iVariable prefix) {
-    List<iVariable> importedModuleNames = new ArrayList<>();
-    for (iImport imp : imports) importedModuleNames.add(((ImportNode)imp).moduleName);
+  public void link(Map<iVariable, iVariable> module2Class, iVariable prefix) {
+    Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
+    for (iImport imp: imports) {
+      iVariable importModuleName = ((ImportNode)imp).moduleName;
+      iVariable oldClassName = module2Class.get(importModuleName);
+      iVariable newClassName = oldClassName.prefixName(importModuleName);
 
-    // OldClassName, NewClassName
-    Map<iVariable, iVariable> renamedInScope = new HashMap<>();
-    for (iVariable importName : importedModuleNames) {
-
-      // ModuleName, ClassName(not renamed yet)
-      for(Map.Entry<iVariable, iVariable> entry: globalRenamed.entrySet()){
-        if(!entry.getKey().equals(importName)){
-          continue;
-        }
-        // Renames the class name to have the prefix
-        iVariable newName = (iVariable) entry.getValue().deepCopy();
-        newName.link(new HashMap<>(), entry.getKey());
-
-        // Now its used as oldClassName, newClassName
-        renamedInScope.put(entry.getValue(), newName);
-      }
+      oldClassName2NewClassName.put(oldClassName, newClassName);
     }
 
     // Now its used as oldClassName, newClassName

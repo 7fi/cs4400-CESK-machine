@@ -73,4 +73,10 @@ public class ErrorNode implements iExpression,
   public CESKState step(CESKState cesk) {
     return null;
   }
+
+
+  @Override
+  public iVariable prefixName(iVariable prefix) {
+    return prefix;
+  }
 }

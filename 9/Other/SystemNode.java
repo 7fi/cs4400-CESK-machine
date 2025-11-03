@@ -43,31 +43,23 @@ public class SystemNode implements iSystem{
   public void link(Map<iVariable,iVariable> module2Class, iVariable prefix) {
     ValidatorUtil.linkChildren(modules, module2Class, prefix);
 
-    List<iVariable> importedModuleNames = new ArrayList<>();
-    for (iImport imp : imports) importedModuleNames.add(((ImportNode)imp).moduleName);
-
+    // import a class c
+    // import b class c
+    // a, b
+    // c ->
     // build a map of OldClassName, NewClassName
-    Map<iVariable, iVariable> renamedInScope = new HashMap<>();
-    for (iVariable importModuleName : importedModuleNames) {
+    Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
+    for (iImport imp: imports) {
+      iVariable importModuleName = ((ImportNode)imp).moduleName;
+      iVariable oldClassName = module2Class.get(importModuleName);
+      iVariable newClassName = oldClassName.prefixName(importModuleName);
 
-      // ModuleName, oldClassName(not renamed yet)
-      for(Map.Entry<iVariable, iVariable> entry: module2Class.entrySet()){
-        if(!entry.getKey().equals(importModuleName)){
-          continue;
-        }
-
-        // Renames the class name to have the prefix
-        iVariable newName = (iVariable) entry.getValue().deepCopy();
-        newName.link(new HashMap<>(), entry.getKey());
-
-        // Now its used as oldClassName, newClassName
-        renamedInScope.put(entry.getValue(), newName);
-      }
+      oldClassName2NewClassName.put(oldClassName, newClassName);
     }
 
-    ValidatorUtil.linkChildren(declarations, renamedInScope, prefix);
-    ValidatorUtil.linkChildren(statements, renamedInScope, prefix);
-    finalExpression.link(renamedInScope, prefix);
+    ValidatorUtil.linkChildren(declarations, oldClassName2NewClassName, prefix);
+    ValidatorUtil.linkChildren(statements, oldClassName2NewClassName, prefix);
+    finalExpression.link(oldClassName2NewClassName, prefix);
   }
 
   public iProgram transformToProgram(){
