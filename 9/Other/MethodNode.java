@@ -40,20 +40,17 @@ public class MethodNode implements iMethod{
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
 
     for(iDeclaration dec : this.declarations){
-      if (dec.typeCheck(SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+       dec.typeCheck(SClasses, TVar, tcr);
     }
     for(iStatement stmt : this.statements){
-      if (stmt.typeCheck(SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+      stmt.typeCheck(SClasses, TVar, tcr);
     }
 
-    return this.finalExpression.typeCheck(SClasses,TVar); // have to return something to indicate true
+    this.finalExpression.typeCheck(SClasses,TVar, tcr);
+    return Optional.of(new NumberTypeNode()); // have to return something to indicate true
   }
 
   @Override

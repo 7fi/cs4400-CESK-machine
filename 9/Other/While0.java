@@ -29,9 +29,9 @@ public class While0 implements iStatement {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
-    Optional<iType> T = this.condition.typeCheck(SClasses, TVar);
-    boolean bodyBranch = this.body.typeCheck(SClasses, TVar).isPresent();
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
+    Optional<iType> T = this.condition.typeCheck(SClasses, TVar, tcr);
+    boolean bodyBranch = this.body.typeCheck(SClasses, TVar, tcr).isPresent();
 
     if (T.isPresent() && bodyBranch) {
       return T; // shouldn't ever use T

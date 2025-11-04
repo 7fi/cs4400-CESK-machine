@@ -57,14 +57,16 @@ public class FieldReference implements iExpression, iStepThrough {
   }
 
 
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType shapeOfLhs = TVar.get(this.lhs);
     if(!(shapeOfLhs instanceof ShapeNode shape)){
+      tcr.add(new ASTErrorNode(this, "shape of lhs unknown"));
       return Optional.empty();
     }
     iType thisFieldType = shape.getFieldType(this.fieldName);
 
     if(thisFieldType == null){
+      tcr.add(new ASTErrorNode(this, "field type not found in shape"));
       return Optional.empty();
     }
 

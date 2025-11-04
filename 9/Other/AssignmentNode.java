@@ -22,10 +22,20 @@ public class AssignmentNode implements iAssignment {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType T_lhs = TVar.get(lhs);
-    Optional<iType> T_rhs = this.rhs.typeCheck(SClasses, TVar);
-    if(T_rhs.isEmpty() || !T_lhs.equals(T_rhs.get())) {
+    Optional<iType> T_rhs = this.rhs.typeCheck(SClasses, TVar, tcr);
+    if(T_rhs.isEmpty()) {
+      return Optional.empty();
+    }
+
+    if(T_lhs == null){
+      tcr.add(new ASTErrorNode(this, "lhs type unknown"));
+      return Optional.empty();
+    }
+
+    if (!T_lhs.equals(T_rhs.get())) {
+      tcr.add(new ASTErrorNode(this, "Assignment type mismatch between lhs and rhs"));
       return Optional.empty();
     }
 

@@ -65,8 +65,7 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
     return this;
   }
 
-  ///  boolean (t/f), iType, iShape
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr){
     return Optional.of(new NumberTypeNode());
   }
 

@@ -81,23 +81,17 @@ public class ClassNode implements iClass{
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iShape S = SClasses.get(className);
 
     // The set of field names match the shape
-    Set<iVariable> setOfFieldNames = new HashSet<>(this.fields);
-    Set<iVariable> shapeSetOfFieldNames = new HashSet<>();
-    for(iFieldType ft : ((ShapeNode)S).fieldTypes){
-      shapeSetOfFieldNames.add(((FieldTypeNode)ft).fieldName);
+    if(fields.size() != ((ShapeNode)S).fieldTypes.size()){
+      tcr.add(new ASTErrorNode(this, "fields size mismatch"));
     }
-    if(!setOfFieldNames.equals(shapeSetOfFieldNames)){
-      return Optional.empty();
-    }
-
     for (int i = 0; i < fields.size(); i++) {
       if (!fields.get(i).equals(
               ((FieldTypeNode) ((ShapeNode) S).fieldTypes.get(i)).fieldName)) {
-        return Optional.empty();
+        tcr.add(new ASTErrorNode(this, "field name mismatch"));
       }
     }
 
@@ -113,17 +107,14 @@ public class ClassNode implements iClass{
     }
 
     if(!setOfMethodNames.equals(shapeSetOfMethodNames)){
-      return Optional.empty();
+      tcr.add(new ASTErrorNode(this, "method set mismatch"));
     }
-
     // All methods are type valid
     for(iMethod m : methods){
-      if(m.typeCheck(SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+      m.typeCheck(SClasses, TVar, tcr);
     }
 
-    return Optional.of(new NumberTypeNode());// need to indicate truth
+    return Optional.of(new NumberTypeNode()); // need to indicate truth
   }
 
 

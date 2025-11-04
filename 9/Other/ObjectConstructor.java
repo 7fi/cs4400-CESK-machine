@@ -76,14 +76,19 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     return new ObjectConstructor(this.className, variables);
   }
 
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     ShapeNode S = (ShapeNode) SClasses.get(this.className);
+    if (this.variables.size() != S.fieldTypes.size()) {
+      tcr.add(new ASTErrorNode(this, "object constructor: different amounts of variables and fields"));
+      return Optional.empty();
+    }
 
     // type checks fields
     for (int i = 0; i < this.variables.size(); i++){
       FieldTypeNode ftn = (FieldTypeNode) S.fieldTypes.get(i);
       iType Tfi = TVar.get(this.variables.get(i));
       if (!(ftn.fieldType.equals(Tfi))) {
+        tcr.add(new ASTErrorNode(this, "mismatch in param amount in object constructor"));
         return Optional.empty();
       }
     }

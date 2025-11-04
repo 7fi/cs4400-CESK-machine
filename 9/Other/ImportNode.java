@@ -28,11 +28,11 @@ public class ImportNode implements iImport {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     return Optional.empty();
   }
 
-  public Optional<iType> typeCheckWithMethods(List<iModule> modules,
+  public void buildSClassesWithModules(List<iModule> modules,
                                               Map<iVariable, iShape> SClasses) {
     for(iModule module : modules){
       if(((ModuleNode)module).moduleName.equals((this).moduleName)){
@@ -40,7 +40,6 @@ public class ImportNode implements iImport {
                 ((TypedModuleNode)module).shape);
       }
     }
-    return Optional.of(new NumberTypeNode());
   }
 
   @Override

@@ -27,21 +27,19 @@ public class TypedModuleNode extends ModuleNode {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     return Optional.empty();
   }
 
-  public Optional<iType> typeCheckWithModules(List<iModule> modules,
+  public void typeCheckWithModules(List<iModule> modules,
                                               Map<iVariable, iShape> SClasses,
-                                              Map<iVariable, iType> TVar) {
+                                              Map<iVariable, iType> TVar, TypeCheckResult tcr) {
 
     for (iImport importNode : imports){
-      ((ImportNode) importNode).typeCheckWithMethods(modules, SClasses);
+      ((ImportNode) importNode).buildSClassesWithModules(modules, SClasses);
     }
+
     SClasses.put(((ClassNode)this.classNode).className, this.shape);
-    if (this.classNode.typeCheck(SClasses, TVar).isEmpty()) {
-      return Optional.empty();
-    }
-    return Optional.of(new NumberTypeNode());
+    this.classNode.typeCheck(SClasses, TVar, tcr);
   }
 }

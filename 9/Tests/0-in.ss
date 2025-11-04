@@ -14,7 +14,7 @@
     (class CD ()
         (method isaC (x) (x isa C))
         (method isaD (x) (x isa D)))
- (()((isaC (Shape) Number)(isaD (Shape) Number))))
+ (()((isaC (Shape) Number) (isaD (Shape) Number))))
 
 (import K)
 (import L)
@@ -24,3 +24,6 @@
 (def d (new D()))
 (def cd (new CD()))
 (c --> m(d cd)))
+
+Question:
+How do we represent methods which takes in objects of an unknown shape

@@ -8,27 +8,20 @@ public class Main {
     TypedSystemNode wellFormedAST = xparse.parse();
 
     ValidationResult vr = new ValidationResult();
-    wellFormedAST.validate(new Environment(), vr);
-    // this is end of the line for VR --> make a differnet type of vr
-    if(!vr.ok()){
-      String error = vr.getError();
-      System.out.print(error);
-      System.exit(1);
-    }
+    TypedSystemNode validatedModAndImportAST = duplicateModuleAndUndeclaredImportsValidation(vr, wellFormedAST);
 
-    // Check types here
-    if(wellFormedAST.typeCheck(new HashMap<>(), new HashMap<>()).isEmpty()){
-     System.out.println("\"type error\"");
-     System.exit(1);
-    }
+    TypeCheckResult tcr = new TypeCheckResult();
+    TypedSystemNode typeCheckedAST = typeCheck(tcr, validatedModAndImportAST);
 
-    SystemNode wfUntypedAST = (SystemNode) wellFormedAST.transformToUntypedSystem();
+    SystemNode wfUntypedAST = (SystemNode) typeCheckedAST.transformToUntypedSystem();
 
-    Map<iVariable, iVariable> renamed = new HashMap<>();
-    wellFormedAST.link(renamed, new VariableNode(""));
+    wfUntypedAST.link(new HashMap<>(), new VariableNode(""));
 
-    iProgram programAST = (wellFormedAST).transformToProgram();
+    iProgram programAST = wfUntypedAST.transformToProgram();
+
+    // Validate for the rest (undeclared variables, duplicate classes, fields, or methods)
     programAST.validate(new Environment(), vr);
+
 
 //    System.err.println(wfAST);
 //    System.err.println("^ before --Linker-- after v");
@@ -44,5 +37,27 @@ public class Main {
       String error = vr.getError();
       System.out.print(error);
     }
+  }
+
+
+  private static TypedSystemNode duplicateModuleAndUndeclaredImportsValidation( ValidationResult vr, TypedSystemNode wellFormedAST) {
+    wellFormedAST.validate(new Environment(), vr);
+    if(!vr.ok()){
+      String error = vr.getError();
+      System.out.print(error);
+      System.exit(1);
+    }
+    return wellFormedAST;
+  }
+
+  private static TypedSystemNode typeCheck(TypeCheckResult tcr, TypedSystemNode validatedModAndImportAST) {
+    validatedModAndImportAST.typeCheck(new HashMap<>(), new HashMap<>(), tcr);
+    if (!tcr.ok()) {
+      String error = tcr.getError();
+      System.out.print(error);
+      tcr.printAllErrors();
+      System.exit(1);
+    }
+    return validatedModAndImportAST;
   }
 }

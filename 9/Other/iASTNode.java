@@ -8,5 +8,5 @@ public interface iASTNode {
 
   void link(Map<iVariable, iVariable> old2New, iVariable prefix);
 
-  Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar);
+  Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr);
 }

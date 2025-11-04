@@ -3,12 +3,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-public final class ValidationResult {
+public class ValidationResult {
   private static final Map<String, Integer> PRIORITY = Map.of(
           "\"duplicate module name\"", 1,
           "\"duplicate method, field, or parameter name\"", 2,
-          "\"undeclared variable error\"", 3,
-          "\"type error\"", 4
+          "\"undeclared variable error\"", 3
   );
   public final List<ASTErrorNode> errors = new ArrayList<>();
   public void add(ASTErrorNode errorNode) {
@@ -19,7 +18,7 @@ public final class ValidationResult {
   }
   public void printAllErrors() {
     for (ASTErrorNode errorNode : errors) {
-      System.err.println(errorNode.toString());
+      System.err.println(errorNode.toString() + errorNode.nodeWhereErrorOccured);
     }
   }
   public String getError() {

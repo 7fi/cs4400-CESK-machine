@@ -38,15 +38,17 @@ public class BlockNode implements iBlock {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar,  TypeCheckResult tcr) {
 
     for(iDeclaration dec : this.declarations){
-      if (dec.typeCheck(SClasses, TVar).isEmpty()){
+      if (dec.typeCheck(SClasses, TVar, tcr).isEmpty()){
+        // Dont add to error list here, already done at lower level
         return Optional.empty();
       }
     }
     for(iStatement stmt : this.statements){
-      if (stmt.typeCheck(SClasses, TVar).isEmpty()){
+      if (stmt.typeCheck(SClasses, TVar, tcr).isEmpty()){
+        // Dont add to error list here, already done at lower level
         return Optional.empty();
       }
     }

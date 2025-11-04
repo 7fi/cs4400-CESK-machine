@@ -33,10 +33,11 @@ public class If0 implements iStatement {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
-    Optional<iType> T = this.condition.typeCheck(SClasses, TVar);
-    boolean thenBranch = this.thenBlock.typeCheck(SClasses, TVar).isPresent();
-    boolean elseBranch = this.elseBlock.typeCheck(SClasses,TVar).isPresent();
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
+    // Note: did not call .isPresent to match spec exactly
+    Optional<iType> T = this.condition.typeCheck(SClasses, TVar, tcr);
+    boolean thenBranch = this.thenBlock.typeCheck(SClasses, TVar, tcr).isPresent();
+    boolean elseBranch = this.elseBlock.typeCheck(SClasses,TVar, tcr).isPresent();
     if (T.isPresent() && thenBranch && elseBranch) {
       return T; // shouldn't ever use T
     } else {

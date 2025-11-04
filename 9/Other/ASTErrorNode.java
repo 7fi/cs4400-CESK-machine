@@ -5,10 +5,7 @@ public class ASTErrorNode extends ErrorNode {
   iASTNode nodeWhereErrorOccured;
 
   public ASTErrorNode(iASTNode nodeWhereErrorOccured, String message) {
-    super(message, new Atom("dummy name to satisfy extension req"));
+    super(message, new Atom(""));
     this.nodeWhereErrorOccured = nodeWhereErrorOccured;
   }
-
-
-
 }

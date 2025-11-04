@@ -54,16 +54,17 @@ public class IsA implements iExpression,iStepThrough {
     return "(" + this.lhs.toString() + " isa "+ this.className.toString() + ")";
   }
 
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr){
     iShape Sc = SClasses.get(this.className);
     iType So = TVar.get(this.lhs);
 
     if (Sc == null) {
-      System.err.println("SC was null");
+      tcr.add(new ASTErrorNode(this, "shape of class unknown"));
       return Optional.empty();
     }
 
     if(!(So instanceof ShapeTypeNode)){
+      tcr.add(new ASTErrorNode(this, "shape of given object unknown"));
       return Optional.empty();
     }
 

@@ -10,19 +10,27 @@ public class FieldAssignment extends AssignmentNode {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType lhsShape = TVar.get(lhs);
     if (!(lhsShape instanceof ShapeNode lhsShapeNode)){
+      tcr.add(new ASTErrorNode(this, "tvar.get(lhs) was not a shape"));
       return Optional.empty();
     }
-    iType T_f = lhsShapeNode.getFieldType(this.fieldName);
-    Optional<iType> T_exp = this.rhs.typeCheck(SClasses, TVar);
 
-    if(T_f != null && T_f.equals(T_exp.get())){
-      return Optional.of(T_f); // shouldn't ever use T
-    } else{
+    iType T_f = lhsShapeNode.getFieldType(this.fieldName);
+    Optional<iType> T_exp = this.rhs.typeCheck(SClasses, TVar, tcr);
+    if (T_f == null) {
+      tcr.add(new ASTErrorNode(this, "type of field unknown"));
       return Optional.empty();
     }
+
+    if (!T_f.equals(T_exp.get())) {
+      tcr.add(new ASTErrorNode(this, "unexpected field or expression type"));
+      return Optional.empty();
+    }
+
+    return Optional.of(T_f); // shouldn't ever use T
+
   }
 
   @Override

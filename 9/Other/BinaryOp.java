@@ -27,10 +27,11 @@ public abstract class BinaryOp implements iExpression, iStepThrough {
 
   public abstract iValue evaluate(CESKState csk);
 
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar,  TypeCheckResult tcr) {
     if(TVar.get(this.lhs) instanceof NumberTypeNode && TVar.get(this.rhs) instanceof NumberTypeNode){
       return Optional.of(new NumberTypeNode());
     } else {
+      tcr.add(new ASTErrorNode(this, "Type error: binary operation failed type checker"));
       return Optional.empty(); // False
     }
   }

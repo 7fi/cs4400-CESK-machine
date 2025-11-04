@@ -27,8 +27,8 @@ public class DeclarationNode implements iDeclaration {
   }
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
-    Optional<iType> T_exp = this.expression.typeCheck(SClasses, TVar);
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
+    Optional<iType> T_exp = this.expression.typeCheck(SClasses, TVar, tcr);
     if (T_exp.isEmpty()) {
       return Optional.empty();
     }

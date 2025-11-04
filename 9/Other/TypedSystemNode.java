@@ -19,33 +19,25 @@ public class TypedSystemNode extends SystemNode {
 
 
   @Override
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
 
     List<iModule> currentModules = new ArrayList<>();
     for(iModule module : modules){
-      if(((TypedModuleNode)module).typeCheckWithModules(currentModules, SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+      ((TypedModuleNode)module).typeCheckWithModules(currentModules, SClasses, TVar, tcr);
       currentModules.add(module);
     }
 
     for (iImport importNode : imports){
-      if(((ImportNode) importNode).typeCheckWithMethods(modules, SClasses).isEmpty()){
-        return Optional.empty();
-      }
+      ((ImportNode) importNode).buildSClassesWithModules(modules, SClasses);
     }
 
     for(iDeclaration dec : this.declarations){
-      if (dec.typeCheck(SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+       dec.typeCheck(SClasses, TVar, tcr);
     }
     for(iStatement stmt : this.statements){
-      if (stmt.typeCheck(SClasses, TVar).isEmpty()){
-        return Optional.empty();
-      }
+      stmt.typeCheck(SClasses, TVar, tcr);
     }
 
-    return this.finalExpression.typeCheck(SClasses, TVar); // have to return something to indicate true
+    return this.finalExpression.typeCheck(SClasses, TVar, tcr); // have to return something to indicate true
   }
 }

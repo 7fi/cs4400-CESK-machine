@@ -121,15 +121,17 @@ public class MethodCall implements iExpression, iStepThrough  {
     return sb.toString();
   }
 
-  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType shapeOfLhs = TVar.get(this.lhs);
     if(!(shapeOfLhs instanceof ShapeNode shape)){
+      tcr.add(new ASTErrorNode(this, "tvar.get(lhs) was not a shape"));
       return Optional.empty();
     }
 
     MethodTypeNode thisMethodShape = (MethodTypeNode) shape.getMethodName(this.methodName);
 
     if(thisMethodShape == null){
+      tcr.add(new ASTErrorNode(this, "method shape unknown"));
       return Optional.empty();
     }
 
@@ -139,6 +141,7 @@ public class MethodCall implements iExpression, iStepThrough  {
       iType TVarA_i = TVar.get(this.variables.get(i));
 
       if (!Tm_i.equals(TVarA_i)) {
+        tcr.add(new ASTErrorNode(this, "given field doesn't match expected method param type"));
         return Optional.empty();
       }
     }
