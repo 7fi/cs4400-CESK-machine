@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public abstract class BinaryOp implements iExpression, iStepThrough {
   iVariable lhs;
@@ -25,5 +26,13 @@ public abstract class BinaryOp implements iExpression, iStepThrough {
   }
 
   public abstract iValue evaluate(CESKState csk);
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    if(TVar.get(this.lhs) instanceof NumberTypeNode && TVar.get(this.rhs) instanceof NumberTypeNode){
+      return Optional.of(new NumberTypeNode());
+    } else {
+      return Optional.empty(); // False
+    }
+  }
 
 }

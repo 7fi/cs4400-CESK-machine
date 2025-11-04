@@ -1,11 +1,11 @@
-import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
-public class ClassObject implements iValue {
+public class ObjectInstance implements iValue {
   public iVariable className;
   public Map<iVariable, Location> fields;
 
-  public ClassObject(iVariable className, Map<iVariable, Location> fields) {
+  public ObjectInstance(iVariable className, Map<iVariable, Location> fields) {
     this.className = className;
     this.fields = fields;
   }
@@ -26,6 +26,11 @@ public class ClassObject implements iValue {
   }
 
   @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
+  @Override
   public CESKState step(CESKState cesk) {
     if (cesk.closureStatementsAreMt()
             && cesk.closeureDeclerationsAreMt()
@@ -36,14 +41,14 @@ public class ClassObject implements iValue {
       return cesk;
     }
 
-    ClassObject classObject = (ClassObject) cesk.control;
+    ObjectInstance objectInstance = (ObjectInstance) cesk.control;
     // DECLARATION LOGIC
     if (!cesk.closeureDeclerationsAreMt()){
-      return cesk.getCurrentClosure().declarations.get(0).transition(cesk, classObject);
+      return cesk.getCurrentClosure().declarations.get(0).transition(cesk, objectInstance);
     }
 
     // STATEMENT LOGIC
-    return cesk.getCurrentClosure().statements.get(0).transition(cesk, classObject);
+    return cesk.getCurrentClosure().statements.get(0).transition(cesk, objectInstance);
   }
 
   public void assignField(CESKState cesk, VariableNode field, iValue val){
@@ -63,6 +68,6 @@ public class ClassObject implements iValue {
 
   @Override
   public iASTNode deepCopy() {
-    return new ClassObject(this.className, this.fields);
+    return new ObjectInstance(this.className, this.fields);
   }
 }

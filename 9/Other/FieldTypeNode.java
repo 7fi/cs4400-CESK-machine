@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class FieldTypeNode implements iFieldType {
   iVariable fieldName;
@@ -22,6 +23,11 @@ public class FieldTypeNode implements iFieldType {
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
   }
 
   @Override

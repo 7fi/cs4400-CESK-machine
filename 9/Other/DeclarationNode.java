@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class DeclarationNode implements iDeclaration {
   public iVariable variable;
@@ -23,6 +24,16 @@ public class DeclarationNode implements iDeclaration {
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
     this.expression.link(old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    Optional<iType> T_exp = this.expression.typeCheck(SClasses, TVar);
+    if (T_exp.isEmpty()) {
+      return Optional.empty();
+    }
+    TVar.put(this.variable, T_exp.get());
+    return T_exp;
   }
 
   @Override

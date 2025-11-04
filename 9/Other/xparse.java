@@ -167,12 +167,13 @@ public class xparse {
     if (expr instanceof ExprList ) {
       return createError("Type must not be a list", expr);
     }
-    if(!isAtom(expr, "Number") && !isAtom(expr, "Shape")){
+    if(isAtom(expr, "Number")) {
+      return new NumberTypeNode();
+    } else if (isAtom(expr, "Shape")) {
+      return new ShapeTypeNode();
+    } else {
       return createError("Invalid type", expr);
     }
-    String typeName = expr.toString();
-
-    return new TypeNode(typeName);
   }
 
   private static iMethodType parseMethodType(Expr expr) {

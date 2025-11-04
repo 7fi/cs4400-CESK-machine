@@ -1,5 +1,6 @@
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 public class CompareOp extends BinaryOp {
@@ -15,7 +16,7 @@ public class CompareOp extends BinaryOp {
     if((rhs.isGoodNumber() && lhs.isGoodNumber())){
       equal = compareGoodNums((GoodNumber) lhs, (GoodNumber) rhs);
     } else if(rhs.isObject() && lhs.isObject()){
-      equal = compareObjects(cesk, (ClassObject) lhs, (ClassObject) rhs,
+      equal = compareObjects(cesk, (ObjectInstance) lhs, (ObjectInstance) rhs,
               new HashSet<ObjPair>());
     }
 
@@ -25,7 +26,7 @@ public class CompareOp extends BinaryOp {
   private boolean compareGoodNums(GoodNumber lhs, GoodNumber rhs) {
     double epsilon = 0.0000000001;
 
-    if(Math.abs(lhs.value - rhs.value) < epsilon){
+    if (Math.abs(lhs.value - rhs.value) < epsilon){
       return true;
     } else {
       return false;
@@ -33,8 +34,8 @@ public class CompareOp extends BinaryOp {
   }
 
   private boolean compareObjects(CESKState cesk,
-                                 ClassObject lhs,
-                                 ClassObject rhs,
+                                 ObjectInstance lhs,
+                                 ObjectInstance rhs,
                                  Set<ObjPair> seen) {
     if (lhs == rhs) return true;
     ObjPair key = new ObjPair(lhs, rhs);
@@ -57,7 +58,7 @@ public class CompareOp extends BinaryOp {
       iValue rightVal = cesk.store.get(rightFields.get(v));
 
       if(leftVal.isObject() && rightVal.isObject()){
-        if (!compareObjects(cesk,(ClassObject) leftVal,(ClassObject)rightVal, seen)) {
+        if (!compareObjects(cesk,(ObjectInstance) leftVal,(ObjectInstance)rightVal, seen)) {
           return false;
         }
       } else if (leftVal.isGoodNumber() && rightVal.isGoodNumber()){
@@ -95,6 +96,11 @@ public class CompareOp extends BinaryOp {
   @Override
   public String toString() {
     return "(" + this.lhs.toString() + " == "+ this.rhs.toString() + ")";
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    return Optional.of(new NumberTypeNode());
   }
 }
 

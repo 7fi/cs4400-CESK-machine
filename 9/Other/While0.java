@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class While0 implements iStatement {
   public iExpression condition;
@@ -25,6 +26,18 @@ public class While0 implements iStatement {
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
     this.condition.link(old2New, prefix);
     this.body.link(old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    Optional<iType> T = this.condition.typeCheck(SClasses, TVar);
+    boolean bodyBranch = this.body.typeCheck(SClasses, TVar).isPresent();
+
+    if (T.isPresent() && bodyBranch) {
+      return T; // shouldn't ever use T
+    } else {
+      return Optional.empty();
+    }
   }
 
   @Override

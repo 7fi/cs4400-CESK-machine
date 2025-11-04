@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class AssignmentNode implements iAssignment {
   iVariable lhs;
@@ -18,6 +19,17 @@ public class AssignmentNode implements iAssignment {
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
     this.rhs.link(old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    iType T_lhs = TVar.get(lhs);
+    Optional<iType> T_rhs = this.rhs.typeCheck(SClasses, TVar);
+    if(T_rhs.isEmpty() || !T_lhs.equals(T_rhs.get())) {
+      return Optional.empty();
+    }
+
+    return Optional.of(T_lhs); // T_lhs shouldn't even be used
   }
 
   @Override
@@ -45,4 +57,6 @@ public class AssignmentNode implements iAssignment {
   public String toString() {
     return "( " + this.lhs.toString() + " = " + this.rhs.toString() + ")";
   }
+
+
 }

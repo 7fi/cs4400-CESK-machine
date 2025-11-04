@@ -1,8 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
-public class ShapeNode implements iShape {
+public class ShapeNode implements iType, iShape {
   List<iFieldType> fieldTypes;
   List<iMethodType> methodTypes;
 
@@ -27,6 +28,11 @@ public class ShapeNode implements iShape {
   }
 
   @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
+  @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("((");
@@ -36,4 +42,23 @@ public class ShapeNode implements iShape {
     sb.append("))");
     return sb.toString();
   }
+
+  public iType getFieldType(iVariable fieldName) {
+    for (iFieldType ft : fieldTypes) {
+      if (((FieldTypeNode)ft).fieldName.equals(fieldName)) {
+        return ((FieldTypeNode)ft).fieldType;
+      }
+    }
+    return null; // or Optional.empty() if you prefer
+  }
+
+  public iMethodType getMethodName(iVariable methodName) {
+    for (iMethodType ft : methodTypes) {
+      if (((MethodTypeNode)ft).methodName.equals(methodName)) {
+        return ft;
+      }
+    }
+    return null; // or Optional.empty() if you prefer
+  }
+
 }

@@ -1,7 +1,8 @@
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
-public class MethodTypeNode implements iMethodType{
+public class MethodTypeNode implements iMethodType {
   iVariable methodName;
   List<iType> parameters;
   iType returnType;
@@ -16,6 +17,12 @@ public class MethodTypeNode implements iMethodType{
   public void validate(Environment env, ValidationResult vr) {
 
   }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
 
   @Override
   public iASTNode deepCopy() {

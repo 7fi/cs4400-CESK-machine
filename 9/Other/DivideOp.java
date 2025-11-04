@@ -1,3 +1,5 @@
+import java.util.Map;
+import java.util.Optional;
 
 public class DivideOp extends BinaryOp {
   public DivideOp(iVariable lhs, iVariable rhs) {

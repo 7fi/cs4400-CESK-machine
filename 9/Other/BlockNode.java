@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 
 public class BlockNode implements iBlock {
@@ -34,6 +35,22 @@ public class BlockNode implements iBlock {
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
     ValidatorUtil.linkChildren(declarations, old2New, prefix);
     ValidatorUtil.linkChildren(statements, old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+
+    for(iDeclaration dec : this.declarations){
+      if (dec.typeCheck(SClasses, TVar).isEmpty()){
+        return Optional.empty();
+      }
+    }
+    for(iStatement stmt : this.statements){
+      if (stmt.typeCheck(SClasses, TVar).isEmpty()){
+        return Optional.empty();
+      }
+    }
+    return Optional.of(new NumberTypeNode()); // have to return something to indicate true
   }
 
   @Override

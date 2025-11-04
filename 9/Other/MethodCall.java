@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class MethodCall implements iExpression, iStepThrough  {
   iVariable lhs;
@@ -40,7 +41,7 @@ public class MethodCall implements iExpression, iStepThrough  {
       return cesk;
     }
 
-    ClassObject o = (ClassObject) cesk.evaluateVar(this.lhs);
+    ObjectInstance o = (ObjectInstance) cesk.evaluateVar(this.lhs);
     ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
     if(!c.containsMethod(methodName)){
       cesk.control = new ASTErrorNode(this, "method name does not exist");
@@ -118,6 +119,32 @@ public class MethodCall implements iExpression, iStepThrough  {
     for (iVariable var : this.variables) sb.append(var.toString()).append(" ");
     sb.append("))");
     return sb.toString();
+  }
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    iType shapeOfLhs = TVar.get(this.lhs);
+    if(!(shapeOfLhs instanceof ShapeNode shape)){
+      return Optional.empty();
+    }
+
+    MethodTypeNode thisMethodShape = (MethodTypeNode) shape.getMethodName(this.methodName);
+
+    if(thisMethodShape == null){
+      return Optional.empty();
+    }
+
+    // check the method shapes are equal
+    for (int i = 0; i < thisMethodShape.parameters.size(); i++) {
+      iType Tm_i = thisMethodShape.parameters.get(i);
+      iType TVarA_i = TVar.get(this.variables.get(i));
+
+      if (!Tm_i.equals(TVarA_i)) {
+        return Optional.empty();
+      }
+    }
+
+    iType Tm_r = thisMethodShape.returnType;
+    return Optional.of(Tm_r);
   }
 
 }

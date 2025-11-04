@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 
 public class ObjectConstructor implements iExpression, iStepThrough {
@@ -62,7 +63,7 @@ public class ObjectConstructor implements iExpression, iStepThrough {
       fields.put(fieldNames.get(i), l);
     }
 
-    cesk.control = new ClassObject(this.className, fields);
+    cesk.control = new ObjectInstance(this.className, fields);
     return cesk;
   }
 
@@ -73,5 +74,21 @@ public class ObjectConstructor implements iExpression, iStepThrough {
       variables.add((iVariable) var.incrementName());
     }
     return new ObjectConstructor(this.className, variables);
+  }
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    ShapeNode S = (ShapeNode) SClasses.get(this.className);
+
+    // type checks fields
+    for (int i = 0; i < this.variables.size(); i++){
+      FieldTypeNode ftn = (FieldTypeNode) S.fieldTypes.get(i);
+      iType Tfi = TVar.get(this.variables.get(i));
+      if (!(ftn.fieldType.equals(Tfi))) {
+        return Optional.empty();
+      }
+    }
+
+    // Guaranteed to get back an object with shape S
+    return Optional.of(S);
   }
 }

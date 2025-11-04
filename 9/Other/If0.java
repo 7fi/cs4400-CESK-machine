@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class If0 implements iStatement {
   iExpression condition;
@@ -29,6 +30,18 @@ public class If0 implements iStatement {
     this.condition.link(old2New, prefix);
     this.thenBlock.link(old2New, prefix);
     this.elseBlock.link(old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    Optional<iType> T = this.condition.typeCheck(SClasses, TVar);
+    boolean thenBranch = this.thenBlock.typeCheck(SClasses, TVar).isPresent();
+    boolean elseBranch = this.elseBlock.typeCheck(SClasses,TVar).isPresent();
+    if (T.isPresent() && thenBranch && elseBranch) {
+      return T; // shouldn't ever use T
+    } else {
+      return Optional.empty();
+    }
   }
 
   @Override

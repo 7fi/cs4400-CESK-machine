@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class IsA implements iExpression,iStepThrough {
 
@@ -34,7 +35,7 @@ public class IsA implements iExpression,iStepThrough {
       cesk.control = new GoodNumber(1.0);
       return cesk;
     }
-    ClassObject co = (ClassObject) lhs;
+    ObjectInstance co = (ObjectInstance) lhs;
     if(co.className.equals(this.className)){
       cesk.control = new GoodNumber(0.0);
     } else {
@@ -51,5 +52,21 @@ public class IsA implements iExpression,iStepThrough {
   @Override
   public String toString() {
     return "(" + this.lhs.toString() + " isa "+ this.className.toString() + ")";
+  }
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    iShape Sc = SClasses.get(this.className);
+    iType So = TVar.get(this.lhs);
+
+    if (Sc == null) {
+      System.err.println("SC was null");
+      return Optional.empty();
+    }
+
+    if(!(So instanceof ShapeTypeNode)){
+      return Optional.empty();
+    }
+
+    return Optional.of(new NumberTypeNode());
   }
 }

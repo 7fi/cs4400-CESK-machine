@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class SystemNode implements iSystem{
 
@@ -43,10 +44,6 @@ public class SystemNode implements iSystem{
   public void link(Map<iVariable,iVariable> module2Class, iVariable prefix) {
     ValidatorUtil.linkChildren(modules, module2Class, prefix);
 
-    // import a class c
-    // import b class c
-    // a, b
-    // c ->
     // build a map of OldClassName, NewClassName
     Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
     for (iImport imp: imports) {
@@ -61,6 +58,12 @@ public class SystemNode implements iSystem{
     ValidatorUtil.linkChildren(statements, oldClassName2NewClassName, prefix);
     finalExpression.link(oldClassName2NewClassName, prefix);
   }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
 
   public iProgram transformToProgram(){
     List<iClass> classes = new ArrayList<>();

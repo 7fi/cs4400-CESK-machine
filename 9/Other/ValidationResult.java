@@ -7,7 +7,8 @@ public final class ValidationResult {
   private static final Map<String, Integer> PRIORITY = Map.of(
           "\"duplicate module name\"", 1,
           "\"duplicate method, field, or parameter name\"", 2,
-          "\"undeclared variable error\"", 3
+          "\"undeclared variable error\"", 3,
+          "\"type error\"", 4
   );
   public final List<ASTErrorNode> errors = new ArrayList<>();
   public void add(ASTErrorNode errorNode) {

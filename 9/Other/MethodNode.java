@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class MethodNode implements iMethod{
   iVariable methodName;
@@ -36,6 +37,23 @@ public class MethodNode implements iMethod{
     ValidatorUtil.linkChildren(declarations, old2New, prefix);
     ValidatorUtil.linkChildren(statements, old2New, prefix);
     finalExpression.link(old2New, prefix);
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+
+    for(iDeclaration dec : this.declarations){
+      if (dec.typeCheck(SClasses, TVar).isEmpty()){
+        return Optional.empty();
+      }
+    }
+    for(iStatement stmt : this.statements){
+      if (stmt.typeCheck(SClasses, TVar).isEmpty()){
+        return Optional.empty();
+      }
+    }
+
+    return this.finalExpression.typeCheck(SClasses,TVar); // have to return something to indicate true
   }
 
   @Override

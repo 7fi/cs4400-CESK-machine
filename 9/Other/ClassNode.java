@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 
 public class ClassNode implements iClass{
   public iVariable className;
@@ -62,10 +64,6 @@ public class ClassNode implements iClass{
     return null;
   }
 
-  public boolean typeCheck(){
-    return false;
-  }
-
   @Override
   public iASTNode deepCopy() {
     return new ClassNode(this.className, this.fields, this.methods);
@@ -80,6 +78,52 @@ public class ClassNode implements iClass{
     for(iMethod m : methods){
       m.link(renamed, new VariableNode(""));
     }
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    iShape S = SClasses.get(className);
+
+    // The set of field names match the shape
+    Set<iVariable> setOfFieldNames = new HashSet<>(this.fields);
+    Set<iVariable> shapeSetOfFieldNames = new HashSet<>();
+    for(iFieldType ft : ((ShapeNode)S).fieldTypes){
+      shapeSetOfFieldNames.add(((FieldTypeNode)ft).fieldName);
+    }
+    if(!setOfFieldNames.equals(shapeSetOfFieldNames)){
+      return Optional.empty();
+    }
+
+    for (int i = 0; i < fields.size(); i++) {
+      if (!fields.get(i).equals(
+              ((FieldTypeNode) ((ShapeNode) S).fieldTypes.get(i)).fieldName)) {
+        return Optional.empty();
+      }
+    }
+
+    // The set of method names match the shape
+    Set<iVariable> setOfMethodNames = new HashSet<>();
+    Set<iVariable> shapeSetOfMethodNames = new HashSet<>();
+
+    for(iMethod m : methods){
+      setOfMethodNames.add(((MethodNode)m).methodName);
+    }
+    for(iMethodType m : ((ShapeNode) S).methodTypes){
+      shapeSetOfMethodNames.add(((MethodTypeNode)m).methodName);
+    }
+
+    if(!setOfMethodNames.equals(shapeSetOfMethodNames)){
+      return Optional.empty();
+    }
+
+    // All methods are type valid
+    for(iMethod m : methods){
+      if(m.typeCheck(SClasses, TVar).isEmpty()){
+        return Optional.empty();
+      }
+    }
+
+    return Optional.of(new NumberTypeNode());// need to indicate truth
   }
 
 

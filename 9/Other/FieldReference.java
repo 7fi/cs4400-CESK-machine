@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class FieldReference implements iExpression, iStepThrough {
   iVariable lhs;
@@ -33,7 +34,7 @@ public class FieldReference implements iExpression, iStepThrough {
       return cesk;
     }
 
-    ClassObject co = (ClassObject) o;
+    ObjectInstance co = (ObjectInstance) o;
    // System.err.print(cesk.getEnvironment().toString());
     if (!co.fields.containsKey(this.fieldName)) {
       cesk.control = new ASTErrorNode(this, "Object field not found");
@@ -53,5 +54,20 @@ public class FieldReference implements iExpression, iStepThrough {
   @Override
   public String toString() {
     return "(" + this.lhs.toString() + " --> " + this.fieldName.toString() + ")";
+  }
+
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    iType shapeOfLhs = TVar.get(this.lhs);
+    if(!(shapeOfLhs instanceof ShapeNode shape)){
+      return Optional.empty();
+    }
+    iType thisFieldType = shape.getFieldType(this.fieldName);
+
+    if(thisFieldType == null){
+      return Optional.empty();
+    }
+
+    return Optional.of(thisFieldType);
   }
 }

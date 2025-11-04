@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class AddOp extends BinaryOp{
 
@@ -31,6 +32,6 @@ public class AddOp extends BinaryOp{
 
   @Override
   public String toString() {
-    return "(" + this.lhs.toString() + " + "+ this.rhs.toString() + ")";
+    return "(" + this.lhs.toString() + " + " + this.rhs.toString() + ")";
   }
 }

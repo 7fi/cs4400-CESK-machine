@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 public class Search implements iStepThrough, iASTNode {
@@ -17,6 +18,11 @@ public class Search implements iStepThrough, iASTNode {
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
   }
 
   @Override

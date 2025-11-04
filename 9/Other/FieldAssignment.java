@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class FieldAssignment extends AssignmentNode {
   iVariable fieldName;
@@ -8,6 +9,21 @@ public class FieldAssignment extends AssignmentNode {
     this.fieldName = fieldName;
   }
 
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    iType lhsShape = TVar.get(lhs);
+    if (!(lhsShape instanceof ShapeNode lhsShapeNode)){
+      return Optional.empty();
+    }
+    iType T_f = lhsShapeNode.getFieldType(this.fieldName);
+    Optional<iType> T_exp = this.rhs.typeCheck(SClasses, TVar);
+
+    if(T_f != null && T_f.equals(T_exp.get())){
+      return Optional.of(T_f); // shouldn't ever use T
+    } else{
+      return Optional.empty();
+    }
+  }
 
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
@@ -20,7 +36,7 @@ public class FieldAssignment extends AssignmentNode {
     cesk.control = new Search();
     cesk.getCurrentClosure().statements.remove(0);
 
-    ClassObject obj = (ClassObject) cesk.evaluateVar(this.lhs);
+    ObjectInstance obj = (ObjectInstance) cesk.evaluateVar(this.lhs);
     obj.assignField(cesk, (VariableNode) this.fieldName, value);
 
     return cesk;

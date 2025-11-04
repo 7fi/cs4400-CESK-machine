@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class VariableNode implements iVariable, iStepThrough {
   String name;
@@ -53,6 +54,10 @@ public class VariableNode implements iVariable, iStepThrough {
   @Override
   public iVariable prefixName(iVariable prefix) {
     return new VariableNode(prefix + "$" + this.name);
+  }
+
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    return Optional.of(TVar.get(this));
   }
 
 }

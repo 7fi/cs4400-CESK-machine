@@ -1,4 +1,6 @@
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class ImportNode implements iImport {
 
@@ -23,6 +25,22 @@ public class ImportNode implements iImport {
   @Override
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
+  }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
+  public Optional<iType> typeCheckWithMethods(List<iModule> modules,
+                                              Map<iVariable, iShape> SClasses) {
+    for(iModule module : modules){
+      if(((ModuleNode)module).moduleName.equals((this).moduleName)){
+        SClasses.put(((ClassNode)((TypedModuleNode)module).classNode).className,
+                ((TypedModuleNode)module).shape);
+      }
+    }
+    return Optional.of(new NumberTypeNode());
   }
 
   @Override

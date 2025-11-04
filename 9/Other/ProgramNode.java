@@ -29,6 +29,11 @@ public class ProgramNode implements iProgram {
   public void link(Map<iVariable,iVariable> renamed, iVariable prefix) {
   }
 
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
+
 
   @Override
   public void validate(Environment env, ValidationResult vr) {

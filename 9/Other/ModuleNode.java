@@ -57,4 +57,9 @@ public class ModuleNode implements iModule{
     sb.append(")\n");
     return sb.toString();
   }
+
+  @Override
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar) {
+    return Optional.empty();
+  }
 }

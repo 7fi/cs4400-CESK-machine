@@ -1,4 +1,5 @@
 import java.util.Map;
+import java.util.Optional;
 
 public class GoodNumber implements iExpression, iStepThrough, iValue {
   public double value;
@@ -6,6 +7,8 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
 
     this.value = v;
   }
+
+
 
   public String  toString() {
     return Double.toString(value);
@@ -61,4 +64,10 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
   public iExpression incrementName() {
     return this;
   }
+
+  ///  boolean (t/f), iType, iShape
+  public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar){
+    return Optional.of(new NumberTypeNode());
+  }
+
 }
