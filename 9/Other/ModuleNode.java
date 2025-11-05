@@ -20,6 +20,14 @@ public class ModuleNode implements iModule{
       ValidatorUtil.validateChildren(imports, env, vr);
       env.modules.put(moduleName, this);
     }
+
+    Environment classEnv = new Environment();
+    for (iImport importName : imports) {
+      ModuleNode modNode = (ModuleNode) env.modules.get(((ImportNode)importName).moduleName);
+      ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
+      classEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
+    }
+    this.classNode.validate(classEnv, vr);
   }
 
   @Override

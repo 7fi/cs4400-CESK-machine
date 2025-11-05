@@ -1,7 +1,7 @@
 ((tmodule K
   (class C ()
     (method m (x o) (o --> isaD (x))))
-    (()((m (Shape Shape) Number))))
+    (() ((m (Shape Shape) Number))))
 
 (tmodule L
   (class D ()

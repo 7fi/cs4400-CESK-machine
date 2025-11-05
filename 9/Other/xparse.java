@@ -164,13 +164,12 @@ public class xparse {
   }
 
   private static iType parseType(Expr expr) {
-    if (expr instanceof ExprList ) {
-      return createError("Type must not be a list", expr);
+    if (expr instanceof ExprList exprlist) {
+      return parseShape(exprlist);
     }
+
     if(isAtom(expr, "Number")) {
       return new NumberTypeNode();
-    } else if (isAtom(expr, "Shape")) {
-      return new ShapeTypeNode();
     } else {
       return createError("Invalid type", expr);
     }

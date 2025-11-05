@@ -30,10 +30,15 @@ public class SystemNode implements iSystem{
     ValidatorUtil.validateChildren(imports, newEnv, vr);
     // link
     // program.validate
+    for (iImport importName : imports) {
+      ModuleNode modNode = (ModuleNode) newEnv.modules.get(((ImportNode)importName).moduleName);
+      ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
+      newEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
+    }
 
-//    ValidatorUtil.validateChildren(declarations, newEnv, vr);
-//    ValidatorUtil.validateChildren(statements, newEnv, vr);
-//    this.finalExpression.validate(newEnv, vr);
+    ValidatorUtil.validateChildren(declarations, newEnv, vr);
+    ValidatorUtil.validateChildren(statements, newEnv, vr);
+    this.finalExpression.validate(newEnv, vr);
   }
 
   @Override

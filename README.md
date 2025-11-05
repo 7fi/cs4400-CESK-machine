@@ -9,4 +9,3 @@
 2. run the script with: `./runTests.sh`
 3. For each test, you will see either that it passed, or the difference between its expected 
    output and actual output.
-

@@ -29,14 +29,12 @@ public class ClassNode implements iClass{
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
-    Environment classEnv = new Environment();
-    classEnv.classes.putAll(env.classes);
     ValidatorUtil.notAllUnique(fields, vr);
     ValidatorUtil.notAllUnique(methodNames(), vr);
 
     // this --> ? should be valid within methods
-    classEnv.put(new VariableNode("this"));
-    ValidatorUtil.validateChildren(this.methods,classEnv, vr);
+    env.put(new VariableNode("this"));
+    ValidatorUtil.validateChildren(this.methods, env, vr);
   }
 
   private List<iVariable> methodNames() {
@@ -45,10 +43,6 @@ public class ClassNode implements iClass{
       names.add(((MethodNode)m).methodName);
     }
     return names;
-  }
-
-  private static boolean allUnique(List<iVariable> given) {
-    return new HashSet<>(given).size() == given.size();
   }
 
   public boolean containsMethod(iVariable methodName) {
@@ -109,8 +103,11 @@ public class ClassNode implements iClass{
     if(!setOfMethodNames.equals(shapeSetOfMethodNames)){
       tcr.add(new ASTErrorNode(this, "method set mismatch"));
     }
+
+
     // All methods are type valid
     for(iMethod m : methods){
+      // TODO : ??? Need to add all method parameters (and types) to tvar
       m.typeCheck(SClasses, TVar, tcr);
     }
 
