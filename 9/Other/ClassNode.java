@@ -1,5 +1,6 @@
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -90,7 +91,8 @@ public class ClassNode implements iClass{
       }
     }
 
-    TVar.put(new VariableNode("this"), S);
+    Map<iVariable, iType> newTvar = new HashMap<>();
+    newTvar.put(new VariableNode("this"), S);
 
     // The set of method names match the shape
     Set<iVariable> setOfMethodNames = new HashSet<>();
@@ -115,11 +117,9 @@ public class ClassNode implements iClass{
       for (int j = 0; j < ((MethodTypeNode)mType).parameters.size(); j++) {
         iVariable paramName = ((MethodNode)methods.get(i)).parameters.get(j);
         iType methodTypeNode = ((MethodTypeNode)mType).parameters.get(j);
-        TVar.put(paramName, methodTypeNode);
+        newTvar.put(paramName, methodTypeNode);
       }
-      methods.get(i).typeCheck(SClasses, TVar, tcr);
-      // (() ((m (Number )Number) ))
-      // (() ((m (Number )Number) ))
+      methods.get(i).typeCheck(SClasses, newTvar, tcr);
     }
 
     return Optional.of(new NumberTypeNode()); // need to indicate truth
