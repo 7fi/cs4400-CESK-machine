@@ -9,8 +9,7 @@
                             (this --> x = (thisx + otherx))
                             (this --> y = (thisy + othery))
                              0.0))
-                 (((x Number) (y Number))
-                    ((add (Shape) Number))))
+                 (((x Number) (y Number)) ((add (Shape) Number))))
 
  (import Point)
  (def x 1.0)

@@ -63,7 +63,7 @@ public class IsA implements iExpression,iStepThrough {
       return Optional.empty();
     }
 
-    if(!(So instanceof ShapeTypeNode)){
+    if(!(So instanceof ShapeNode)){
       tcr.add(new ASTErrorNode(this, "shape of given object unknown"));
       return Optional.empty();
     }
