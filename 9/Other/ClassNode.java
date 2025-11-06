@@ -81,6 +81,7 @@ public class ClassNode implements iClass{
     // The list of field names match the shape
     if(fields.size() != ((ShapeNode)S).fieldTypes.size()){
       tcr.add(new ASTErrorNode(this, "fields size mismatch"));
+      return Optional.empty();
     }
     for (int i = 0; i < fields.size(); i++) {
       if (!fields.get(i).equals(

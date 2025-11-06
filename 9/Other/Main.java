@@ -18,7 +18,7 @@ public class Main {
      * Should be validating EVERYTHING on step 2 (and now we are)
      *
      */
-    TypedSystemNode wellFormedAST = xparse.parse();
+    TypedSystemNode wellFormedAST = (TypedSystemNode) xparse.parse();
 
     ValidationResult vr = new ValidationResult();
     wellFormedAST.validate(new Environment(), vr);

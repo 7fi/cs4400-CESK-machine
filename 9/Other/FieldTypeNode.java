@@ -31,6 +31,17 @@ public class FieldTypeNode implements iFieldType {
   }
 
   @Override
+  public boolean equals(Object o) {
+    if (o instanceof FieldTypeNode oF)  {
+      if (!oF.fieldName.equals(this.fieldName)){
+        return false;
+      }
+      return oF.fieldType.equals(this.fieldType);
+    } else {
+      return false;
+    }
+  }
+  @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("(");
