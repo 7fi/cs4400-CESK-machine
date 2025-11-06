@@ -61,4 +61,30 @@ public class ShapeNode implements iType, iShape {
     return null; // or Optional.empty() if you prefer
   }
 
+  @Override
+  public boolean equals(Object obj) {
+    if(obj instanceof ShapeNode other){
+      System.err.println(this);
+      System.err.println(other);
+      if(other.fieldTypes.size() != fieldTypes.size()){
+        return false;
+      }
+      if(other.methodTypes.size() != methodTypes.size()){
+        return false;
+      }
+
+      for (int i = 0; i < fieldTypes.size(); i++) {
+        if(!this.fieldTypes.get(i).equals(other.fieldTypes.get(i))){
+          return false;
+        }
+      }
+      for (int i = 0; i < methodTypes.size(); i++) {
+        if(!this.methodTypes.get(i).equals(other.methodTypes.get(i))){
+          return false;
+        }
+      }
+      return true;
+    }
+    return false;
+  }
 }

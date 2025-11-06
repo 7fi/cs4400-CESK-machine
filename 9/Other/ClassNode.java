@@ -78,7 +78,7 @@ public class ClassNode implements iClass{
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iShape S = SClasses.get(className);
 
-    // The set of field names match the shape
+    // The list of field names match the shape
     if(fields.size() != ((ShapeNode)S).fieldTypes.size()){
       tcr.add(new ASTErrorNode(this, "fields size mismatch"));
     }
@@ -88,6 +88,8 @@ public class ClassNode implements iClass{
         tcr.add(new ASTErrorNode(this, "field name mismatch"));
       }
     }
+
+    TVar.put(new VariableNode("this"), S);
 
     // The set of method names match the shape
     Set<iVariable> setOfMethodNames = new HashSet<>();
@@ -106,9 +108,17 @@ public class ClassNode implements iClass{
 
 
     // All methods are type valid
-    for(iMethod m : methods){
-      // TODO : ??? Need to add all method parameters (and types) to tvar
-      m.typeCheck(SClasses, TVar, tcr);
+    for(int i = 0; i < methods.size(); i++){
+      // Need to add all method parameters (and types) to tvar
+      iMethodType mType = ((ShapeNode) S).methodTypes.get(i);
+      for (int j = 0; j < ((MethodTypeNode)mType).parameters.size(); j++) {
+        iVariable paramName = ((MethodNode)methods.get(i)).parameters.get(j);
+        iType methodTypeNode = ((MethodTypeNode)mType).parameters.get(j);
+        TVar.put(paramName, methodTypeNode);
+      }
+      methods.get(i).typeCheck(SClasses, TVar, tcr);
+      // (() ((m (Number )Number) ))
+      // (() ((m (Number )Number) ))
     }
 
     return Optional.of(new NumberTypeNode()); // need to indicate truth

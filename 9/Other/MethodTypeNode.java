@@ -34,6 +34,26 @@ public class MethodTypeNode implements iMethodType {
 
   }
   @Override
+  public boolean equals(Object obj) {
+    if(obj instanceof MethodTypeNode other){
+      if(!methodName.equals(other.methodName) || !returnType.equals(other.returnType)){
+        return false;
+      }
+      if(parameters.size() != other.parameters.size()) {
+        return false;
+      }
+      for (int i = 0; i < parameters.size(); i++) {
+        if(!parameters.get(i).equals(other.parameters.get(i))){
+          return false;
+        }
+      }
+      return true;
+    }else {
+      return false;
+    }
+  }
+
+  @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("(");
