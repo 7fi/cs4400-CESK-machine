@@ -47,15 +47,9 @@ public class While0 implements iStatement {
 
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
-    if(!value.isGoodNumber()){
-      cesk.control = new ASTErrorNode(this, "was not given a good number in case");
-      return cesk;
-    }
-
-    GoodNumber goodNumber = (GoodNumber)value;
 
     cesk.control = new Search();
-    if (Double.compare(goodNumber.value, 0.0) == 0){ // true
+    if (value.isGoodNumber() && Double.compare(((GoodNumber) value).value, 0.0) == 0){ // true
       // Add block to front of list
       List<iStatement> statements = new ArrayList<>();
       statements.add((iBlock) this.body.deepCopy());

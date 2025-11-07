@@ -29,19 +29,18 @@ public class FieldReference implements iExpression, iStepThrough {
   public CESKState step(CESKState cesk) {
     iValue o = cesk.evaluateVar(this.lhs);
 
-    if (!o.isObject()) {
-      cesk.control = new ASTErrorNode(this, "Must be an object to reference field");
-      return cesk;
-    }
+//    if (!o.isObject()) {
+//      cesk.control = new ASTErrorNode(this, "Must be an object to reference field");
+//      return cesk;
+//    }
 
     ObjectInstance co = (ObjectInstance) o;
-   // System.err.print(cesk.getEnvironment().toString());
-    if (!co.fields.containsKey(this.fieldName)) {
-      cesk.control = new ASTErrorNode(this, "Object field not found");
-      return cesk;
-    }
+
+//    if (!co.fields.containsKey(this.fieldName)) {
+//      cesk.control = new ASTErrorNode(this, "Object field not found");
+//      return cesk;
+//    }
     cesk.control = cesk.store.get(co.fields.get(this.fieldName));
-   // System.err.println("Got Field:" + this.fieldName + " " + cesk.control);
 
     return cesk;
   }

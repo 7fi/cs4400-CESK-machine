@@ -29,9 +29,9 @@ public class xcesk {
     if(cesk.control instanceof GoodNumber g){
       System.out.print(g.value);
     }
-    else if (cesk.control instanceof ObjectInstance){
-      System.out.print("\"object\"");
-    }
+//    else if (cesk.control instanceof ObjectInstance){
+//      System.out.print("\"object\"");
+//    }
     else if (cesk.control instanceof ErrorNode e) {
       System.out.print("\"run-time error\"");
     }

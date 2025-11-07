@@ -10,9 +10,9 @@ public class DivideOp extends BinaryOp {
 
     iValue rhs = cesk.evaluateVar(this.rhs);
     iValue lhs = cesk.evaluateVar(this.lhs);
-    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-      return new ASTErrorNode(this, "Both sides of divide operation must be a number");
-    }
+//    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
+//      return new ASTErrorNode(this, "Both sides of divide operation must be a number");
+//    }
 
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;
     GoodNumber lhsGoodNumber = (GoodNumber) lhs;

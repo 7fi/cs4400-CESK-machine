@@ -49,10 +49,10 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     Environment env = cesk.getEnvironment();
 
     // class C does not have the same number of fields as x* has elements
-    if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
-      cesk.control = new ASTErrorNode(this, "mismatch in param amount in object constructor");
-      return cesk;
-    }
+//    if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
+//      cesk.control = new ASTErrorNode(this, "mismatch in param amount in object constructor");
+//      return cesk;
+//    }
 
     Map<iVariable, Location> fields = new HashMap<>();
     List<iVariable> fieldNames =  ((ClassNode) env.classes.get(this.className)).fields;

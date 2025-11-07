@@ -36,10 +36,10 @@ public class FieldAssignment extends AssignmentNode {
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
 
-    if(!cesk.evaluateVar(this.lhs).isObject()){
-      cesk.control = new ASTErrorNode(this, "expected an object to assign a field to");
-      return cesk;
-    }
+//    if(!cesk.evaluateVar(this.lhs).isObject()){
+//      cesk.control = new ASTErrorNode(this, "expected an object to assign a field to");
+//      return cesk;
+//    }
 
     cesk.control = new Search();
     cesk.getCurrentClosure().statements.remove(0);
