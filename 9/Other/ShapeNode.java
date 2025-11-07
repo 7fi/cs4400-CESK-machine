@@ -1,7 +1,9 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 public class ShapeNode implements iType, iShape {
   List<iFieldType> fieldTypes;
@@ -14,7 +16,22 @@ public class ShapeNode implements iType, iShape {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
+    Set<iVariable> fieldTypeNames = new HashSet<>();
+    for (iFieldType fieldType : fieldTypes) {
+      fieldTypeNames.add(((FieldTypeNode)fieldType).fieldName);
+    }
+    Set<iVariable> methodTypeNames = new HashSet<>();
+    for (iMethodType methodType : methodTypes) {
+      methodTypeNames.add(((MethodTypeNode)methodType).methodName);
+    }
 
+    if (methodTypes.size() != methodTypeNames.size()) {
+      vr.add(new ASTErrorNode(this, "\"duplicate method, field, or parameter name\""));
+    }
+
+    if (fieldTypes.size() != fieldTypeNames.size()) {
+      vr.add(new ASTErrorNode(this, "\"duplicate method, field, or parameter name\""));
+    }
   }
 
   @Override
@@ -64,8 +81,6 @@ public class ShapeNode implements iType, iShape {
   @Override
   public boolean equals(Object obj) {
     if(obj instanceof ShapeNode other){
-      System.err.println(this);
-      System.err.println(other);
       if(other.fieldTypes.size() != fieldTypes.size()){
         return false;
       }

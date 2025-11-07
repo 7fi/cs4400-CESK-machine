@@ -20,7 +20,7 @@ public class CESKState {
 
   // class object
   public iValue evaluateVar(iVariable var) {
-    Location loc = this.getEnvironment().get((VariableNode) var);
+    Location loc = this.getEnvironment().get(var);
     return store.get(loc);
   }
 
@@ -30,15 +30,11 @@ public class CESKState {
   }
 
   public boolean isFinal(){
-//    System.err.println("Checking if final:" + (control instanceof ErrorNode));
-//    System.err.println(this.getCurrentClosure().declarations.isEmpty());
-//    System.err.println(this.getCurrentClosure().statements.isEmpty());
-//    System.err.println(this.kontinuation.size() == 1);
-
     return (control instanceof iValue
-            && this.getCurrentClosure().declarations.isEmpty()
-            && this.getCurrentClosure().statements.isEmpty()
-            && this.kontinuation.size() == 1) || control instanceof ASTErrorNode;
+              && this.getCurrentClosure().declarations.isEmpty()
+              && this.getCurrentClosure().statements.isEmpty()
+              && this.kontinuation.size() == 1)
+            || control instanceof ASTErrorNode;
   }
 
   public Closure getCurrentClosure(){

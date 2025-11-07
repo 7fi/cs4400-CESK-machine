@@ -68,7 +68,6 @@ public class Search implements iStepThrough, iASTNode {
     for (iVariable v : cesk.getEnvironment().variables.keySet()) {
       cesk.store.put(envLvlUp.put(new VariableNode("_" + v.toString())), cesk.evaluateVar(v));
     }
-    https://code-with-me.global.jetbrains.com/Y8m0w-ic3MAVhN_uFJhBUQ
     cesk.kontinuation.pop();
     return cesk;
   }

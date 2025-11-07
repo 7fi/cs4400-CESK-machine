@@ -38,6 +38,12 @@ public class TypedSystemNode extends SystemNode {
       stmt.typeCheck(SClasses, TVar, tcr);
     }
 
-    return this.finalExpression.typeCheck(SClasses, TVar, tcr); // have to return something to indicate true
+    Optional<iType> finalExpressionType = this.finalExpression.typeCheck(SClasses, TVar, tcr);
+
+    if (finalExpressionType.isPresent() && finalExpressionType.get() instanceof NumberTypeNode) {
+      return Optional.of(finalExpressionType.get());
+    }
+    tcr.add(new ASTErrorNode(this, "Final expression must return a number"));
+    return Optional.empty();
   }
 }

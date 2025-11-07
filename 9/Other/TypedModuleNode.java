@@ -27,6 +27,12 @@ public class TypedModuleNode extends ModuleNode {
   }
 
   @Override
+  public void validate(Environment env, ValidationResult vr) {
+    super.validate(env, vr);
+    this.shape.validate(env, vr);
+  }
+
+  @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     return Optional.empty();
   }
