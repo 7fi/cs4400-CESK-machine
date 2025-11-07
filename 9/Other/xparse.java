@@ -32,7 +32,7 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
-      for(ErrorNode error : errors) System.err.println(error);
+//      for(ErrorNode error : errors) System.err.println(error);
 
       System.exit(1);
     }
@@ -472,7 +472,7 @@ public class xparse {
 
   private static boolean isNotKeyword(String s) {
     HashSet<String> keywords = new HashSet<>(Arrays.asList("def","block", "while0", "if0", "+", "=",
-            "/", "==", "class", "method", "isa", "-->", "new", "module", "import"));
+            "/", "==", "class", "method", "isa", "-->", "new", "tmodule", "import"));
     return !keywords.contains(s);
   }
 

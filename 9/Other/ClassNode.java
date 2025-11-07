@@ -35,6 +35,7 @@ public class ClassNode implements iClass{
 
     // this --> ? should be valid within methods
     env.put(new VariableNode("this"));
+    env.classes.put(className, this);
     ValidatorUtil.validateChildren(this.methods, env, vr);
   }
 
@@ -46,9 +47,7 @@ public class ClassNode implements iClass{
     return names;
   }
 
-  public boolean containsMethod(iVariable methodName) {
-    return this.getMethod(methodName) != null;
-  }
+
 
   public iMethod getMethod(iVariable methodName) {
     for (iMethod m : methods) {

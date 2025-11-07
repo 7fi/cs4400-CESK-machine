@@ -28,8 +28,7 @@ public class SystemNode implements iSystem{
 
     ValidatorUtil.validateChildren(modules, newEnv, vr);
     ValidatorUtil.validateChildren(imports, newEnv, vr);
-    // link
-    // program.validate
+
     for (iImport importName : imports) {
       ModuleNode modNode = (ModuleNode) newEnv.modules.get(((ImportNode)importName).moduleName);
       ClassNode classNodeFromMod = (ClassNode)modNode.classNode;

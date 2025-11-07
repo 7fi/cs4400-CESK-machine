@@ -27,6 +27,7 @@ public class ModuleNode implements iModule{
       ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
       classEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
     }
+
     this.classNode.validate(classEnv, vr);
   }
 

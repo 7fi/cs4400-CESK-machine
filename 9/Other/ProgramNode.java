@@ -37,29 +37,29 @@ public class ProgramNode implements iProgram {
 
   @Override
   public void validate(Environment env, ValidationResult vr) {
-    Environment newEnv = new Environment(env);
-    this.validateClasses(newEnv, vr);
-    ValidatorUtil.validateChildren(declarations, newEnv, vr);
-    ValidatorUtil.validateChildren(statements, newEnv, vr);
-    this.finalExpression.validate(newEnv, vr);
+//    Environment newEnv = new Environment(env);
+//    this.validateClasses(newEnv, vr);
+//    ValidatorUtil.validateChildren(declarations, newEnv, vr);
+//    ValidatorUtil.validateChildren(statements, newEnv, vr);
+//    this.finalExpression.validate(newEnv, vr);
   }
 
-  private void validateClasses(Environment env, ValidationResult vr) {
-    List<iVariable> classNames = new ArrayList<>();
-    for (iClass c : classes) {
-      classNames.add(((ClassNode) c).className);
-    }
-
-    if (ValidatorUtil.notAllUnique(classNames)) {
-      vr.add(new ASTErrorNode(this,"\"duplicate class name\""));
-    } else {
-      for (iClass c : classes) {
-        env.classes.put(((ClassNode) c).className, c);
-      }
-    }
-
-    ValidatorUtil.validateChildren(classes, env, vr);
-  }
+//  private void validateClasses(Environment env, ValidationResult vr) {
+//    List<iVariable> classNames = new ArrayList<>();
+//    for (iClass c : classes) {
+//      classNames.add(((ClassNode) c).className);
+//    }
+//
+//    if (ValidatorUtil.notAllUnique(classNames)) {
+//      vr.add(new ASTErrorNode(this,"\"duplicate class name\""));
+//    } else {
+//      for (iClass c : classes) {
+//        env.classes.put(((ClassNode) c).className, c);
+//      }
+//    }
+//
+//    ValidatorUtil.validateChildren(classes, env, vr);
+//  }
 
   @Override
   public String toString() {

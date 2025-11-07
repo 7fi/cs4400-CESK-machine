@@ -59,6 +59,7 @@ public class MethodNode implements iMethod{
     Environment methodEnv = new Environment(env);
     this.addParametersToEnvironment(methodEnv, vr);
     methodEnv.put(new VariableNode("this"));
+
     ValidatorUtil.validateChildren(declarations, methodEnv, vr);
     ValidatorUtil.validateChildren(statements, methodEnv, vr);
     finalExpression.validate(methodEnv, vr);

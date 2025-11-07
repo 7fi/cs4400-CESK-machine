@@ -45,7 +45,7 @@ public class Main {
       String error = tcr.getError();
       System.out.print(error);
 
-      //tcr.printAllErrors();
+//      tcr.printAllErrors();
 
       System.exit(1);
     }
