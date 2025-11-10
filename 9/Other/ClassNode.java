@@ -47,8 +47,6 @@ public class ClassNode implements iClass{
     return names;
   }
 
-
-
   public iMethod getMethod(iVariable methodName) {
     for (iMethod m : methods) {
       if(((MethodNode)m).methodName.equals(methodName)){
@@ -108,11 +106,20 @@ public class ClassNode implements iClass{
       tcr.add(new ASTErrorNode(this, "method set mismatch"));
     }
 
+    if(methods.size() != ((ShapeNode) S).methodTypes.size()){
+      tcr.add(new ASTErrorNode(this, "methods size mismatch"));
+      return Optional.empty();
+    }
 
     // All methods are type valid
     for(int i = 0; i < methods.size(); i++){
       // Need to add all method parameters (and types) to tvar
       iMethodType mType = ((ShapeNode) S).methodTypes.get(i);
+      if(((MethodTypeNode)mType).parameters.size() != ((MethodNode)methods.get(i)).parameters.size()){
+        tcr.add(new ASTErrorNode(this, "method parameters size mismatch"));
+        continue;
+      }
+
       for (int j = 0; j < ((MethodTypeNode)mType).parameters.size(); j++) {
         iVariable paramName = ((MethodNode)methods.get(i)).parameters.get(j);
         iType methodTypeNode = ((MethodTypeNode)mType).parameters.get(j);

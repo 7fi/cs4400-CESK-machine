@@ -135,6 +135,11 @@ public class MethodCall implements iExpression, iStepThrough  {
       return Optional.empty();
     }
 
+    if(thisMethodShape.parameters.size() != this.variables.size()){
+      tcr.add(new ASTErrorNode(this, "number of parameters mismatch"));
+      return Optional.empty();
+    }
+
     // check the method shapes are equal
     for (int i = 0; i < thisMethodShape.parameters.size(); i++) {
       iType Tm_i = thisMethodShape.parameters.get(i);

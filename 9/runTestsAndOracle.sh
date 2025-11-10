@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="../Feedback/8/Tests"
+ROOT="../Feedback/9/Tests"
 EXEC="./xtypes"
 FAIL_LOG="./failed-tests.log"
 

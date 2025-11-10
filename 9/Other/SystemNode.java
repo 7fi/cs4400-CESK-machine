@@ -31,6 +31,10 @@ public class SystemNode implements iSystem{
 
     for (iImport importName : imports) {
       ModuleNode modNode = (ModuleNode) newEnv.modules.get(((ImportNode)importName).moduleName);
+      if(modNode == null) {
+        vr.add(new ASTErrorNode(this,"Import " + importName + " not found"));
+        continue;
+      }
       ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
       newEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
     }
