@@ -1,4 +1,4 @@
 Total Score: 435 / 420
 +15 "bonus points for bugs found in other students' xtypes programs (Max 15)"
--20 "integration tests failed to pass oracle"
-+20 "New test failing after testfest rerun. Remember to fix!"
+
+
