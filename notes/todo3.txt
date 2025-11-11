@@ -1,4 +1,0 @@
-infite while loop
-
- 2. op clases
-

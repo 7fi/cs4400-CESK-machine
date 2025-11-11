@@ -49,8 +49,9 @@ public class MethodNode implements iMethod{
       stmt.typeCheck(SClasses, TVar, tcr);
     }
 
-    this.finalExpression.typeCheck(SClasses,TVar, tcr);
-    return Optional.of(new NumberTypeNode()); // have to return something to indicate true
+    Optional<iType> actualReturnType = this.finalExpression.typeCheck(SClasses, TVar, tcr);
+
+    return actualReturnType; // have to return something to indicate true
   }
 
   @Override

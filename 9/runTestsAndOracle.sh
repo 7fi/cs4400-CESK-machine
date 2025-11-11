@@ -29,11 +29,11 @@ for dir in "$ROOT"/*/; do
     output_clean=$(printf "%s" "$output" | tr -d '\r')
     expected_clean=$(printf "%s" "$expected" | tr -d '\r')
 
-    if [[ "$output_clean" == "$expected_clean" ]]; then
+    if [[  "$output_clean" == "$expected_clean" ]]; then
       # echo "$folder/ test $base passed"
       continue
     else
-      diff_output=$(diff <(printf "%s" "$output_clean") <(printf "%s" "$expected_clean"))
+      diff_output=$(diff --strip-trailing-cr <(printf "%s" "$output_clean") <(printf "%s" "$expected_clean"))
       echo "$folder/ test $base failed:"
       echo "$diff_output"
       echo "${dir}${base}" >> "$FAIL_LOG"

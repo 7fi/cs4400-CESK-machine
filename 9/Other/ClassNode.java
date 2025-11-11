@@ -81,9 +81,9 @@ public class ClassNode implements iClass{
       tcr.add(new ASTErrorNode(this, "fields size mismatch"));
       return Optional.empty();
     }
+
     for (int i = 0; i < fields.size(); i++) {
-      if (!fields.get(i).equals(
-              ((FieldTypeNode) ((ShapeNode) S).fieldTypes.get(i)).fieldName)) {
+      if (!fields.get(i).equals(((FieldTypeNode) ((ShapeNode) S).fieldTypes.get(i)).fieldName)) {
         tcr.add(new ASTErrorNode(this, "field name mismatch"));
       }
     }
@@ -114,18 +114,22 @@ public class ClassNode implements iClass{
     // All methods are type valid
     for(int i = 0; i < methods.size(); i++){
       // Need to add all method parameters (and types) to tvar
-      iMethodType mType = ((ShapeNode) S).methodTypes.get(i);
-      if(((MethodTypeNode)mType).parameters.size() != ((MethodNode)methods.get(i)).parameters.size()){
+      MethodTypeNode mType = (MethodTypeNode) ((ShapeNode) S).methodTypes.get(i);
+      if(mType.parameters.size() != ((MethodNode)methods.get(i)).parameters.size()){
         tcr.add(new ASTErrorNode(this, "method parameters size mismatch"));
         continue;
       }
 
-      for (int j = 0; j < ((MethodTypeNode)mType).parameters.size(); j++) {
+      for (int j = 0; j < mType.parameters.size(); j++) {
         iVariable paramName = ((MethodNode)methods.get(i)).parameters.get(j);
-        iType methodTypeNode = ((MethodTypeNode)mType).parameters.get(j);
+        iType methodTypeNode = mType.parameters.get(j);
         newTvar.put(paramName, methodTypeNode);
       }
-      methods.get(i).typeCheck(SClasses, newTvar, tcr);
+      Optional<iType> returnTypeOfMethodI = methods.get(i).typeCheck(SClasses, newTvar, tcr);
+
+      if(returnTypeOfMethodI.isEmpty() || !returnTypeOfMethodI.get().equals(mType.returnType)){
+        tcr.add(new ASTErrorNode(this, "method return type mismatch"));
+      }
     }
 
     return Optional.of(new NumberTypeNode()); // need to indicate truth
