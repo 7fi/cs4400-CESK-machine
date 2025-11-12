@@ -66,7 +66,7 @@ public class TypedModuleNode extends ModuleNode {
                                               Map<iVariable, iType> TVar, TypeCheckResult tcr) {
 
     for (iImport importNode : imports){
-      ((ImportNode) importNode).buildSClassesWithModules(modules, SClasses);
+      importNode.buildSClassesWithModules(modules, SClasses);
     }
 
     SClasses.put(((ClassNode)this.classNode).className, this.shape);
