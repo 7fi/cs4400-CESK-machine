@@ -32,12 +32,13 @@ public class ImportNode implements iImport {
     return Optional.empty();
   }
 
-  public void buildSClassesWithModules(List<iModule> modules,
-                                              Map<iVariable, iShape> SClasses) {
+  @Override
+  public void buildSClassesWithModules(List<iModule> modules,  Map<iVariable, iShape> SClasses) {
     for(iModule module : modules){
-      if(((ModuleNode)module).moduleName.equals((this).moduleName)){
-        SClasses.put(((ClassNode)((TypedModuleNode)module).classNode).className,
-                ((TypedModuleNode)module).shape);
+      if(module instanceof TypedModuleNode typedModuleNode){
+        iVariable className = typedModuleNode.getClassName();
+        iShape classShape = typedModuleNode.shape;
+        SClasses.put(className, classShape);
       }
     }
   }

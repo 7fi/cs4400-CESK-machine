@@ -1,8 +1,6 @@
-(
-(tmodule X (class B () (method m (o) 2.0))
-        (() ((m (Number) Number))))
+((module X (class B () (method m (o) 2.0)))
 
-(tmodule M (import X) (class A ()
+(tmodule M (timport X (() ((m (Number) Number)))) (class A ()
                 (method m (o) (o isa B)))
     (() ((m ((() ((m (Number) Number)))) Number))))
 

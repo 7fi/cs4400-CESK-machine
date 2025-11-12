@@ -32,6 +32,7 @@ public class TypedImportNode extends ImportNode {
     return Optional.of(new NumberTypeNode());
   }
 
+  @Override
   public void buildSClassesWithModules(List<iModule> modules,  Map<iVariable, iShape> SClasses) {
     for(iModule module : modules){
       if(module.getModuleName().equals((this).moduleName)){

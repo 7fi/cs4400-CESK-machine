@@ -21,7 +21,7 @@ public class TypedSystemNode extends SystemNode {
     }
 
     for (iImport importNode : imports){
-      ((ImportNode) importNode).buildSClassesWithModules(modules, SClasses);
+      importNode.buildSClassesWithModules(modules, SClasses);
     }
 
     for(iDeclaration dec : this.declarations){

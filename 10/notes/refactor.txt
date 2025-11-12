@@ -2,3 +2,6 @@
 2. iModule represents a MixedModule
 3. iImport represents a MixedImport
 4. getters/ setters instead of casting
+
+questions:
+1. AT SYSTEM LEVEL: do we need to check that the shape of a timport matches the shape of the module being imported if its a tmodule
