@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -95,5 +96,10 @@ public class ErrorNode implements iExpression,
   @Override
   public iVariable getClassName() {
     return null;
+  }
+
+  @Override
+  public void buildSClassesWithModules(List<iModule> modules, Map<iVariable, iShape> SClasses) {
+
   }
 }

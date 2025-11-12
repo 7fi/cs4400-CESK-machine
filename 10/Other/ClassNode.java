@@ -47,6 +47,10 @@ public class ClassNode implements iClass{
     return names;
   }
 
+  public boolean doesNotContainMethod(iVariable methodName) {
+    return this.getMethod(methodName) != null;
+  }
+
   public iMethod getMethod(iVariable methodName) {
     for (iMethod m : methods) {
       if(((MethodNode)m).methodName.equals(methodName)){

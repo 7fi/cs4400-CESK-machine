@@ -10,9 +10,9 @@ public class AddOp extends BinaryOp{
   public iValue evaluate(CESKState cesk) {
     iValue rhs = cesk.evaluateVar(this.rhs);
     iValue lhs = cesk.evaluateVar(this.lhs);
-//    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
-//      return new ASTErrorNode(this, "Both sides of add operation must be a number");
-//    }
+    if (!rhs.isGoodNumber() || !lhs.isGoodNumber()) {
+      return new ASTErrorNode(this, "Both sides of add operation must be a number");
+    }
     GoodNumber lhsGoodNumber = (GoodNumber) lhs;
     GoodNumber rhsGoodNumber = (GoodNumber) rhs;
     return new GoodNumber(lhsGoodNumber.value + rhsGoodNumber.value);
