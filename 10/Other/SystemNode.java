@@ -21,6 +21,18 @@ public class SystemNode implements iSystem{
     this.finalExpression = finalExpression;
   }
 
+  public SystemNode transformToUntypedSystem(){
+    List<iModule> untypedModules = new ArrayList<>();
+    for (iModule module : modules){
+      if(module instanceof TypedModuleNode){
+        untypedModules.add(((TypedModuleNode)module).transformToUntypedModule());
+      }else{
+        untypedModules.add(module);
+      }
+    }
+    return new SystemNode(untypedModules, imports, declarations, statements, finalExpression);
+  }
+
 
   @Override
   public void validate(Environment env, ValidationResult vr) {

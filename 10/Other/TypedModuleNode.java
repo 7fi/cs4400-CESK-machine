@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -30,6 +31,29 @@ public class TypedModuleNode extends ModuleNode {
   public void validate(Environment env, ValidationResult vr) {
     super.validate(env, vr);
     this.shape.validate(env, vr);
+    Map<iVariable, iShape> moduleShapeMap = new HashMap<iVariable, iShape>();
+
+    for (iImport i : imports){
+      //A tmodule must import modules via a timport specification.
+      if(!(i instanceof TypedImportNode typedImportNode)){
+        vr.add(new ASTErrorNode(this, "\"bad import\""));
+        continue;
+      }
+
+      // A tmodule may not import the same module using two different Shapes.
+      if(moduleShapeMap.containsKey(typedImportNode.moduleName)
+              && !moduleShapeMap.get(typedImportNode.moduleName).equals(typedImportNode.shape)){
+        vr.add(new ASTErrorNode(this, "\"bad import\""));
+        continue;
+      }
+      moduleShapeMap.put(typedImportNode.moduleName, typedImportNode.shape);
+
+      // A tmodule may not import a tmodule using a timport specification.
+      if(env.modules.get(typedImportNode.moduleName) instanceof TypedModuleNode){
+        vr.add(new ASTErrorNode(this, "\"bad import\""));
+        continue;
+      }
+    }
   }
 
   @Override

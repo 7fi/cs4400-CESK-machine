@@ -11,10 +11,10 @@ public class Main {
    * 6. Run CESK
    */
   public static void main(String[] args) {
-    TypedSystemNode wellFormedAST = (TypedSystemNode) xparse.parse();
+    TypedSystemNode wellFormedAST = xparse.parse();
     TypedSystemNode wfAndValidAst = validate(wellFormedAST);
     TypedSystemNode typeCheckedAST = typeCheck(wfAndValidAst);
-    SystemNode wfUntypedAST = (SystemNode) typeCheckedAST.transformToUntypedSystem();
+    SystemNode wfUntypedAST = typeCheckedAST.transformToUntypedSystem();
     SystemNode linkedAST = link(wfUntypedAST);
     iProgram programAST = linkedAST.transformToProgram();
     CESKState cesk = xcesk.load(programAST);

@@ -28,7 +28,8 @@ public class TypedImportNode extends ImportNode {
 
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
-    return Optional.empty();
+    SClasses.put(((iModule)this.moduleName).getClassName(), this.shape);
+    return Optional.of(new NumberTypeNode());
   }
 
   public void buildSClassesWithModules(List<iModule> modules,  Map<iVariable, iShape> SClasses) {

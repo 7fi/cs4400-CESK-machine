@@ -15,7 +15,7 @@ import jfkbits.LispTokenizer;
 public class xparse {
   static List<ErrorNode> errors = new ArrayList<>();
 
-  public static iSystem parse() {
+  public static TypedSystemNode parse() {
 
     Expr example = null; // badd
 
@@ -28,7 +28,7 @@ public class xparse {
       System.exit(1);
     }
 
-    iSystem AST = parseSystem(example);
+    TypedSystemNode AST = (TypedSystemNode) parseSystem(example);
 
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");

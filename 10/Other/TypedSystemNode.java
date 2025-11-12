@@ -9,19 +9,6 @@ public class TypedSystemNode extends SystemNode {
     super(modules, imports, declarations, statements, finalExpression);
   }
 
-  public iSystem transformToUntypedSystem(){
-    List<iModule> untypedModules = new ArrayList<>();
-    for (iModule module : modules){
-      if(module instanceof TypedModuleNode){
-        untypedModules.add(((TypedModuleNode)module).transformToUntypedModule());
-      }else{
-        untypedModules.add(module);
-      }
-    }
-    return new SystemNode(untypedModules, imports, declarations, statements, finalExpression);
-  }
-
-
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
 

@@ -1,0 +1,4 @@
+1. typedsystemnode is mixedsystemnode
+2. iModule represents a MixedModule
+3. iImport represents a MixedImport
+4. getters/ setters instead of casting
