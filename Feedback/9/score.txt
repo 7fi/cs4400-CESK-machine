@@ -1,4 +1,2 @@
 Total Score: 435 / 420
 +15 "bonus points for bugs found in other students' xtypes programs (Max 15)"
-
-
