@@ -12,6 +12,11 @@ public class TypedModuleNode extends ModuleNode {
   }
 
   @Override
+  public boolean isTyped() {
+    return true;
+  }
+
+  @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("(tmodule ");
@@ -33,33 +38,14 @@ public class TypedModuleNode extends ModuleNode {
     this.shape.validate(env, vr);
     Map<iVariable, iShape> moduleShapeMap = new HashMap<iVariable, iShape>();
 
-    for (iImport i : imports){
-      //A tmodule must import modules via a timport specification.
-      if(!(i instanceof TypedImportNode typedImportNode)){
-        vr.add(new ASTErrorNode(this, "\"bad import\""));
-        continue;
-      }
-
-      // A tmodule may not import the same module using two different Shapes.
-      if(moduleShapeMap.containsKey(typedImportNode.moduleName)
-              && !moduleShapeMap.get(typedImportNode.moduleName).equals(typedImportNode.shape)){
-        vr.add(new ASTErrorNode(this, "\"bad import\""));
-        continue;
-      }
-      moduleShapeMap.put(typedImportNode.moduleName, typedImportNode.shape);
-
-      // A tmodule may not import a tmodule using a timport specification.
-      if(env.modules.get(typedImportNode.moduleName) instanceof TypedModuleNode){
-        vr.add(new ASTErrorNode(this, "\"bad import\""));
-        continue;
-      }
-    }
+    ValidatorUtil.validateBadImports(this, env, vr, imports);
   }
 
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     return Optional.empty();
   }
+
 
   public void typeCheckWithModules(List<iModule> modules,
                                               Map<iVariable, iShape> SClasses,

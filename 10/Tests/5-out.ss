@@ -1,1 +1,1 @@
-"type error"
+"bad import"

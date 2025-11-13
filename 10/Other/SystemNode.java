@@ -37,20 +37,19 @@ public class SystemNode implements iSystem{
   @Override
   public void validate(Environment env, ValidationResult vr) {
     Environment newEnv = new Environment(env);
-
     ValidatorUtil.validateChildren(modules, newEnv, vr);
     ValidatorUtil.validateChildren(imports, newEnv, vr);
 
-    for (iImport importName : imports) {
-      ModuleNode modNode = (ModuleNode) newEnv.modules.get(((ImportNode)importName).moduleName);
-      if(modNode == null) {
-        vr.add(new ASTErrorNode(this,"Import " + importName + " not found"));
+    for (iImport i : imports) {
+      iModule modNode = newEnv.modules.get(i.getModuleName());
+      if (modNode == null) {
+        vr.add(new ASTErrorNode(this, "\"undeclared variable error\""));
         continue;
       }
-      ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
+      ClassNode classNodeFromMod = modNode.getClassNode();
       newEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
     }
-
+    ValidatorUtil.validateBadImports(this, newEnv, vr, imports);
     ValidatorUtil.validateChildren(declarations, newEnv, vr);
     ValidatorUtil.validateChildren(statements, newEnv, vr);
     this.finalExpression.validate(newEnv, vr);

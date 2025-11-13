@@ -1,21 +1,17 @@
-(
-  (module CoffeeShop
-    (class CoffeeMachine ()
-      (method brew ()
-        (new CoffeeMachine ())))
-    )
+((module A
+    (class B ()
+      (method c ()
+        (new B ()))))
 
-  (tmodule Staff
-    (timport CoffeeShop (() ((brew () Number)) ))
-    (class Barista ()
-      (method makeCoffee ()
-        (def m (new CoffeeMachine ()))
-        (m --> brew ())
-        35.0))
-    ( () ((makeCoffee () Number)) ))
+  (tmodule X
+    (timport A (() ((c () Number))))
+    (class Y ()
+      (method m ()
+        (def m (new B ()))
+        (m --> c ())))
+    ( () ((m () Number))))
 
-  (timport CoffeeShop ( () ((brew () Number)) ))
-  (import Staff)
-  (def alex (new Barista ()))
-  (alex --> makeCoffee ())
-)
+  (timport A ( () ((c () Number))))
+  (import X)
+  (def q (new Y ()))
+  (q --> m ()))

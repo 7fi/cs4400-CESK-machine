@@ -1,7 +1,8 @@
 ((tmodule
-  MyPoint
+  Point
   (class Point (x y) (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
-  (((x Number) (x Number)) ((delta (Number) Number))))
+  (((x Number) (y Number)) ((delta (Number) Number))))
+
  (import Point)
  (def x 1.0)
  (def point (new Point (x x)))

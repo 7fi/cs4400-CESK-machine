@@ -44,6 +44,16 @@ public class ImportNode implements iImport {
   }
 
   @Override
+  public boolean isTyped() {
+    return false;
+  }
+
+  @Override
+  public iVariable getModuleName() {
+    return this.moduleName;
+  }
+
+  @Override
   public String toString() {
     return "(import " + moduleName + ")\n";
   }

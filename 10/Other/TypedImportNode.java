@@ -25,6 +25,10 @@ public class TypedImportNode extends ImportNode {
   public void link(Map<iVariable, iVariable> old2New, iVariable prefix) {
 
   }
+  @Override
+  public boolean isTyped() {
+    return true;
+  }
 
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {

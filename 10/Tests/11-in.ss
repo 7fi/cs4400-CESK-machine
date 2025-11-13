@@ -5,6 +5,7 @@
                                 (x = 1.0)
                                 (x + y)))
   (((x Number) (y Number)) ((delta (Number) Number))))
+
  (import Point)
  (def x 1.0)
  (def point (new Point (x x)))

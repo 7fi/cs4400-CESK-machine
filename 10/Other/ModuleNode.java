@@ -32,6 +32,11 @@ public class ModuleNode implements iModule{
   }
 
   @Override
+  public boolean isTyped() {
+    return false;
+  }
+
+  @Override
   public iASTNode deepCopy() {
     return null;
   }
@@ -80,5 +85,10 @@ public class ModuleNode implements iModule{
   @Override
   public iVariable getClassName() {
     return ((ClassNode)this.classNode).className;
+  }
+
+  @Override
+  public ClassNode getClassNode() {
+    return (ClassNode) this.classNode;
   }
 }

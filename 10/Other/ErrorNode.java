@@ -99,7 +99,17 @@ public class ErrorNode implements iExpression,
   }
 
   @Override
+  public ClassNode getClassNode() {
+    return null;
+  }
+
+  @Override
   public void buildSClassesWithModules(List<iModule> modules, Map<iVariable, iShape> SClasses) {
 
+  }
+
+  @Override
+  public boolean isTyped() {
+    return false;
   }
 }
