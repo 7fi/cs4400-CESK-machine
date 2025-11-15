@@ -1,0 +1,60 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    testone
+    (class counter
+      (value)
+      (method reset () (def zero 0.0) (def value zero) value)
+      (method
+       inc
+       (amount)
+       (def temp (amount + amount))
+       (this --> value = temp)
+       (this --> value)))
+    (((value Number)) ((reset () Number) (inc (Number) Number))))
+   (tmodule
+    mtwo
+    (import testone)
+    (class counter
+      (value)
+      (method reset () (def zero 0.0) (def value zero) 0.0))
+    (((value Number)) ((reset () Number))))
+   (tmodule
+    mthree
+    (import testone)
+    (class countertwo
+      (value)
+      (method reset () (def zero 0.0) (def value zero) (new counter (value))))
+    (((value Number))
+     ((reset
+       ()
+       (((value Number)) ((reset () Number) (inc (Number) Number)))))))
+   (import mthree)
+   (def five 5.0)
+   five))
+(*** expected)
+'(5.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("type error")))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss))
+((passed 7) (total 8) (partial-score 7))

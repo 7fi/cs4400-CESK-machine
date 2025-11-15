@@ -1,0 +1,141 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module c 
+   (import a) 
+   (class C 
+     () 
+     (method m 
+       () 
+       (new A 
+         ())))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module a (class A ()))
+   (module c (import a) (class C () (method m () (new A ()))))
+   (tmodule
+    b
+    (timport c (() ((m () Number))))
+    (class B () (method n () (def ins (new C ())) (ins --> m ())))
+    (() ((n () Number))))
+   (import b)
+   (def obj (new B ()))
+   (obj --> n ())))
+(*** expected)
+'("object")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module c 
+   (import a) 
+   (class C 
+     () 
+     (method m 
+       () 
+       (new A 
+         ())))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module a (class A ()))
+   (module c (import a) (class C () (method m () (new A ()))))
+   (import b)
+   (def obj (new B ()))
+   (obj --> n ())))
+(*** expected)
+'("undeclared variable error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module B 
+   (import A) 
+   (class D 
+     () 
+     (method m 
+       () 3.0) 
+     (method n 
+       () 
+       (def X 
+         (new D 
+           ())) 
+       (X --> m 
+         ())))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class D () (method m () 2.0)))
+   (module B (import A)
+     (class D
+       ()
+       (method m () 3.0)
+       (method n () (def X (new D ())) (X --> m ()))))
+   (timport A (() ()))
+   (timport B (() ((n () Number))))
+   (def d (new D ()))
+   (def y (d --> m ()))
+   (d --> n ())))
+(*** expected)
+'("type error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module B 
+   (import A) 
+   (class D 
+     () 
+     (method m 
+       () 3.0) 
+     (method n 
+       () 
+       (def X 
+         (new D 
+           ())) 
+       (X --> m 
+         ())))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class D () (method m () 2.0)))
+   (module B (import A)
+     (class D
+       ()
+       (method m () 3.0)
+       (method n () (def X (new D ())) (X --> m ()))))
+   (timport A (() ()))
+   (timport B (() ((n () Number))))
+   (def d (new D ()))
+   (d --> n ())))
+(*** expected)
+'(3.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss))
+((passed 6) (total 10) (partial-score 6))

@@ -1,0 +1,106 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module B 
+   (import A) 
+   (class classOne 
+     () 
+     (method getTwo 
+       () 
+       (def one 
+         (new classOne 
+           ())) 
+       (def num 0.0) 
+       (def two 
+         (one --> getOne 
+           (num))) 
+       (two / num)))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    A
+    (class classOne () (method getOne (num) 1.0))
+    (() ((classOne () Number))))
+   (module B (import A)
+     (class classOne
+       ()
+       (method
+        getTwo
+        ()
+        (def one (new classOne ()))
+        (def num 0.0)
+        (def two (one --> getOne (num)))
+        (two / num))))
+   (import A)
+   (timport B (() ((getTwo () Number))))
+   (def a (new classOne ()))
+   (def b (new classOne ()))
+   (def num 2.0)
+   (num = (b --> getOne (num)))
+   a))
+(*** expected)
+'("type error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss)
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "classNode" because "<local6>" is null
+	at ModuleNode.validate(ModuleNode.java:27)
+	at TypedModuleNode.validate(TypedModuleNode.java:37)
+	at ValidatorUtil.validateChildren(ValidatorUtil.java:16)
+	at SystemNode.validate(SystemNode.java:40)
+	at Main.validate(Main.java:27)
+	at Main.main(Main.java:15)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule A (class myClass (a b c)) (((a Number) (b Number) (c Number)) ()))
+   (module A (class myClass (a b c)))
+   (tmodule
+    C
+    (import A)
+    (import B)
+    (class myClassTwo
+      (a b c)
+      (method
+       makeA
+       ()
+       (def a (this --> a))
+       (def b (this --> b))
+       (def c (this --> c))
+       (new myClass (a b c))))
+    (((a Number) (b Number) (c Number))
+     ((makeA () (((a Number) (b Number) (c Number)) ())))))
+   (import C)
+   (def one 1.0)
+   (def two 2.0)
+   (def three 3.0)
+   (def out 0.0)
+   (def myClass (new myClassTwo (one two three)))
+   (def final (myClass --> makeA ()))
+   (one = (final --> a))
+   (two = (final --> b))
+   (three = (final --> c))
+   (two = (two + three))
+   (out = (two + one))
+   out))
+(*** expected)
+'("duplicate module name")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ()))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss))
+((passed 4) (total 6) (partial-score 4))

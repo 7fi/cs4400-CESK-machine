@@ -1,0 +1,373 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule A (class A () (method a () 1.0)) (() ((a () Number))))
+   (tmodule
+    B
+    (import A)
+    (class B () (method one () 1.0) (method makeA () (new A ())))
+    (() ((makeA () (() ((a () Number)))) (one () Number))))
+   (import A)
+   (import B)
+   (def a (new B ()))
+   (def b (a --> makeA ()))
+   (def c (b --> a ()))
+   (def d (a --> one ()))
+   (c + d)))
+(*** expected)
+'(2.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("type error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module Empty 
+   (import BadEmpty) 
+   (class EmptyListNode 
+     () 
+     (method getEmpty 
+       () 
+       (new EmptyListNode 
+         ())) 
+     (method length 
+       () 0.0))))
+ErrorNode(Too many/few classes2 at 
+ (module Collection 
+   (import BadEmpty) 
+   (import Empty) 
+   (class ListNode 
+     (value next) 
+     (method add 
+       (value) 
+       (def nextNode 
+         (this --> next)) 
+       (def ret 0.0) 
+       (if0 
+         (nextNode isa EmptyListNode) 
+         (block 
+           (def emptyNode 
+             (new EmptyListNode 
+               ())) 
+           (this --> next = 
+             (new ListNode 
+               (value emptyNode)))) 
+         (ret = 
+           (nextNode --> add 
+             (value)))) 0.0) 
+     (method get 
+       (index) 
+       (def result 0.0) 
+       (if0 index 
+         (result = 
+           (this --> value)) 
+         (block 
+           (def nextNode 
+             (this --> next)) 
+           (def negOne -1.0) 
+           (def nextIndex 
+             (index + negOne)) 
+           (result = 
+             (nextNode --> get 
+               (nextIndex))))) result) 
+     (method length 
+       () 
+       (def one 1.0) 
+       (def nextNode 
+         (this --> next)) 
+       (def result 
+         (nextNode --> length 
+           ())) 
+       (result + one)) 
+     (method initList 
+       (initialValue) 
+       (def listEnd 
+         (new EmptyListNode 
+           ())) 
+       (new ListNode 
+         (initialValue listEnd))))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    BadEmpty
+    (class EmptyListNode () (method length () 1.0))
+    (() ((length () Number))))
+   (module Empty (import BadEmpty)
+     (class EmptyListNode
+       ()
+       (method getEmpty () (new EmptyListNode ()))
+       (method length () 0.0)))
+   (module Collection (import BadEmpty)
+     (import Empty)
+     (class ListNode
+       (value next)
+       (method
+        add
+        (value)
+        (def nextNode (this --> next))
+        (def ret 0.0)
+        (if0
+         (nextNode isa EmptyListNode)
+         (block
+          (def emptyNode (new EmptyListNode ()))
+          (this --> next = (new ListNode (value emptyNode))))
+         (ret = (nextNode --> add (value))))
+        0.0)
+       (method
+        get
+        (index)
+        (def result 0.0)
+        (if0
+         index
+         (result = (this --> value))
+         (block
+          (def nextNode (this --> next))
+          (def negOne -1.0)
+          (def nextIndex (index + negOne))
+          (result = (nextNode --> get (nextIndex)))))
+        result)
+       (method
+        length
+        ()
+        (def one 1.0)
+        (def nextNode (this --> next))
+        (def result (nextNode --> length ()))
+        (result + one))
+       (method
+        initList
+        (initialValue)
+        (def listEnd (new EmptyListNode ()))
+        (new ListNode (initialValue listEnd)))))
+   (timport
+    Empty
+    (()
+     ((initList
+       (Number)
+       (()
+        ((add (Number) Number) (get (Number) Number) (length () Number)))))))
+   (timport
+    Collection
+    (((a Number) (b Number))
+     ((add (Number) Number)
+      (get (Number) Number)
+      (length () Number)
+      (initList
+       (Number)
+       (((a Number) (b Number))
+        ((add (Number) Number) (get (Number) Number) (length () Number)))))))
+   (def ten 10.0)
+   (def twenty 20.0)
+   (def fourty 40.0)
+   (def one 1.0)
+   (def startList (new ListNode (one one)))
+   (def myList (startList --> initList (ten)))
+   (def ret 0.0)
+   (def oneElement 0.0)
+   (def length 0.0)
+   (ret = (myList --> add (twenty)))
+   (ret = (myList --> add (fourty)))
+   (oneElement = (myList --> get (one)))
+   (length = (myList --> length ()))
+   (oneElement + length)))
+(*** expected)
+'(23.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module Rectangle 
+   (import Math) 
+   (class rect 
+     (leftCorner rightCorner) 
+     (method distance 
+       () 
+       (def math 
+         (new Math 
+           ())) 
+       (def leftCorner 
+         (this --> leftCorner)) 
+       (def rightCorner 
+         (this --> rightCorner)) 
+       (def xA 
+         (leftCorner --> x)) 
+       (def yA 
+         (leftCorner --> y)) 
+       (def xB 
+         (rightCorner --> x)) 
+       (def yB 
+         (rightCorner --> y)) 
+       (def negOne -1.0) 
+       (def negXB 
+         (xB / negOne)) 
+       (def negYB 
+         (yB / negOne)) 
+       (def deltaX 
+         (xA + negXB)) 
+       (def deltaY 
+         (yA + negYB)) 
+       (def two 2.0) 
+       (def deltaXsq 
+         (math --> exp 
+           (deltaX two))) 
+       (def deltaYsq 
+         (math --> exp 
+           (deltaY two))) 
+       (def sum 
+         (deltaXsq + deltaYsq)) 
+       (math --> sqrt 
+         (sum))))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Math
+    (class Math
+      ()
+      (method
+       exp
+       (base power)
+       (def increment 1.0)
+       (def counter 0.0)
+       (def condition 0.0)
+       (def solution 1.0)
+       (while0
+        condition
+        (block
+         (if0
+          (counter == power)
+          (condition = 1.0)
+          (block
+           (solution = (this --> mult (solution base)))
+           (counter = (counter + increment))))))
+       solution)
+      (method
+       mult
+       (a b)
+       (def result 0.0)
+       (def i 0.0)
+       (def condition 0.0)
+       (def negOne -1.0)
+       (def one 1.0)
+       (if0
+        b
+        (result = 0.0)
+        (while0
+         condition
+         (block
+          (result = (result + a))
+          (i = (i + one))
+          (if0 (i == b) (condition = 1.0) (condition = 0.0))
+          (i = (i / negOne))
+          (if0
+           (i == b)
+           (block (condition = 1.0) (result = (result / negOne)))
+           (condition = condition))
+          (i = (i / negOne)))))
+       result)
+      (method
+       sqrt
+       (n)
+       (def it 100.0)
+       (def result 0.0)
+       (if0
+        n
+        (result = 0.0)
+        (block
+         (def two 2.0)
+         (def guess (n / two))
+         (def i 0.0)
+         (def condition 0.0)
+         (def one 1.0)
+         (while0
+          condition
+          (block
+           (def guessDivN (n / guess))
+           (def guessSum (guess + guessDivN))
+           (guess = (guessSum / two))
+           (i = (i + one))
+           (if0 (i == it) (condition = 1.0) (condition = 0.0))))
+         (result = guess)))
+       result))
+    (()
+     ((exp (Number Number) Number)
+      (mult (Number Number) Number)
+      (sqrt (Number) Number))))
+   (tmodule
+    Geo
+    (import Math)
+    (class pointTwoD (x y))
+    (((x Number) (y Number)) ()))
+   (module Rectangle (import Math)
+     (class rect
+       (leftCorner rightCorner)
+       (method
+        distance
+        ()
+        (def math (new Math ()))
+        (def leftCorner (this --> leftCorner))
+        (def rightCorner (this --> rightCorner))
+        (def xA (leftCorner --> x))
+        (def yA (leftCorner --> y))
+        (def xB (rightCorner --> x))
+        (def yB (rightCorner --> y))
+        (def negOne -1.0)
+        (def negXB (xB / negOne))
+        (def negYB (yB / negOne))
+        (def deltaX (xA + negXB))
+        (def deltaY (yA + negYB))
+        (def two 2.0)
+        (def deltaXsq (math --> exp (deltaX two)))
+        (def deltaYsq (math --> exp (deltaY two)))
+        (def sum (deltaXsq + deltaYsq))
+        (math --> sqrt (sum)))))
+   (import Geo)
+   (timport
+    Rectangle
+    (((leftCorner (((x Number) (y Number)) ()))
+      (rightCorner (((x Number) (y Number)) ())))
+     ((distance () Number))))
+   (def startPoint 200.0)
+   (def endX 296.0)
+   (def endY 447.0)
+   (def pointA (new pointTwoD (startPoint startPoint)))
+   (def pointB (new pointTwoD (endX endY)))
+   (def rectangle (new rect (pointA pointB)))
+   (def distance (rectangle --> distance ()))
+   distance))
+(*** expected)
+'(265.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module B 
+   (timport A 
+     (() 
+      ())) 
+   (class B 
+     ())))
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss))
+((passed 7) (total 10) (partial-score 7))

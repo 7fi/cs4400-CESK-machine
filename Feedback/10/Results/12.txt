@@ -1,0 +1,147 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module UntypedHuman 
+   (import AppleModule) 
+   (class Human 
+     (apple) 
+     (method eat 
+       () 
+       (def apple 
+         (this --> apple)) 
+       (def redness 
+         (apple --> redness)) 
+       (def newApple 
+         (new Apple 
+           (redness))) 
+       (newApple --> redness)))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule AppleModule (class Apple (redness)) (((redness Number)) ()))
+   (module UntypedHuman (import AppleModule)
+     (class Human
+       (apple)
+       (method
+        eat
+        ()
+        (def apple (this --> apple))
+        (def redness (apple --> redness))
+        (def newApple (new Apple (redness)))
+        (newApple --> redness))))
+   (import AppleModule)
+   (timport UntypedHuman (((apple (((redness Number)) ()))) ((eat () Number))))
+   (def one 1.0)
+   (def apple (new Apple (one)))
+   (def human (new Human (apple)))
+   (human --> eat ())))
+(*** expected)
+'(1.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module UntypedHuman 
+   (import UntypedApple) 
+   (class Human 
+     (apple) 
+     (method eat 
+       () 
+       (def apple 
+         (this --> apple)) 
+       (def redness 
+         (apple --> redness)) 
+       (def newApple 
+         (new Apple 
+           (redness))) 
+       (newApple --> redness)))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedApple (class Apple (redness)))
+   (module UntypedHuman (import UntypedApple)
+     (class Human
+       (apple)
+       (method
+        eat
+        ()
+        (def apple (this --> apple))
+        (def redness (apple --> redness))
+        (def newApple (new Apple (redness)))
+        (newApple --> redness))))
+   (timport UntypedApple (((redness Number)) ()))
+   (timport UntypedHuman (((apple (((redness Number)) ()))) ((eat () Number))))
+   (def one 1.0)
+   (def apple (new Apple (one)))
+   (def human (new Human (apple)))
+   (human --> eat ())))
+(*** expected)
+'(1.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module Untyped 
+   (import TypedApple) 
+   (class Main 
+     () 
+     (method execute 
+       () 
+       (def one 1.0) 
+       (def oneApple 
+         (new Apple 
+           (one))) 
+       (def apple 
+         (new Apple 
+           (oneApple))) 
+       (def appleField 
+         (apple --> redness)) 
+       (one + appleField)))))
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule TypedApple (class Apple (redness)) (((redness Number)) ()))
+   (module Untyped (import TypedApple)
+     (class Main
+       ()
+       (method
+        execute
+        ()
+        (def one 1.0)
+        (def oneApple (new Apple (one)))
+        (def apple (new Apple (oneApple)))
+        (def appleField (apple --> redness))
+        (one + appleField))))
+   (timport Untyped (() ((execute () Number))))
+   (def main (new Main ()))
+   (main --> execute ())))
+(*** expected)
+'("run-time error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("parser error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss)
+ErrorNode(Too many/few classes2 at 
+ (module UntypedB 
+   (timport A 
+     (() 
+      ())) 
+   (class B 
+     ())))
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/9-out.ss))
+((passed 4) (total 7) (partial-score 4))

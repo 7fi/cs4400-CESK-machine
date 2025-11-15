@@ -1,0 +1,86 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/xjs)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-out.ss)
+Exception in thread "main" java.lang.IndexOutOfBoundsException: Index 2 out of bounds for length 2
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:100)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.util.Objects.checkIndex(Objects.java:365)
+	at java.base/java.util.ArrayList.get(ArrayList.java:428)
+	at xparse.parseImport(xparse.java:170)
+	at xparse.parseByKeyword(xparse.java:275)
+	at xparse.getAndParseItems(xparse.java:260)
+	at xparse.parseSystem(xparse.java:82)
+	at xparse.parse(xparse.java:31)
+	at Main.main(Main.java:14)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Point
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (timport Point)
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'("parser error")
+(*** but received)
+'(((plain fast with-newline plain-unicode) ()))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Point
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (module PointTemp (class Point
+                       (x y)
+                       (method
+                        delta
+                        (x)
+                        (def y (this --> y))
+                        (x = 1.0)
+                        (x + y))))
+   (tmodule
+    PointTwo
+    (timport PointTemp (((x Number) (y Number)) ((delta (Number) Number))))
+    (class Point
+      (x y z)
+      (method delta () (def x (this --> x)) (def y (this --> y)) (x + y)))
+    (((x Number) (y Number) (z Number)) ((delta () Number))))
+   (import Point)
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(2.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("type error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/10/???/Tests/6-out.ss))
+((passed 5) (total 7) (partial-score 5))
