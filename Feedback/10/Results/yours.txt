@@ -39,28 +39,9 @@ Extra or missing files in tests directory
 ((passed 0) (total 1) (partial-score 0))
 (testing /course/cs4400f25/ta4400/F25PL/Code/10/xjs)
 (testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-in.ss /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-out.ss)
----------------------------------
-(*** score 0)
-(*** on)
-'(((tmodule
-    module
-    (class module (module) (method module (o) (o isa module)))
-    (((module Number)) ((m (Number) Number))))
-   (import module)
-   (def module 1.0)
-   (def b 2.0)
-   (def x (new module (module b)))
-   (def y (x --> module (module)))
-   (y == x)))
-(*** expected)
-'("parser error")
-(*** but received)
-'(((plain fast with-newline plain-unicode) ("type error")))
-
-
-(results for test /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-in.ss fail)
-()
-((passed 0) (total 1) (partial-score 0))
+(results for test /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-in.ss /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-3/3-out.ss))
+((passed 1) (total 1) (partial-score 1))
 (testing /course/cs4400f25/ta4400/F25PL/Code/10/xjs)
 (testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-4/4-in.ss /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-4/4-out.ss)
 (results for test /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./10/Tests-4/4-in.ss pass)
