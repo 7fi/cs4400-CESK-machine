@@ -1,6 +1,7 @@
-Total Score: 540 / 560
+Total Score: 570 / 560
 -10 "incorrect Mixed blatant system (GRADE PENDING)"
 -10 "incorrect Mixed insidious system (GRADE PENDING)"
 -25 "integration tests failed to pass oracle"
 +15 "bonus points for bugs found in other students' xjs programs (Max 15)"
-+10 "bonus points for breaking the oracle" 
++10 "bonus points for breaking the oracle"
++30 "bonus points: oracle credit" 
