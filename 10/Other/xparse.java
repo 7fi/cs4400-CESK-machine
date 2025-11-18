@@ -33,7 +33,7 @@ public class xparse {
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
-     for(ErrorNode error : errors) System.err.println(error);
+//     for(ErrorNode error : errors) System.err.println(error);
 
       System.exit(1);
     }
@@ -92,9 +92,9 @@ public class xparse {
   }
 
 
-  // old
+  // old                 0        1         2->n     n+1
   //   Module      ::= (module ModuleName Import^* Class)
-  // new
+  // new                0       1           2->n    n+1   n+2
   // TypedModule ::= (tmodule ModuleName Import^* Class Shape)
   private static iModule parseModule(Expr expr) {
     if (!(expr instanceof ExprList list)) {
@@ -109,13 +109,17 @@ public class xparse {
     boolean typed = list.getFirst().toString().equals("tmodule");
 
     iVariable moduleName = parseVariable(list.get(1));
-    List<iImport> imports = getAndParseItems(2,list.size() - 2, list, new HashSet<String>(List.of("timport", "import")));
-
     int offset = typed ? 2 : 1;
 
+    List<iImport> imports = getAndParseItems(2,list.size() - offset, list, new HashSet<String>(List.of("timport", "import")));
+    for (iImport importEd : imports) {
+      if (!typed && importEd instanceof TypedImportNode) {
+        return createError("Import missing required parts ", expr);
+      }
+    }
     int numberOfClasses = list.size() - (offset + 1) - imports.size();
     if(numberOfClasses != 1) {
-      return createError("Too many/few classes" + numberOfClasses, expr);
+      return createError("Too many/few classes " + numberOfClasses, expr);
     }
 
 
@@ -163,6 +167,13 @@ public class xparse {
       return createError("Invalid import", expr);
     }
     boolean typed = innerList.getFirst().toString().equals("timport");
+    if(typed && innerList.size() != 3){
+      return createError("Invalid typed import size", expr);
+    }
+
+    if(!typed && innerList.size() != 2){
+      return createError("Invalid untyped import size", expr);
+    }
 
     iVariable moduleName = parseVariable(innerList.get(1));
 

@@ -20,6 +20,8 @@ public class Main {
     CESKState cesk = xcesk.load(programAST);
     xcesk.runCESK(cesk);
     xcesk.unload(cesk);
+
+//    System.err.println(programAST);
   }
 
   private static TypedSystemNode validate(TypedSystemNode wellFormedAST){

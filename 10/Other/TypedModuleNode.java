@@ -55,7 +55,7 @@ public class TypedModuleNode extends ModuleNode {
       importNode.buildSClassesWithModules(modules, SClasses);
     }
 
-    SClasses.put(((ClassNode)this.classNode).className, this.shape);
+    SClasses.put(((ClassNode) this.classNode).className, this.shape);
     this.classNode.typeCheck(SClasses, TVar, tcr);
   }
 }

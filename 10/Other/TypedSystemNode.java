@@ -35,9 +35,13 @@ public class TypedSystemNode extends SystemNode {
     Optional<iType> finalExpressionType = this.finalExpression.typeCheck(SClasses, TVar, tcr);
 
     if (finalExpressionType.isPresent() && finalExpressionType.get() instanceof NumberTypeNode) {
-      return Optional.of(finalExpressionType.get());
+      return finalExpressionType;
     }
-    tcr.add(new ASTErrorNode(this, "Final expression must return a number"));
+    String retType = "return type not found";
+    if(finalExpressionType.isPresent()){
+      retType = finalExpressionType.get().toString();
+    }
+    tcr.add(new ASTErrorNode(this, "Final expression must return a number, instead returned: " + retType));
     return Optional.empty();
   }
 }

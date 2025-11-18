@@ -119,20 +119,31 @@ public class ClassNode implements iClass{
     for(int i = 0; i < methods.size(); i++){
       // Need to add all method parameters (and types) to tvar
       MethodTypeNode mType = (MethodTypeNode) ((ShapeNode) S).methodTypes.get(i);
-      if(mType.parameters.size() != ((MethodNode)methods.get(i)).parameters.size()){
-        tcr.add(new ASTErrorNode(this, "method parameters size mismatch"));
+
+      MethodNode mNode = (MethodNode) methods.get(i);
+      for (int j = 0; j < methods.size(); j++) {
+        if(((MethodNode) methods.get(j)).methodName.equals(mType.methodName)){
+          mNode = (MethodNode) methods.get(j);
+        }
+      }
+
+      if(mType.parameters.size() != mNode.parameters.size()){
+        tcr.add(new ASTErrorNode(mNode, "method parameters size mismatch"));
         continue;
       }
 
+      // check that parameters match
       for (int j = 0; j < mType.parameters.size(); j++) {
-        iVariable paramName = ((MethodNode)methods.get(i)).parameters.get(j);
+        iVariable paramName = mNode.parameters.get(j);
         iType methodTypeNode = mType.parameters.get(j);
         newTvar.put(paramName, methodTypeNode);
       }
-      Optional<iType> returnTypeOfMethodI = methods.get(i).typeCheck(SClasses, newTvar, tcr);
+
+      // Check return type is correct
+      Optional<iType> returnTypeOfMethodI = mNode.typeCheck(SClasses, newTvar, tcr);
 
       if(returnTypeOfMethodI.isEmpty() || !returnTypeOfMethodI.get().equals(mType.returnType)){
-        tcr.add(new ASTErrorNode(this, "method return type mismatch"));
+        tcr.add(new ASTErrorNode(mNode, "method return type mismatch"));
       }
     }
 

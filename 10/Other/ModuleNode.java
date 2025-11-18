@@ -24,6 +24,10 @@ public class ModuleNode implements iModule{
     Environment classEnv = new Environment();
     for (iImport importName : imports) {
       ModuleNode modNode = (ModuleNode) env.modules.get(((ImportNode)importName).moduleName);
+      if(modNode == null){
+        vr.add(new ASTErrorNode(this, "\"undeclared variable error\""));
+        continue;
+      }
       ClassNode classNodeFromMod = (ClassNode)modNode.classNode;
       classEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
     }

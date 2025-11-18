@@ -35,6 +35,11 @@ public class ImportNode implements iImport {
   @Override
   public void buildSClassesWithModules(List<iModule> modules,  Map<iVariable, iShape> SClasses) {
     for(iModule module : modules){
+      // add its own imported moduled, not all moduels regardless if they were imported
+      if(!module.getModuleName().equals(moduleName)){
+        continue;
+      }
+
       if(module instanceof TypedModuleNode typedModuleNode){
         iVariable className = typedModuleNode.getClassName();
         iShape classShape = typedModuleNode.shape;

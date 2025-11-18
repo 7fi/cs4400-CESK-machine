@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Run all tests in Tests directory for xclass
 
 set -e
 
@@ -11,6 +10,9 @@ if [ ! -x "$EXEC" ]; then
   exit 1
 fi
 
+failed=0
+total=0
+
 for infile in "$TEST_DIR"/*-in.ss; do
   base=$(basename "$infile" -in.ss)
   outfile="$TEST_DIR/$base-out.ss"
@@ -20,13 +22,19 @@ for infile in "$TEST_DIR"/*-in.ss; do
     continue
   fi
 
+  total=$((total + 1))
+
   set +e
-  diff_output=$($EXEC < "$infile" | diff - "$outfile")
+  diff_output=$($EXEC < "$infile" | diff --strip-trailing-cr - "$outfile")
   if [ $? -eq 0 ]; then
-     # echo "Test $base passed"
     continue
   else
     echo "Test $base failed:"
     echo "$diff_output"
+    failed=$((failed + 1))
   fi
 done
+
+echo ""
+echo "Total tests: $total"
+echo "Failed tests: $failed"

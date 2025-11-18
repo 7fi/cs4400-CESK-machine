@@ -39,6 +39,7 @@ public class TypedImportNode extends ImportNode {
   @Override
   public void buildSClassesWithModules(List<iModule> modules,  Map<iVariable, iShape> SClasses) {
     for(iModule module : modules){
+      // add its own imported moduled, not all moduels regardless if they were imported
       if(module.getModuleName().equals((this).moduleName)){
         iVariable className = module.getClassName();
         iShape classShape = this.shape;
@@ -49,6 +50,6 @@ public class TypedImportNode extends ImportNode {
 
   @Override
   public String toString() {
-    return "(timport " + moduleName + "shape" + shape + ")\n";
+    return "(timport " + moduleName + " " + shape + ")\n";
   }
 }
