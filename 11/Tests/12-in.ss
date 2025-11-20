@@ -1,17 +1,10 @@
 ((tmodule
-  Point
-  (class Point (x y) (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
-  (((x Number) (y Number)) ((delta (Number) Number))))
-
- (tmodule
-  PointTwo
-  (class Point
+  PointThreeD
+  (class PointThreeD
     (x y z)
     (method delta () (def x (this --> x)) (def y (this --> y)) (x + y)))
-  (((x Number) (y Number))
-   ((delta (Number) (((x Number) (y Number)) ((delta (Number) Number)))))))
-
- (import Point)
+  (((x Number) (z Number) (y Number)) ((delta (Number) Number))))
+ (import PointThreeD)
  (def x 1.0)
  (def point (new Point (x x)))
  (point --> x = x)

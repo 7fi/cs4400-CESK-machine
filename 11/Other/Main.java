@@ -1,27 +1,26 @@
 import java.util.HashMap;
 
 public class Main {
-  /*
-   * Order of Operations:
-   * 1. parse and create well-formed ast
-   * 2. Validate duplicate module names, undeclared import names, undeclared variables, class names, and duplicate class names, field names, or parameters
-   * 3. Check type validity
-   * 4. Transform to untyped System
-   * 5. Link system to program
-   * 6. Run CESK
-   */
   public static void main(String[] args) {
     TypedSystemNode wellFormedAST = xparse.parse();
     TypedSystemNode wfAndValidAst = validate(wellFormedAST);
     TypedSystemNode typeCheckedAST = typeCheck(wfAndValidAst);
     SystemNode wfUntypedAST = typeCheckedAST.transformToUntypedSystem();
     SystemNode linkedAST = link(wfUntypedAST);
-    iProgram programAST = linkedAST.transformToProgram();
-    CESKState cesk = xcesk.load(programAST);
-    xcesk.runCESK(cesk);
-    xcesk.unload(cesk);
+    System.out.print("[");
+    for (int i = 0; i < linkedAST.modules.size(); i++) {
+      System.out.print("\"" + linkedAST.modules.get(i).getModuleName() + "\"");
+      if (i != linkedAST.modules.size() - 1) {
+        System.out.print(", ");
+      }
+    }
+    System.out.print("]");
 
-//    System.err.println(programAST);
+//    iProgram programAST = linkedAST.transformToProgram();
+
+//    CESKState cesk = xcesk.load(programAST);
+//    xcesk.runCESK(cesk);
+//    xcesk.unload(cesk);
   }
 
   private static TypedSystemNode validate(TypedSystemNode wellFormedAST){

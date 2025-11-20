@@ -120,15 +120,15 @@ public class xparse {
     int numberOfClasses = list.size() - (offset + 1) - imports.size();
     if(numberOfClasses != 1) {
       return createError("Too many/few classes " + numberOfClasses, expr);
+
     }
-
-
-    iClass classObj = parseClass(list.get(list.size() - offset));
 
     if(typed) {
       iShape moduleShape = parseShape(list.getLast());
+      iClass classObj = parseClass(list.get(list.size() - offset), moduleShape);
       return new TypedModuleNode(moduleName, imports, classObj, moduleShape);
     }else{
+      iClass classObj = parseClass(list.get(list.size() - offset), null);
       return new ModuleNode(moduleName, imports, classObj);
     }
   }
@@ -268,6 +268,7 @@ public class xparse {
         }
 
       }
+
       iASTNode parsed = parseByKeyword(head, inner);
       listItems.add((T) parsed);
     }
@@ -285,7 +286,6 @@ public class xparse {
     return switch (keyword) {
       case "import", "timport" -> parseImport(inner);
       case "module", "tmodule" -> parseModule(inner);
-      case "class" -> parseClass(inner);
       case "def" -> parseDeclaration(inner);
       case "statement" -> parseStatement(inner);
       case "fieldtype" -> parseFieldType(inner);
@@ -295,7 +295,7 @@ public class xparse {
   }
 
   // Class ::= (class ClassName (FieldName*) Method*)
-  private static iClass parseClass(Expr expr){
+  private static iClass parseClass(Expr expr, iShape shape){
     if (!(expr instanceof ExprList innerList)) {
       return createError("Classes must be list", expr);
     }
@@ -310,7 +310,7 @@ public class xparse {
     List<iVariable> fieldNames = parseVariableList(innerList.get(2));
     List<iMethod> methods = parseMethods(innerList.subList(3, innerList.size()));
 
-    return new ClassNode(className, fieldNames, methods);
+    return new ClassNode(className, fieldNames, methods, shape);
   }
 
   private static List<iMethod> parseMethods(List<Expr> list){
@@ -528,7 +528,7 @@ public class xparse {
 
   private static boolean isNotKeyword(String s) {
     HashSet<String> keywords = new HashSet<>(Arrays.asList("def","block", "while0", "if0", "+", "=",
-            "/", "==", "class", "method", "isa", "-->", "new", "tmodule", "module", "timport", "import"));
+            "/", "==", "class", "method", "isa", "-->", "new", "tmodule", "module", "Body", "timport", "import"));
     return !keywords.contains(s);
   }
 

@@ -13,6 +13,14 @@ public class ModuleNode implements iModule{
   }
 
   @Override
+  public boolean equals(Object o){
+    if(o instanceof ModuleNode m){
+      return moduleName.equals(m.moduleName);
+    }
+    return false;
+  }
+
+  @Override
   public void validate(Environment env, ValidationResult vr) {
     if(env.modules.containsKey(moduleName)){
       vr.add(new ASTErrorNode(this, "\"duplicate module name\""));
@@ -63,6 +71,47 @@ public class ModuleNode implements iModule{
       iVariable oldClassName = entry.getKey();
       module2Class.put(moduleName, oldClassName);
     }
+  }
+
+  @Override
+  public List<iModule> synthesizeModule(Map<iVariable, iVariable> module2Class, List<iModule> modules){
+    List<iImport> newImports = new ArrayList<>();
+    List<iModule> newSynthesisedModules = new ArrayList<>();
+    for (iImport imp: imports) {
+      iVariable importModuleName = ((ImportNode)imp).moduleName;
+      if (imp instanceof TypedImportNode timp) {
+        // here we are importing either typed or untyped,
+
+        iModule oldModule = null;
+        for(iModule module: modules){
+          if(module.getModuleName().equals(importModuleName)){
+            oldModule = module;
+          }
+        }
+
+        if (oldModule == null){
+          System.err.println("this broke even tho its valid, added this if statement to satisfy java's " +
+                  "null check requirements");
+          // this logically is not needed, but only cause java requires it
+        }
+
+        iVariable renamedModName = new VariableNode(timp.getModuleName().toString() + ".into." + this.moduleName.toString());
+        TypedModuleNode newMod = oldModule.assignShape(renamedModName, timp.shape);
+        newSynthesisedModules.add(newMod);
+
+        imp = new ImportNode(renamedModName);
+
+        module2Class.put(renamedModName, oldModule.getClassName());
+      }
+      newImports.add(imp);
+    }
+    this.imports = newImports;
+    return newSynthesisedModules;
+  }
+
+  public TypedModuleNode assignShape(iVariable newName,iShape shape){
+    this.getClassNode().shape = shape;
+    return new TypedModuleNode(newName, this.imports, this.classNode, shape);
   }
 
   @Override

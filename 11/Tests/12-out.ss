@@ -1,1 +1,1 @@
-"type error"
+"undeclared variable error"

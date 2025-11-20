@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -87,5 +88,59 @@ public class ValidatorUtil {
       }
 
     }
+  }
+
+  public static void synthesizeBody(Map<iVariable, iVariable> module2Class,
+                                             List<iModule> oldModules,
+                                             List<iModule> newModules,
+                                             List<iImport> oldImports,
+                                             List<iImport> newImports,
+                                             iVariable intoName) {
+    for (iImport imp: oldImports) {
+      iImport synthesizedImport = synthesizeImport(imp, module2Class, intoName, oldModules, newModules);
+      newImports.add(synthesizedImport);
+    }
+  }
+
+  /**
+   * Takes in an empty list of "newModules" and fills it up with synthesized modules
+   */
+  public static iImport synthesizeImport(iImport imp, Map<iVariable, iVariable> module2Class,
+                                         iVariable intoName,
+                                         List<iModule> oldModules,
+                                         List<iModule> newModules) {
+    if (imp instanceof TypedImportNode timp) {
+      iModule oldModule = getModule(oldModules, timp.getModuleName());
+
+      iVariable renamedModName = new VariableNode(oldModule.getModuleName() + ".into." + intoName);
+      TypedModuleNode newMod = oldModule.assignShape(renamedModName, timp.shape);
+
+      newModules.add(newMod);
+      module2Class.put(newMod.getModuleName(), newMod.getClassName());
+
+      imp = new ImportNode(renamedModName);
+    }
+
+    return imp;
+  }
+
+
+  private static iModule getModule(List<iModule> modules, iVariable moduleName){
+    // I really hate this whole searching bs
+    iModule foundModule = null;
+    for(iModule module: modules){
+      if(module.getModuleName().equals(moduleName)){
+        foundModule = module;
+      }
+    }
+    if (foundModule == null){
+      // this logically is not needed, but only cause java requires it
+      System.err.println("this broke even tho its valid, added this if statement to satisfy java's " +
+              "null check requirements");
+
+      // TODO Shouldn't we be throwing an exception here!? and then whats the point of this check if we could just let java throw a null pointer...
+      return null;
+    }
+    return foundModule;
   }
 }

@@ -1,0 +1,7 @@
+to make tests files:
+for n in {0..9}; do touch "$n-in.ss" "$n-out.ss"; done
+do it inside /Tests/
+
+to print the output of first 10 tests
+for i in {0..9}; do echo "$i-out.ss: $(cat "$i-out.ss")"; done
+run inside of /Tests/

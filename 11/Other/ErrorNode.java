@@ -112,4 +112,15 @@ public class ErrorNode implements iExpression,
   public boolean isTyped() {
     return false;
   }
+
+  @Override
+  public TypedModuleNode assignShape(iVariable newName, iShape shape) {
+    return null;
+  }
+
+  @Override
+  public List<iModule> synthesizeModule(Map<iVariable, iVariable> module2Class, List<iModule> modules) {
+    System.err.println("returned null in synthesis module in error node");
+    return null;
+  }
 }

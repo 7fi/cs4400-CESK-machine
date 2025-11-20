@@ -1,1 +1,1 @@
-"duplicate method, field, or parameter name"
+["A", "X", "A.into.X", "A.into.Body"]
