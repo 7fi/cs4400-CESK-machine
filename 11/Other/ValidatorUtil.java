@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -97,13 +96,13 @@ public class ValidatorUtil {
                                              List<iImport> newImports,
                                              iVariable intoName) {
     for (iImport imp: oldImports) {
-      iImport synthesizedImport = synthesizeImport(imp, module2Class, intoName, oldModules, newModules);
-      newImports.add(synthesizedImport);
+      iImport potentiallySynthesizedImport = synthesizeImport(imp, module2Class, intoName, oldModules, newModules);
+      newImports.add(potentiallySynthesizedImport);
     }
   }
 
   /**
-   * Takes in an empty list of "newModules" and fills it up with synthesized modules
+   * Takes in a list of "newModules" and adds the synthesized module to it.
    */
   public static iImport synthesizeImport(iImport imp, Map<iVariable, iVariable> module2Class,
                                          iVariable intoName,
@@ -114,13 +113,14 @@ public class ValidatorUtil {
 
       iVariable renamedModName = new VariableNode(oldModule.getModuleName() + ".into." + intoName);
       TypedModuleNode newMod = oldModule.assignShape(renamedModName, timp.shape);
-
       newModules.add(newMod);
+
       module2Class.put(newMod.getModuleName(), newMod.getClassName());
 
-      imp = new ImportNode(renamedModName);
+      return new ImportNode(renamedModName);
     }
-
+    iModule oldModule = getModule(oldModules, imp.getModuleName());
+    newModules.add(oldModule);
     return imp;
   }
 

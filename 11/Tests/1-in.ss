@@ -4,7 +4,7 @@
         (new B ()))))
 
   (tmodule Body
-    (timport A (() ((c () Number))))
+    (timport CheckDefinedKeyWords (() ((c () Number))))
     (class Y ()
       (method m ()
         (def m (new B ()))

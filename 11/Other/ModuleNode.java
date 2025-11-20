@@ -21,6 +21,11 @@ public class ModuleNode implements iModule{
   }
 
   @Override
+  public int hashCode(){
+    return moduleName.hashCode();
+  }
+
+  @Override
   public void validate(Environment env, ValidationResult vr) {
     if(env.modules.containsKey(moduleName)){
       vr.add(new ASTErrorNode(this, "\"duplicate module name\""));
@@ -77,13 +82,12 @@ public class ModuleNode implements iModule{
   public List<iModule> synthesizeModule(Map<iVariable, iVariable> module2Class, List<iModule> modules){
     List<iModule> newSynthesizedModules = new ArrayList<>();
     List<iImport> newImports = new ArrayList<>();
-
     ValidatorUtil.synthesizeBody(module2Class, modules, newSynthesizedModules, this.imports, newImports, this.moduleName);
     this.imports = newImports;
     return newSynthesizedModules;
   }
 
-  public TypedModuleNode assignShape(iVariable newName,iShape shape){
+  public TypedModuleNode assignShape(iVariable newName, iShape shape){
     this.getClassNode().shape = shape;
     return new TypedModuleNode(newName, this.imports, this.classNode, shape);
   }

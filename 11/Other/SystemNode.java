@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 public class SystemNode implements iSystem{
 
@@ -49,6 +51,7 @@ public class SystemNode implements iSystem{
       ClassNode classNodeFromMod = modNode.getClassNode();
       newEnv.classes.put(classNodeFromMod.className, classNodeFromMod);
     }
+
     ValidatorUtil.validateBadImports(this, newEnv, vr, imports);
     ValidatorUtil.validateChildren(declarations, newEnv, vr);
     ValidatorUtil.validateChildren(statements, newEnv, vr);
@@ -87,13 +90,12 @@ public class SystemNode implements iSystem{
       List<iModule> newlySynthesizedModules = module.synthesizeModule(module2Class, modules);
       newModules.addAll(newlySynthesizedModules);
     }
-    modules.addAll(newModules);
 
-    newModules = new ArrayList<>();
     List<iImport> newImports = new ArrayList<>();
     ValidatorUtil.synthesizeBody(module2Class, modules, newModules, imports, newImports, new VariableNode("Body"));
+
     this.imports = newImports;
-    modules.addAll(newModules);
+    this.modules = newModules;
   }
 
   @Override
@@ -120,5 +122,20 @@ public class SystemNode implements iSystem{
     sb.append(this.finalExpression.toString());
     sb.append(")");
     return sb.toString();
+  }
+
+  public void printSynthesizedModules(){
+    Set<iModule> moduleNames = new HashSet<>();
+    System.out.print("[");
+    for (int i = 0; i < modules.size(); i++) {
+      if (!moduleNames.contains(modules.get(i))) {
+        System.out.print("\"" + modules.get(i).getModuleName() + "\"");
+        if (i != modules.size() - 1) {
+          System.out.print(", ");
+        }
+        moduleNames.add(modules.get(i));
+      }
+    }
+    System.out.print("]");
   }
 }

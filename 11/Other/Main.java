@@ -7,14 +7,7 @@ public class Main {
     TypedSystemNode typeCheckedAST = typeCheck(wfAndValidAst);
     SystemNode wfUntypedAST = typeCheckedAST.transformToUntypedSystem();
     SystemNode linkedAST = link(wfUntypedAST);
-    System.out.print("[");
-    for (int i = 0; i < linkedAST.modules.size(); i++) {
-      System.out.print("\"" + linkedAST.modules.get(i).getModuleName() + "\"");
-      if (i != linkedAST.modules.size() - 1) {
-        System.out.print(", ");
-      }
-    }
-    System.out.print("]");
+    linkedAST.printSynthesizedModules();
 
 //    iProgram programAST = linkedAST.transformToProgram();
 

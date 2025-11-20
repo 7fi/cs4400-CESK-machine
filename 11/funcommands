@@ -5,3 +5,9 @@ do it inside /Tests/
 to print the output of first 10 tests
 for i in {0..9}; do echo "$i-out.ss: $(cat "$i-out.ss")"; done
 run inside of /Tests/
+
+
+areas to refactor:
+linker
+type checking
+cesk??

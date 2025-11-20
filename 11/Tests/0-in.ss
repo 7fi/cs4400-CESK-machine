@@ -1,17 +1,9 @@
-((module A
-    (class B ()
-      (method c ()
-        (new B ()))))
+((module A (class B ()))
+(tmodule X
+  (timport A (() ()))
+  (class Y ())
+  (() ()))
 
-  (tmodule X
-    (timport A (() ((c () Number))))
-    (class Y ()
-      (method m ()
-        (def m (new B ()))
-        (m --> c ())))
-    ( () ((m () Number))))
-
-  (timport A ( () ((c () Number))))
+  (timport A (() ()))
   (import X)
-  (def q (new Y ()))
-  (q --> m ()))
+  1.0)
