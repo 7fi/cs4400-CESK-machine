@@ -120,7 +120,6 @@ public class ErrorNode implements iExpression,
 
   @Override
   public List<iModule> synthesizeModule(Map<iVariable, iVariable> module2Class, List<iModule> modules) {
-    System.err.println("returned null in synthesis module in error node");
     return null;
   }
 }

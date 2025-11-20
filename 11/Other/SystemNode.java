@@ -61,63 +61,45 @@ public class SystemNode implements iSystem{
   }
 
   public void link(Map<iVariable,iVariable> module2Class, iVariable prefix) {
-    List<iModule> newModules = new ArrayList<>();
-    for(iModule module : modules){
-      List<iModule> newlySynthesizedModules = module.synthesizeModule(module2Class, modules);
-      newModules.addAll(newlySynthesizedModules);
-    }
-    modules.addAll(newModules);
+    this.synthesize(module2Class);
+
     ValidatorUtil.linkChildren(modules, module2Class, prefix);
 
     // this represents a map of OldClassName, NewClassName
     Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
 
-    List<iImport> newImports = new ArrayList<>();
     for (iImport imp: imports) {
       iVariable importModuleName = imp.getModuleName();
-
-      if (imp instanceof TypedImportNode timp) {
-        iModule oldModule = null;
-        for(iModule module: modules){
-          if(module.getModuleName().equals(importModuleName)){
-            oldModule = module;
-          }
-        }
-       // this logically is not needed, but only cause java requires it
-        if (oldModule == null){
-         System.err.println("this broke even tho its valid, added this if statement to satisfy java's " +
-                 "null check requirements");
-         return;
-        }
-
-        iVariable renamedModName = new VariableNode(timp.getModuleName().toString() + ".into.Body");
-        TypedModuleNode newMod = oldModule.assignShape(renamedModName, timp.shape);
-        modules.add(newMod);
-
-        imp = new ImportNode(renamedModName);
-
-        module2Class.put(renamedModName, oldModule.getClassName());
-        importModuleName = renamedModName;
-      }
-      newImports.add(imp);
-
       iVariable oldClassName = module2Class.get(importModuleName);
       iVariable newClassName = oldClassName.prefixName(importModuleName);
 
       oldClassName2NewClassName.put(oldClassName, newClassName);
     }
-    this.imports = newImports;
 
     ValidatorUtil.linkChildren(declarations, oldClassName2NewClassName, prefix);
     ValidatorUtil.linkChildren(statements, oldClassName2NewClassName, prefix);
     finalExpression.link(oldClassName2NewClassName, prefix);
   }
 
+  private void synthesize(Map<iVariable, iVariable> module2Class ){
+    List<iModule> newModules = new ArrayList<>();
+    for(iModule module : modules){
+      List<iModule> newlySynthesizedModules = module.synthesizeModule(module2Class, modules);
+      newModules.addAll(newlySynthesizedModules);
+    }
+    modules.addAll(newModules);
+
+    newModules = new ArrayList<>();
+    List<iImport> newImports = new ArrayList<>();
+    ValidatorUtil.synthesizeBody(module2Class, modules, newModules, imports, newImports, new VariableNode("Body"));
+    this.imports = newImports;
+    modules.addAll(newModules);
+  }
+
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     return Optional.empty();
   }
-
 
   public iProgram transformToProgram(){
     List<iClass> classes = new ArrayList<>();
