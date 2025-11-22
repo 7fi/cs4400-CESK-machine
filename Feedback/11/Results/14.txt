@@ -1,0 +1,158 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedApple (class Apple (redness)))
+   (timport UntypedApple (((redness Number)) ()))
+   (def one 1.0)
+   (def apple (new Apple (one)))
+   1.0))
+(*** expected)
+'(("UntypedApple" "UntypedApple.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("UntypedApple.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedApple (class Apple (redness)))
+   (tmodule
+    HumanModule
+    (timport UntypedApple (((redness Number)) ()))
+    (class Human
+      ()
+      (method
+       eat
+       ()
+       (def one 1.0)
+       (def apple (new Apple (one)))
+       (apple --> redness)))
+    (() ((eat () Number))))
+   (import HumanModule)
+   (def human (new Human ()))
+   (human --> eat ())))
+(*** expected)
+'(("UntypedApple" "UntypedApple.into.HumanModule" "HumanModule"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("UntypedApple.into.HumanModule" "HumanModule"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedApple (class Apple (redness)))
+   (tmodule
+    HumanModule
+    (timport UntypedApple (((redness Number)) ()))
+    (class Human
+      (apple)
+      (method eat () (def apple (this --> apple)) (apple --> redness)))
+    (((apple (((redness Number)) ()))) ((eat () Number))))
+   (timport UntypedApple (((redness Number)) ()))
+   (import HumanModule)
+   (def one 1.0)
+   (def apple (new Apple (one)))
+   (def human (new Human (apple)))
+   (human --> eat ())))
+(*** expected)
+'(("UntypedApple"
+   "UntypedApple.into.HumanModule"
+   "HumanModule"
+   "UntypedApple.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("UntypedApple.into.HumanModule" "UntypedApple.into.Body" "HumanModule"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class X ())) (timport A (() ())) (timport A (() ())) 1.0))
+(*** expected)
+'(("A" "A.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::17: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module NeverSynthesized (class NS ()))
+   (module Synthesized (class S ()))
+   (timport Synthesized (() ()))
+   1.0))
+(*** expected)
+'(("NeverSynthesized" "Synthesized" "Synthesized.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("Synthesized.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module NeverSynthesized (class NS ()))
+   (module Synthesized (class S ()))
+   (tmodule TheTyped (timport Synthesized (() ())) (class TT ()) (() ()))
+   1.0))
+(*** expected)
+'(("NeverSynthesized" "Synthesized" "Synthesized.into.TheTyped" "TheTyped"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("Synthesized.into.TheTyped"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedA (class A ()))
+   (module UntypedB (import UntypedA)
+     (class B () (method getObject () (new A ()))))
+   (timport UntypedB (() ((getObject () Number))))
+   (def b (new B ()))
+   (b --> getObject ())))
+(*** expected)
+'(("UntypedA" "UntypedB" "UntypedB.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("UntypedA" "UntypedB.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module UntypedA (class A () (method getObject (x) (new A ()))))
+   (timport UntypedA (() ((getObject (Number) Number))))
+   (def a (new A ()))
+   (def one 1.0)
+   (def ignore (a --> getObject (one)))
+   1.0))
+(*** expected)
+'(("UntypedA" "UntypedA.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("UntypedA.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 2) (total 10) (partial-score 2))

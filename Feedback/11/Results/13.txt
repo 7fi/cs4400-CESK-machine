@@ -1,0 +1,235 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Person (class Engineer ()))
+   (tmodule
+    Persontwo
+    (timport Person (() ()))
+    (class Doctor
+      (experience age)
+      (method
+       salary
+       ()
+       (def a (this --> experience))
+       (def b (this --> age))
+       (a + b)))
+    (((experience Number) (age Number)) ((salary () Number))))
+   (timport Person (() ()))
+   (import Persontwo)
+   (def exp 20.0)
+   (def age 59.0)
+   (def person (new Engineer ()))
+   (def persontwo (new Doctor (exp age)))
+   (persontwo --> salary ())))
+(*** expected)
+'(("Persontwo" "Person.into.Body" "Person" "Person.into.Persontwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Person.into.Persontwo" "Person.into.Body" "Persontwo"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Person (class Engineer ()))
+   (tmodule
+    Persontwo
+    (timport Person (() ()))
+    (timport Person (() ()))
+    (class Doctor
+      (experience age)
+      (method
+       salary
+       ()
+       (def a (this --> experience))
+       (def b (this --> age))
+       (a + b)))
+    (((experience Number) (age Number)) ((salary () Number))))
+   (timport Person (() ()))
+   (import Persontwo)
+   (def exp 20.0)
+   (def age 59.0)
+   (def person (new Engineer ()))
+   (def persontwo (new Doctor (exp age)))
+   (persontwo --> salary ())))
+(*** expected)
+'(("Persontwo" "Person.into.Body" "Person" "Person.into.Persontwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Person.into.Persontwo" "Person.into.Body" "Persontwo"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Carnivore (class Lion (x y) (method babyLion (chicken) chicken)))
+   (tmodule
+    Omnivore
+    (timport Carnivore (() ()))
+    (class Chicken (age))
+    (((age Number)) ()))
+   (timport
+    Carnivore
+    (((x Number) (y Number))
+     ((babyLion ((((age Number)) ())) (((age Number)) ())))))
+   (import Omnivore)
+   (def x 5.0)
+   (def y 5.0)
+   (def age 1.0)
+   (def Simba (new Lion (x y)))
+   (def myChicken (new Chicken (age)))
+   (def chickenTwo (Simba --> babyLion (myChicken)))
+   (myChicken == chickenTwo)))
+(*** expected)
+'(("Carnivore.into.Body" "Carnivore.into.Omnivore" "Omnivore" "Carnivore"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Carnivore.into.Omnivore" "Carnivore.into.Body" "Omnivore"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Vehicle (class Car
+                     (speed)
+                     (method
+                      accelerate
+                      (x)
+                      (def newSpeed (this --> speed))
+                      (newSpeed + x))))
+   (tmodule
+    VehicleTyped
+    (timport Vehicle (((speed Number)) ((accelerate (Number) Number))))
+    (class Plane
+      (altitude speed)
+      (method
+       climb
+       (x)
+       (def newAlt (this --> altitude))
+       (def newSpeed (this --> speed))
+       (def toyota (new Car (newSpeed)))
+       (def oneHundred 100.0)
+       (toyota --> accelerate (oneHundred))))
+    (((altitude Number) (speed Number)) ((climb (Number) Number))))
+   (import VehicleTyped)
+   (timport Vehicle (((speed Number)) ((accelerate (Number) Number))))
+   (def oneHundred 100.0)
+   (def car (new Car (oneHundred)))
+   (def plane (new Plane (oneHundred oneHundred)))
+   (plane --> climb (oneHundred))))
+(*** expected)
+'(("Vehicle" "Vehicle.into.Body" "VehicleTyped" "Vehicle.into.VehicleTyped"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Vehicle.into.VehicleTyped" "VehicleTyped" "Vehicle.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Vehicle (class Car
+                     (speed)
+                     (method
+                      accelerate
+                      (x)
+                      (def newSpeed (this --> speed))
+                      (newSpeed + x))))
+   (tmodule
+    VehicleTyped
+    (class Plane
+      (altitude speed)
+      (method
+       climb
+       (x)
+       (def newAlt (this --> altitude))
+       (def newSpeed (this --> speed))
+       (newAlt + newSpeed)))
+    (((altitude Number) (speed Number)) ((climb (Number) Number))))
+   (import VehicleTyped)
+   (timport Vehicle (((speed Number)) ((accelerate (Number) Number))))
+   (def oneHundred 100.0)
+   (def car (new Car (oneHundred)))
+   (def plane (new Plane (oneHundred oneHundred)))
+   (def resultOne (plane --> climb (oneHundred)))
+   (def resultTwo (car --> accelerate (oneHundred)))
+   (plane isa Car)))
+(*** expected)
+'(("Vehicle" "Vehicle.into.Body" "VehicleTyped"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("VehicleTyped" "Vehicle.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Carnivore
+    (class Lion (x y) (method babyLion (chicken) chicken))
+    (((x Number) (y Number))
+     ((babyLion ((((age Number)) ())) (((age Number)) ())))))
+   (module Omnivore (class Chicken (age)))
+   (import Carnivore)
+   (timport Omnivore (((age Number)) ()))
+   (def x 5.0)
+   (def y 5.0)
+   (def age 1.0)
+   (def Simba (new Lion (x y)))
+   (def myChicken (new Chicken (age)))
+   (def chickenTwo (Simba --> babyLion (myChicken)))
+   (myChicken == chickenTwo)))
+(*** expected)
+'(("Omnivore.into.Body" "Omnivore" "Carnivore"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Carnivore" "Omnivore.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Hospitol (class Doctor () (method draw () 1.0)))
+   (module City (import Hospitol)
+     (class Doc
+       ()
+       (method
+        main
+        ()
+        (def c (new Doctor ()))
+        (def x c)
+        (x = (x --> draw ()))
+        x)))
+   (timport City (() ((main () Number))))
+   (timport Hospitol (() ((draw () Number))))
+   (def obj (new Doc ()))
+   (obj --> main ())))
+(*** expected)
+'(("City.into.Body" "Hospitol.into.Body" "City" "Hospitol"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Hospitol" "City.into.Body" "Hospitol.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 3) (total 10) (partial-score 3))

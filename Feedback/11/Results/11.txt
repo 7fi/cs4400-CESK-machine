@@ -1,0 +1,350 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class A ()))
+   (module Another (class A ()))
+   (module B (import A) (class B ()))
+   (tmodule Banother (class B ()) (() ()))
+   (tmodule
+    C
+    (timport A (() ()))
+    (timport Another (() ()))
+    (timport B (() ()))
+    (import Banother)
+    (class C ())
+    (() ()))
+   (import C)
+   (timport Another (() ()))
+   (timport A (() ()))
+   (timport B (() ()))
+   0.0))
+(*** expected)
+'(("Another.into.Body"
+   "A.into.Body"
+   "B.into.Body"
+   "Banother"
+   "A.into.C"
+   "Another.into.C"
+   "B.into.C"
+   "C"
+   "A"
+   "Another"
+   "B"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("A"
+     "A.into.C"
+     "Another.into.C"
+     "B.into.C"
+     "Banother"
+     "C"
+     "Another.into.Body"
+     "A.into.Body"
+     "B.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class A ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   (timport A (() ()))
+   0.0))
+(*** expected)
+'(("A.into.Body" "A"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::17: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class A ()))
+   (module B (import A) (class B ()))
+   (module C (import B) (class C ()))
+   (module D (import C) (class D ()))
+   (module E (import D) (class E ()))
+   (module F (import E) (class F ()))
+   (module G (import F) (class G ()))
+   (module H (import G) (class H ()))
+   (module I (import H) (class I ()))
+   (module J (import I) (class J ()))
+   (tmodule T (timport J (() ())) (class T ()) (() ()))
+   (timport J (() ()))
+   0.0))
+(*** expected)
+'(("J.into.Body" "J.into.T" "T" "A" "B" "C" "D" "E" "F" "G" "H" "I" "J"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("A" "B" "C" "D" "E" "F" "G" "H" "I" "J.into.T" "J.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule A (class A ()) (() ()))
+   (module B (import A) (class B ()))
+   (tmodule C (import A) (timport B (() ())) (class C ()) (() ()))
+   (tmodule D (import A) (timport B (() ())) (import C) (class D ()) (() ()))
+   (module E (import A) (import B) (import C) (import D) (class E ()))
+   (module F (import A)
+     (import B)
+     (import C)
+     (import D)
+     (import E)
+     (class F ()))
+   (tmodule
+    G
+    (import A)
+    (timport B (() ()))
+    (import C)
+    (import D)
+    (timport E (() ()))
+    (timport F (() ()))
+    (class G ())
+    (() ()))
+   (module H (import A)
+     (import B)
+     (import C)
+     (import D)
+     (import E)
+     (import F)
+     (import G)
+     (class H ()))
+   (tmodule
+    I
+    (import A)
+    (timport B (() ()))
+    (import C)
+    (import D)
+    (timport E (() ()))
+    (timport F (() ()))
+    (import G)
+    (timport H (() ()))
+    (class I ())
+    (() ()))
+   (module J (import A)
+     (import B)
+     (import C)
+     (import D)
+     (import E)
+     (import F)
+     (import G)
+     (import H)
+     (import I)
+     (class J ()))
+   (tmodule
+    T
+    (import A)
+    (timport B (() ()))
+    (import C)
+    (import D)
+    (timport E (() ()))
+    (timport F (() ()))
+    (import G)
+    (timport H (() ()))
+    (import I)
+    (timport J (() ()))
+    (class T ())
+    (() ()))
+   (import A)
+   (timport B (() ()))
+   (import C)
+   (import D)
+   (timport E (() ()))
+   (timport F (() ()))
+   (import G)
+   (timport H (() ()))
+   (import I)
+   (timport J (() ()))
+   0.0))
+(*** expected)
+'(("B.into.Body"
+   "E.into.Body"
+   "F.into.Body"
+   "H.into.Body"
+   "J.into.Body"
+   "A"
+   "B.into.C"
+   "C"
+   "B.into.D"
+   "D"
+   "B.into.G"
+   "E.into.G"
+   "F.into.G"
+   "G"
+   "B.into.I"
+   "E.into.I"
+   "F.into.I"
+   "H.into.I"
+   "I"
+   "B.into.T"
+   "E.into.T"
+   "F.into.T"
+   "H.into.T"
+   "J.into.T"
+   "T"
+   "B"
+   "E"
+   "F"
+   "H"
+   "J"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("A"
+     "B.into.C"
+     "B.into.D"
+     "C"
+     "B"
+     "D"
+     "E"
+     "B.into.G"
+     "E.into.G"
+     "F.into.G"
+     "F"
+     "G"
+     "B.into.I"
+     "E.into.I"
+     "F.into.I"
+     "H.into.I"
+     "H"
+     "I"
+     "B.into.T"
+     "E.into.T"
+     "F.into.T"
+     "H.into.T"
+     "J.into.T"
+     "B.into.Body"
+     "E.into.Body"
+     "F.into.Body"
+     "H.into.Body"
+     "J.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untypedA (class c ()))
+   (tmodule
+    typedA
+    (timport untypedA (() ()))
+    (class c (x) (method return () (this --> x)))
+    (((x Number)) ((return () Number))))
+   (import typedA)
+   (def one 1.0)
+   (def a (new c (one)))
+   (a --> return ())))
+(*** expected)
+'(("untypedA.into.typedA" "typedA" "untypedA"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untypedA.into.typedA" "typedA"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untypedA (class c ()))
+   (tmodule
+    typedA
+    (timport untypedA (() ()))
+    (class c (x) (method return () (this --> x)))
+    (((x Number)) ((return () Number))))
+   (tmodule
+    typedB
+    (import typedA)
+    (class add
+      (x)
+      (method adding (a b) (def sum (this --> x)) (sum = (a + b)) sum))
+    (((x Number)) ((adding (Number Number) Number))))
+   (import typedB)
+   (def one 1.0)
+   (def a (new add (one)))
+   (a --> adding (one one))))
+(*** expected)
+'(("untypedA.into.typedA" "typedA" "typedB" "untypedA"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untypedA.into.typedA" "typedA" "typedB"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untypedA (class c (x)))
+   (tmodule
+    typedA
+    (timport untypedA (() ()))
+    (class c (x) (method return () (this --> x)))
+    (((x Number)) ((return () Number))))
+   (tmodule
+    typedB
+    (import typedA)
+    (timport untypedA (((x Number)) ()))
+    (class add
+      (x)
+      (method
+       adding
+       (a b)
+       (def x 1.0)
+       (def this (new c (x)))
+       (def sum (this --> x))
+       (sum = (a + b))
+       sum))
+    (((x Number)) ((adding (Number Number) Number))))
+   (import typedB)
+   (timport untypedA (((x Number)) ()))
+   (def one 1.0)
+   (def two 2.0)
+   (def a (new add (one)))
+   (def b (new c (two)))
+   (def c (a --> adding (one one)))
+   c))
+(*** expected)
+'(("untypedA.into.Body"
+   "untypedA.into.typedA"
+   "typedA"
+   "untypedA.into.typedB"
+   "typedB"
+   "untypedA"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untypedA.into.typedA"
+     "typedA"
+     "untypedA.into.typedB"
+     "typedB"
+     "untypedA.into.Body"))))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss))
+((passed 3) (total 10) (partial-score 3))

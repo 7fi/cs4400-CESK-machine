@@ -1,0 +1,215 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class D ()))
+   (module untypedtwo (import untyped)
+     (class C
+       ()
+       (method
+        m
+        ()
+        (def d (new D ()))
+        (def c (d --> field))
+        (def z (d --> hello ()))
+        (d --> field = d)
+        4.0)))
+   (tmodule typedtwo (timport untypedtwo (() ())) (class M ()) (() ()))
+   (import typedtwo)
+   4.0))
+(*** expected)
+'(("untyped" "untypedtwo" "typedtwo" "untypedtwo.into.typedtwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untyped" "untypedtwo.into.typedtwo" "typedtwo"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (tmodule
+    typed
+    (timport untyped (() ()))
+    (timport untyped (() ()))
+    (class M ())
+    (() ()))
+   4.0))
+(*** expected)
+'(("untyped" "typed" "untyped.into.typed"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::24: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (tmodule typed (timport untyped (() ())) (class M ()) (() ()))
+   (import typed)
+   4.0))
+(*** expected)
+'(("untyped" "typed" "untyped.into.typed"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("untyped.into.typed" "typed"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (tmodule typed (timport untyped (() ())) (class M ()) (() ()))
+   (import typed)
+   (timport untyped (((field Number)) ()))
+   4.0))
+(*** expected)
+'(("untyped" "typed" "untyped.into.typed" "untyped.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untyped.into.typed" "typed" "untyped.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (tmodule typed (timport untyped (() ())) (class M ()) (() ()))
+   (tmodule
+    typedtwo
+    (timport untyped (((field Number)) ()))
+    (class M ())
+    (() ()))
+   (import typed)
+   4.0))
+(*** expected)
+'(("untyped" "typed" "typedtwo" "untyped.into.typed" "untyped.into.typedtwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untyped.into.typed" "untyped.into.typedtwo" "typed"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (module untypedtwo (import untyped) (class C ()))
+   4.0))
+(*** expected)
+'(("untyped" "untypedtwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("untyped"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (tmodule typed (class M ()) (() ()))
+   (tmodule typedtwo (import typed) (class M ()) (() ()))
+   (tmodule typedthree (import typed) (import typedtwo) (class M ()) (() ()))
+   (import typed)
+   (import typedthree)
+   (import typedtwo)
+   4.0))
+(*** expected)
+'(("untyped" "typed" "typedtwo" "typedthree"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::37: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class C ()))
+   (module untypedtwo (import untyped) (class C ()))
+   (module untypedthree (import untyped) (import untypedtwo) (class C ()))
+   (tmodule typed (class M ()) (() ()))
+   (tmodule
+    typedtwo
+    (import typed)
+    (timport untyped (() ()))
+    (class M ())
+    (() ()))
+   (tmodule
+    typedthree
+    (import typed)
+    (import typedtwo)
+    (timport untyped (() ()))
+    (timport untypedtwo (() ()))
+    (timport untypedthree (() ()))
+    (class M ())
+    (() ()))
+   (import typed)
+   (import typedthree)
+   (import typedtwo)
+   (timport untyped (() ()))
+   (timport untypedtwo (() ()))
+   4.0))
+(*** expected)
+'(("untyped"
+   "untypedtwo"
+   "untypedthree"
+   "typed"
+   "typedtwo"
+   "typedthree"
+   "untyped.into.typedtwo"
+   "untyped.into.typedthree"
+   "untypedtwo.into.typedthree"
+   "untypedthree.into.typedthree"
+   "untyped.into.Body"
+   "untypedtwo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untyped"
+     "untypedtwo"
+     "typed"
+     "untyped.into.typedtwo"
+     "typedtwo"
+     "untyped.into.typedthree"
+     "untypedtwo.into.typedthree"
+     "untypedthree.into.typedthree"
+     "typedthree"
+     "untyped.into.Body"
+     "untypedtwo.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module untyped (class D ()))
+   (module untypedtwo (import untyped)
+     (class C () (method m () (def d (new D ())) 4.0)))
+   (tmodule typedtwo (timport untypedtwo (() ())) (class M ()) (() ()))
+   (import typedtwo)
+   4.0))
+(*** expected)
+'(("untyped" "untypedtwo" "typedtwo" "untypedtwo.into.typedtwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("untyped" "untypedtwo.into.typedtwo" "typedtwo"))))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss))
+((passed 1) (total 10) (partial-score 1))

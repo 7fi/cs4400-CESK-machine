@@ -1,0 +1,127 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Point
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (tmodule
+    Pointer
+    (import Point)
+    (class Pointy
+      (x y)
+      (method
+       delta
+       (x)
+       (def y (this --> y))
+       (def pint (new Point (x y)))
+       (pint --> delta (x))))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (import Point)
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("Point" "Pointer"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::11: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module blank (class blank () (method nothing () 0.0)))
+   (tmodule
+    Point
+    (timport blank (() ((nothing () Number))))
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (import Point)
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("blank" "blank.into.Point" "Point"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("blank.into.Point" "Point"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module blank (class blank () (method nothing () 0.0)))
+   (tmodule
+    Point
+    (timport blank (() ((nothing () Number))))
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (import Point)
+   (timport blank (() ((nothing () Number))))
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("blank" "blank.into.Point" "Point" "blank.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("blank.into.Point" "Point" "blank.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module blank (class blank () (method nothing () 0.0)))
+   (tmodule
+    Point
+    (timport blank (() ((nothing () Number))))
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (module boing (class bing () (method bong () 0.0)))
+   (import Point)
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("blank" "blank.into.Point" "Point" "boing"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("blank.into.Point" "Point"))))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss fail)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss))
+((passed 5) (total 9) (partial-score 5))

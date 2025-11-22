@@ -1,0 +1,107 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module mOne (class c ()))
+   (module mTwo (class c (x)))
+   (tmodule
+    Point
+    (timport mOne (() ()))
+    (timport mTwo (((x Number)) ()))
+    (class Point
+      (x y)
+      (method delta (x) (def y (this --> y)) (x = 1.0) (x + y)))
+    (((x Number) (y Number)) ((delta (Number) Number))))
+   (tmodule
+    hello
+    (timport mOne (() ()))
+    (timport mTwo (((x Number)) ()))
+    (class Point ())
+    (() ()))
+   (import hello)
+   (timport mOne (() ()))
+   (import Point)
+   (timport mTwo (((x Number)) ()))
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("mOne"
+   "mTwo"
+   "Point"
+   "hello"
+   "mOne.into.Point"
+   "mTwo.into.Point"
+   "mOne.into.hello"
+   "mTwo.into.hello"
+   "mOne.into.Body"
+   "mTwo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("mOne.into.Point"
+     "mTwo.into.Point"
+     "mOne.into.hello"
+     "mTwo.into.hello"
+     "hello"
+     "mOne.into.Body"
+     "Point"
+     "mTwo.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module mOne (class c ()))
+   (module mTwo (class c (x)))
+   (tmodule
+    hello
+    (timport mOne (() ()))
+    (timport mTwo (((x Number)) ()))
+    (class Point ())
+    (() ()))
+   (timport mOne (() ()))
+   (import hello)
+   (timport mTwo (((x Number)) ()))
+   (def x 1.0)
+   x))
+(*** expected)
+'(("mOne"
+   "mTwo"
+   "hello"
+   "mOne.into.hello"
+   "mTwo.into.hello"
+   "mOne.into.Body"
+   "mTwo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("mOne.into.hello"
+     "mTwo.into.hello"
+     "mOne.into.Body"
+     "hello"
+     "mTwo.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 8) (total 10) (partial-score 8))

@@ -1,0 +1,188 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Cowboy
+    (class Cowboy () (method draw () 1.0))
+    (() ((draw () Number))))
+   (module Artist (class Artist () (method draw () 666.0)))
+   (import Cowboy)
+   (timport Artist (() ((draw () Number))))
+   (def a (new Artist ()))
+   (def c (new Cowboy ()))
+   (def what 1.0)
+   (def x (new Artist ()))
+   (if0 what (x = a) (x = c))
+   (x --> draw ())))
+(*** expected)
+'(("Cowboy" "Artist" "Artist.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("Cowboy" "Artist.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Cowboy
+    (class Cowboy () (method draw () 1.0))
+    (() ((draw () Number))))
+   (module into (class Artist () (method draw () 666.0)))
+   (import Cowboy)
+   (timport into (() ((draw () Number))))
+   (def a (new Artist ()))
+   (def c (new Cowboy ()))
+   (def what 1.0)
+   (def x (new Artist ()))
+   (if0 what (x = a) (x = c))
+   (x --> draw ())))
+(*** expected)
+'(("Cowboy" "into" "into.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("Cowboy" "into.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module SoccerGame (class SoccerGame () (method draw () 0.0)))
+   (module Artist (class Artist () (method draw () 666.0)))
+   (tmodule
+    Cowboy
+    (timport Artist (() ((draw () Number))))
+    (timport SoccerGame (() ((draw () Number))))
+    (timport SoccerGame (() ((draw () Number))))
+    (class Cowboy () (method draw () 1.0))
+    (() ((draw () Number))))
+   (import Cowboy)
+   (timport Artist (() ((draw () Number))))
+   (timport Artist (() ((draw () Number))))
+   (def a (new Artist ()))
+   (def c (new Cowboy ()))
+   (def what 1.0)
+   (def x (new Artist ()))
+   (if0 what (x = a) (x = c))
+   (x --> draw ())))
+(*** expected)
+'(("SoccerGame"
+   "Artist"
+   "Cowboy"
+   "Artist.into.Body"
+   "SoccerGame.into.Cowboy"
+   "Artist.into.Cowboy"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::80: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module SoccerGame (class SoccerGame () (method draw () 0.0)))
+   (module Artist (class Artist () (method draw () 666.0)))
+   (tmodule
+    Cowboy
+    (timport Artist (() ((draw () Number))))
+    (timport SoccerGame (() ((draw () Number))))
+    (class Cowboy () (method draw () 1.0))
+    (() ((draw () Number))))
+   (import Cowboy)
+   (timport Artist (() ((draw () Number))))
+   (def a (new Artist ()))
+   (def c (new Cowboy ()))
+   (def what 1.0)
+   (def x (new Artist ()))
+   (if0 what (x = a) (x = c))
+   (x --> draw ())))
+(*** expected)
+'(("SoccerGame"
+   "Artist"
+   "Cowboy"
+   "Artist.into.Body"
+   "SoccerGame.into.Cowboy"
+   "Artist.into.Cowboy"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Artist.into.Cowboy"
+     "SoccerGame.into.Cowboy"
+     "Cowboy"
+     "Artist.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Bank (class bank () (method init () (new bank ()))))
+   (tmodule
+    typedModule
+    (timport Bank (() ((init () Number))))
+    (class u () (method initBank () (def m (new bank ())) (m --> init ())))
+    (() ((initBank () Number))))
+   (import typedModule)
+   (def b (new u ()))
+   (b --> initBank ())))
+(*** expected)
+'(("Bank" "Bank.into.typedModule" "typedModule"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Bank.into.typedModule" "typedModule"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module SoccerGame (class SoccerGame () (method draw () 0.0)))
+   (tmodule
+    Cowboy
+    (timport SoccerGame (() ()))
+    (class Cowboy () (method draw () 1.0))
+    (() ((draw () Number))))
+   (module Artist (import SoccerGame) (class Artist () (method draw () 666.0)))
+   (import Cowboy)
+   (timport SoccerGame (() ((draw () Number))))
+   (timport Artist (() ((draw () Number))))
+   (def a (new Artist ()))
+   (def c (new Cowboy ()))
+   (def what 1.0)
+   (def x (new Artist ()))
+   (if0 what (x = a) (x = c))
+   (x --> draw ())))
+(*** expected)
+'(("SoccerGame"
+   "Artist"
+   "Cowboy"
+   "SoccerGame.into.Body"
+   "Artist.into.Body"
+   "SoccerGame.into.Cowboy"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("SoccerGame.into.Cowboy"
+     "SoccerGame"
+     "Cowboy"
+     "SoccerGame.into.Body"
+     "Artist.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 4) (total 10) (partial-score 4))

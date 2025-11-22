@@ -1,0 +1,193 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module m (class c ())) 1.0))
+(*** expected)
+'(("m"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (())))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module m (class c ()))
+   (module n (import m) (class c ()))
+   (timport n (() ()))
+   0.0))
+(*** expected)
+'(("m" "n" "n.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("m" "n.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module m (class c ())) (timport m (() ())) (timport m (() ())) 0.0))
+(*** expected)
+'(("m" "m.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::17: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module U (class A () (method f () (def x 1.0) x)))
+   (tmodule
+    T
+    (timport U (() ((f () Number))))
+    (class Main () (method run () 0.0))
+    (() ((run () Number))))
+   (import T)
+   0.0))
+(*** expected)
+'(("U" "U.into.T" "T"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("U.into.T" "T"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class x () (method n () 0.0)))
+   (module B (class y () (method m () 0.0)))
+   (tmodule
+    T
+    (timport A (() ((n () Number))))
+    (timport B (() ((m () Number))))
+    (class Main () (method run () 0.0))
+    (() ((run () Number))))
+   (import T)
+   0.0))
+(*** expected)
+'(("A" "B" "A.into.T" "B.into.T" "T"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("A.into.T" "B.into.T" "T"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module U (class C () (method k () 1.0)))
+   (tmodule
+    Tone
+    (timport U (() ((k () Number))))
+    (class A () (method f () 0.0))
+    (() ((f () Number))))
+   (tmodule
+    Ttwo
+    (timport U (() ((k () Number))))
+    (class B () (method g () 0.0))
+    (() ((g () Number))))
+   (import Tone)
+   (import Ttwo)
+   0.0))
+(*** expected)
+'(("U" "U.into.Tone" "Tone" "U.into.Ttwo" "Ttwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("U.into.Tone" "U.into.Ttwo" "Tone" "Ttwo"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module U (class Q () (method z () 7.0)))
+   (tmodule
+    T
+    (timport U (() ((z () Number))))
+    (class M () (method run () 0.0))
+    (() ((run () Number))))
+   (import T)
+   (timport U (() ((z () Number))))
+   0.0))
+(*** expected)
+'(("U" "U.into.T" "T" "U.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("U.into.T" "T" "U.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Uone (class Cone () (method a () 1.0)))
+   (module Utwo (class Ctwo () (method b () 2.0)))
+   (module Uthree (class Cthree () (method c () 3.0)))
+   (tmodule
+    T
+    (timport Uone (() ((a () Number))))
+    (timport Utwo (() ((b () Number))))
+    (timport Uthree (() ((c () Number))))
+    (class Main () (method run () 0.0))
+    (() ((run () Number))))
+   (import T)
+   0.0))
+(*** expected)
+'(("Uone" "Utwo" "Uthree" "Uone.into.T" "Utwo.into.T" "Uthree.into.T" "T"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Uone.into.T" "Utwo.into.T" "Uthree.into.T" "T"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module U (class X () (method n () 9.0)))
+   (module M (class C () (method f () 0.0)))
+   (timport U (() ((n () Number))))
+   0.0))
+(*** expected)
+'(("U" "M" "U.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("U.into.Body"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module U (class Z () (method k () 4.0)))
+   (tmodule
+    Tone
+    (timport U (() ((k () Number))))
+    (class A () (method f () 0.0))
+    (() ((f () Number))))
+   (tmodule
+    Ttwo
+    (timport U (() ((f () Number))))
+    (class B () (method g () 0.0))
+    (() ((g () Number))))
+   (import Ttwo)
+   0.0))
+(*** expected)
+'(("U" "U.into.Tone" "Tone" "U.into.Ttwo" "Ttwo"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("U.into.Tone" "U.into.Ttwo" "Ttwo"))))
+
+
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss fail)
+()
+((passed 0) (total 10) (partial-score 0))

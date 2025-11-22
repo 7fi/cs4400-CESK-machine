@@ -1,0 +1,276 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Foo
+    (class foo (x) (method woo (nOne nTwo) (nOne + nTwo)))
+    (((x Number)) ((woo (Number Number) Number))))
+   (module Bar (import Foo) (class foo (x y)))
+   (timport Bar (((x Number) (y Number)) ()))
+   (import Foo)
+   (def one 1.0)
+   (def two 2.0)
+   (def three 3.0)
+   (def f (new foo (one)))
+   (f --> woo (two three))))
+(*** expected)
+'(("Foo" "Bar" "Bar.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::26: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Foo (class foo
+                 (x)
+                 (method woo (nOne nTwo) (nOne + nTwo))
+                 (method wee () 1.0)))
+   (tmodule
+    Bar
+    (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+    (class foo (x y))
+    (((x Number) (y Number)) ()))
+   (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+   (import Bar)
+   (def one 1.0)
+   (def WRONG 456.0)
+   (def res 0.0)
+   (def obj (new foo (one WRONG)))
+   (if0 obj (res = WRONG) (res = one))
+   res))
+(*** expected)
+'(("Foo" "Bar" "Foo.into.Bar" "Foo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Foo.into.Bar" "Foo.into.Body" "Bar"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Foo (class foo
+                 (x)
+                 (method woo (nOne nTwo) (nOne + nTwo))
+                 (method wee () 1.0)))
+   (tmodule
+    Bar
+    (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+    (class foo (x y))
+    (((x Number) (y Number)) ()))
+   (tmodule
+    BarTwo
+    (timport
+     Foo
+     (((x (() ()))) ((woo (Number Number) Number) (wee () Number))))
+    (class bogus ())
+    (() ()))
+   (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+   (import Bar)
+   (def one 1.0)
+   (def WRONG 456.0)
+   (def res 0.0)
+   (def obj (new foo (one WRONG)))
+   (if0 obj (res = WRONG) (res = one))
+   res))
+(*** expected)
+'(("Foo" "Bar" "BarTwo" "Foo.into.Bar" "Foo.into.BarTwo" "Foo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Foo.into.Bar" "Foo.into.BarTwo" "Foo.into.Body" "Bar"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Foo (class foo (x)))
+   (module Woo (class woo (y)))
+   (module Bee (class bee (bzz)))
+   (tmodule
+    Bar
+    (timport Foo (((x Number)) ()))
+    (timport Woo (((y Number)) ()))
+    (class bar (wow))
+    (((wow Number)) ()))
+   (tmodule
+    All
+    (timport Foo (((x (() ()))) ()))
+    (timport Woo (((y Number)) ()))
+    (timport Bee (((bzz Number)) ()))
+    (class all (damn))
+    (((damn Number)) ()))
+   (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+   (import Bar)
+   1.0))
+(*** expected)
+'(("Foo"
+   "Woo"
+   "Bee"
+   "Bar"
+   "All"
+   "Foo.into.Bar"
+   "Woo.into.Bar"
+   "Foo.into.All"
+   "Woo.into.All"
+   "Bee.into.All"
+   "Foo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Foo.into.Bar"
+     "Woo.into.Bar"
+     "Foo.into.All"
+     "Woo.into.All"
+     "Bee.into.All"
+     "Foo.into.Body"
+     "Bar"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((tmodule
+    Foo
+    (class foo (x) (method woo (nOne nTwo) (nOne + nTwo)))
+    (((x Number)) ((woo (Number Number) Number))))
+   (module Bar (import Foo) (import Foo) (class foo (x y)))
+   (timport Bar (((x Number) (y Number)) ()))
+   (import Foo)
+   (def one 1.0)
+   (def two 2.0)
+   (def three 3.0)
+   (def f (new foo (one)))
+   (f --> woo (two three))))
+(*** expected)
+'(("Foo" "Bar" "Bar.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::26: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Foo (class foo
+                 (x)
+                 (method woo (nOne nTwo) (nOne + nTwo))
+                 (method wee () 1.0)))
+   (tmodule
+    Bar
+    (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+    (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+    (class foo (x y))
+    (((x Number) (y Number)) ()))
+   (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+   (import Bar)
+   (def one 1.0)
+   (def WRONG 456.0)
+   (def res 0.0)
+   (def obj (new foo (one WRONG)))
+   (if0 obj (res = WRONG) (res = one))
+   res))
+(*** expected)
+'(("Foo" "Bar" "Foo.into.Bar" "Foo.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   (("Foo.into.Bar" "Foo.into.Body" "Bar"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class c ()))
+   (tmodule B (class c () (method m () 2.0)) (() ((m () Number))))
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (def ex (new c ()))
+   (def res (ex --> m ()))
+   res))
+(*** expected)
+'(("A" "B" "A.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::22: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class c ()))
+   (module B (class c ()))
+   (timport A (() ()))
+   (timport B (() ()))
+   (timport A (() ()))
+   (timport B (() ()))
+   (timport A (() ()))
+   (timport B (() ()))
+   (timport A (() ()))
+   (timport B (() ()))
+   (def res (new c ()))
+   1.0))
+(*** expected)
+'(("A" "B" "A.into.Body" "B.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::32: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class c ()))
+   (module C (class c ()))
+   (tmodule
+    B
+    (timport A (() ()))
+    (timport C (() ()))
+    (timport A (() ()))
+    (class c () (method m () 2.0))
+    (() ((m () Number))))
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (timport A (() ()))
+   (import B)
+   (def ex (new c ()))
+   (def res (ex --> m ()))
+   res))
+(*** expected)
+'(("A" "C" "B" "C.into.B" "A.into.B" "A.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::46: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/0-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/7-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 1) (total 10) (partial-score 1))

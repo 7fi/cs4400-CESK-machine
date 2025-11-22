@@ -1,0 +1,89 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./11/xlink)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Point (class Point
+                   (x y)
+                   (method delta (x) (def y (this --> y)) (x = 1.0) (x + y))))
+   (timport Point (((x Number) (y Number)) ((delta (Number) Number))))
+   (timport Point (((x Number) (y Number)) ((delta (Number) Number))))
+   (def x 1.0)
+   (def point (new Point (x x)))
+   (point --> x = x)
+   (x = (point --> delta (x)))
+   x))
+(*** expected)
+'(("Point" "Point.into.Body"))
+(*** but received)
+'(((plain fast with-newline plain-unicode)
+   ("ERROR subprocess-stdout::21: read-json: bad input starting #\"]\"")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module A (class B () (method c () (new B ()))))
+   (tmodule
+    X
+    (timport A (() ((c () Number))))
+    (class Y () (method m () (def m (new B ())) (def x (m --> c ())) 35.0))
+    (() ((m () Number))))
+   (timport A (() ((c () Number))))
+   (import X)
+   (def q (new Y ()))
+   (q --> m ())))
+(*** expected)
+'(("A" "A.into.Body" "A.into.X" "X"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("A.into.X" "A.into.Body" "X"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module importALot (class A ()))
+   (tmodule
+    VarX
+    (timport
+     importALot
+     (((A Number) (B (() ())) (C (((A Number)) ((methodOne () Number)))))
+      ((methodA ((((A Number)) ((methodOne () Number)))) Number)
+       (methodB (Number) Number))))
+    (timport
+     importALot
+     (((A Number) (B (() ())) (C (((A Number)) ((methodOne () Number)))))
+      ((methodA ((((A Number)) ((methodOne () Number)))) Number)
+       (methodB (Number) Number))))
+    (class X (f) (method updateX (x) (this --> f)))
+    (((f Number)) ((updateX (Number) Number))))
+   (import VarX)
+   (def x 694.0)
+   (def bigX (new X (x)))
+   (def bigXVal (bigX --> f))
+   (if0 0.0 (x = (x / x)) (bigXVal = 0.0))
+   (while0 bigXVal (x = (x + x)))
+   x))
+(*** expected)
+'(("importALot" "importALot.into.VarX" "VarX"))
+(*** but received)
+'(((plain fast with-newline plain-unicode) (("importALot.into.VarX" "VarX"))))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/4-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/5-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/8-out.ss) (/course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/11/???/Tests/9-out.ss))
+((passed 5) (total 8) (partial-score 5))
