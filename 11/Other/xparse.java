@@ -28,8 +28,6 @@ public class xparse {
       System.exit(1);
     }
 
-    TypedSystemNode AST = (TypedSystemNode) parseSystem(example);
-
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
@@ -38,6 +36,7 @@ public class xparse {
       System.exit(1);
     }
 
+    TypedSystemNode AST = (TypedSystemNode) parseSystem(example);
     return AST;
   }
 
@@ -392,11 +391,9 @@ public class xparse {
   // Block      ::= Statement
   //              | (block Decleration^* Statement^+)
   private static iBlock parseBlock(Expr expr) {
-    if (!(expr instanceof ExprList)) {
+    if (!(expr instanceof ExprList list)) {
       return createError("Invalid block", expr);
     }
-
-    ExprList list = (ExprList) expr;
 
     // Case 1: (block Declerations^* Statement+)
     if (list.size() >= 2 && list.getFirst() instanceof Atom && "block".equals(list.getFirst().toString())) {

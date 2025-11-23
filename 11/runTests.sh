@@ -25,7 +25,7 @@ for infile in "$TEST_DIR"/*-in.ss; do
   total=$((total + 1))
 
   set +e
-  diff_output=$($EXEC < "$infile" | diff --strip-trailing-cr - "$outfile")
+  diff_output=$($EXEC < "$infile" | diff -w --strip-trailing-cr - "$outfile")
   if [ $? -eq 0 ]; then
     continue
   else

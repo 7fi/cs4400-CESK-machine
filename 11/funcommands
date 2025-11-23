@@ -11,3 +11,4 @@ areas to refactor:
 linker
 type checking
 cesk??
+getmodules turn to hashmap

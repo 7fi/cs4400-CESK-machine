@@ -95,7 +95,7 @@ public class SystemNode implements iSystem{
     ValidatorUtil.synthesizeBody(module2Class, modules, newModules, imports, newImports, new VariableNode("Body"));
 
     this.imports = newImports;
-    this.modules = newModules;
+    this.modules.addAll(newModules);
   }
 
   @Override
@@ -131,7 +131,7 @@ public class SystemNode implements iSystem{
       if (!moduleNames.contains(modules.get(i))) {
         System.out.print("\"" + modules.get(i).getModuleName() + "\"");
         if (i != modules.size() - 1) {
-          System.out.print(", ");
+          System.out.print(",");
         }
         moduleNames.add(modules.get(i));
       }

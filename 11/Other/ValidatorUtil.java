@@ -16,7 +16,6 @@ public class ValidatorUtil {
         node.validate(env, vr);
       }
     }
-
   }
 
   public static <T extends iASTNode> void linkChildren(List<T> children, Map<iVariable, iVariable> old2New, iVariable prefix) {
@@ -126,20 +125,11 @@ public class ValidatorUtil {
 
 
   private static iModule getModule(List<iModule> modules, iVariable moduleName){
-    // I really hate this whole searching bs
     iModule foundModule = null;
     for(iModule module: modules){
       if(module.getModuleName().equals(moduleName)){
         foundModule = module;
       }
-    }
-    if (foundModule == null){
-      // this logically is not needed, but only cause java requires it
-      System.err.println("this broke even tho its valid, added this if statement to satisfy java's " +
-              "null check requirements");
-
-      // TODO Shouldn't we be throwing an exception here!? and then whats the point of this check if we could just let java throw a null pointer...
-      return null;
     }
     return foundModule;
   }
