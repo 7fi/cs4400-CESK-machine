@@ -47,15 +47,18 @@ public class ObjectConstructor implements iExpression, iStepThrough {
   @Override
   public CESKState step(CESKState cesk) {
     Environment env = cesk.getEnvironment();
+    //(new C (...))
+
+    ClassNode classToBeConstructed = (ClassNode) env.classes.get(this.className);
 
     // class C does not have the same number of fields as x* has elements
-    if(this.variables.size() != ((ClassNode) env.classes.get(this.className)).fields.size()) {
+    if(this.variables.size() != (classToBeConstructed.fields.size())) {
       cesk.control = new ASTErrorNode(this, "mismatch in param amount in object constructor");
       return cesk;
     }
 
     Map<iVariable, Location> fields = new HashMap<>();
-    List<iVariable> fieldNames =  ((ClassNode) env.classes.get(this.className)).fields;
+    List<iVariable> fieldNames = classToBeConstructed.fields;
     for (int i = 0; i < fieldNames.size(); i++) {
       iValue val = cesk.evaluateVar(this.variables.get(i));
       Location l = new Location();
@@ -64,6 +67,7 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     }
 
     cesk.control = new ObjectInstance(this.className, fields);
+//    cesk.control = new ObjectInstance(this.className, fields);
     return cesk;
   }
 

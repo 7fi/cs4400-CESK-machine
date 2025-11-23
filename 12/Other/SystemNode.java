@@ -69,33 +69,26 @@ public class SystemNode implements iSystem{
     ValidatorUtil.linkChildren(modules, module2Class, prefix);
 
     // this represents a map of OldClassName, NewClassName
-    Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
-
-    for (iImport imp: imports) {
-      iVariable importModuleName = imp.getModuleName();
-      iVariable oldClassName = module2Class.get(importModuleName);
-      iVariable newClassName = oldClassName.prefixName(importModuleName);
-
-      oldClassName2NewClassName.put(oldClassName, newClassName);
-    }
-
+    Map<iVariable, iVariable> oldClassName2NewClassName = ValidatorUtil.buildNewClassnames(module2Class, imports);
     ValidatorUtil.linkChildren(declarations, oldClassName2NewClassName, prefix);
     ValidatorUtil.linkChildren(statements, oldClassName2NewClassName, prefix);
     finalExpression.link(oldClassName2NewClassName, prefix);
   }
 
   private void synthesize(Map<iVariable, iVariable> module2Class ){
-    List<iModule> newModules = new ArrayList<>();
+    // requirement for a module to be synthesized is:
+    // 1. used at any point via an import
+    List<iModule> allSyntheziedModulesUsedInSystemBodyAndModules = new ArrayList<>();
     for(iModule module : modules){
-      List<iModule> newlySynthesizedModules = module.synthesizeModule(module2Class, modules);
-      newModules.addAll(newlySynthesizedModules);
+      List<iModule> newlySynthesizedModulesUsedInIteratedModule = module.synthesizeModule(module2Class, modules);
+      allSyntheziedModulesUsedInSystemBodyAndModules.addAll(newlySynthesizedModulesUsedInIteratedModule);
     }
 
-    List<iImport> newImports = new ArrayList<>();
-    ValidatorUtil.synthesizeBody(module2Class, modules, newModules, imports, newImports, new VariableNode("Body"));
+    List<iImport> synthesizedSystemBodyImports = new ArrayList<>();
+    ValidatorUtil.synthesizeBody(module2Class, modules, allSyntheziedModulesUsedInSystemBodyAndModules, imports, synthesizedSystemBodyImports, new VariableNode("Body"));
 
-    this.imports = newImports;
-    this.modules.addAll(newModules);
+    this.imports = synthesizedSystemBodyImports;
+    this.modules.addAll(allSyntheziedModulesUsedInSystemBodyAndModules);
   }
 
   @Override

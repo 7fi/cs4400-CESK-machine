@@ -62,7 +62,7 @@ public class ClassNode implements iClass{
 
   @Override
   public iASTNode deepCopy() {
-    return new ClassNode(this.className, this.fields, this.methods);
+    return new ClassNode(new VariableNode(this.className.toString()), this.fields, this.methods, (ShapeNode) this.shape.deepCopy());
   }
 
   @Override
@@ -154,7 +154,7 @@ public class ClassNode implements iClass{
   @Override
   public boolean equals(Object o) {
     if (o instanceof ClassNode) {
-      return (this.className == ((ClassNode) o).className);
+      return (this.className.equals(((ClassNode) o).className));
     } else {
       return false;
     }

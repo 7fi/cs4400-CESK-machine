@@ -5,9 +5,14 @@ public class Main {
     TypedSystemNode wellFormedAST = xparse.parse();
     TypedSystemNode wfAndValidAst = validate(wellFormedAST);
     TypedSystemNode typeCheckedAST = typeCheck(wfAndValidAst);
-    SystemNode wfUntypedAST = typeCheckedAST.transformToUntypedSystem();
-    SystemNode linkedAST = link(wfUntypedAST);
+
+    SystemNode wellformedUntypedAST = typeCheckedAST.transformToUntypedSystem();
+    SystemNode linkedAST = link(wellformedUntypedAST);
+
+//    System.err.println(linkedAST.modules);
     iProgram programAST = linkedAST.transformToProgram();
+//    System.err.println(programAST);
+
     CESKState cesk = xcesk.load(programAST);
     xcesk.runCESK(cesk);
     xcesk.unload(cesk);

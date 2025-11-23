@@ -59,26 +59,6 @@ public class ModuleNode implements iModule{
   }
 
   @Override
-  public void link(Map<iVariable, iVariable> module2Class, iVariable prefix) {
-    Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
-    for (iImport imp: imports) {
-      iVariable importModuleName = ((ImportNode)imp).moduleName;
-      iVariable oldClassName = module2Class.get(importModuleName);
-      iVariable newClassName = oldClassName.prefixName(importModuleName);
-
-      oldClassName2NewClassName.put(oldClassName, newClassName);
-    }
-
-    classNode.link(oldClassName2NewClassName, this.moduleName);
-
-    for(Map.Entry<iVariable, iVariable> entry: oldClassName2NewClassName.entrySet()){
-      iVariable moduleName = new VariableNode(entry.getValue().toString().split("\\$")[0]);
-      iVariable oldClassName = entry.getKey();
-      module2Class.put(moduleName, oldClassName);
-    }
-  }
-
-  @Override
   public List<iModule> synthesizeModule(Map<iVariable, iVariable> module2Class, List<iModule> modules){
     List<iModule> newSynthesizedModules = new ArrayList<>();
     List<iImport> newImports = new ArrayList<>();
@@ -89,8 +69,22 @@ public class ModuleNode implements iModule{
 
   public TypedModuleNode assignShape(iVariable newName, iShape shape){
     this.getClassNode().shape = shape;
-    return new TypedModuleNode(newName, this.imports, this.classNode, shape);
+    return new TypedModuleNode(newName, this.imports, (ClassNode) this.classNode.deepCopy(), shape);
   }
+
+  @Override
+  public void link(Map<iVariable, iVariable> module2Class, iVariable prefix) {
+    Map<iVariable, iVariable> oldClassName2NewClassName = ValidatorUtil.buildNewClassnames(module2Class, imports);
+
+    classNode.link(oldClassName2NewClassName, this.moduleName);
+
+    for(Map.Entry<iVariable, iVariable> entry: oldClassName2NewClassName.entrySet()){
+      iVariable moduleName = new VariableNode(entry.getValue().toString().split("\\$")[0]);
+      iVariable oldClassName = entry.getKey();
+      module2Class.put(moduleName, oldClassName);
+    }
+  }
+
 
   @Override
   public String toString() {

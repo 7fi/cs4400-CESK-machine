@@ -36,7 +36,7 @@ public class ShapeNode implements iType, iShape {
 
   @Override
   public iASTNode deepCopy() {
-    return new ShapeNode(this.fieldTypes, this.methodTypes);
+    return new ShapeNode(new ArrayList<>(this.fieldTypes), new ArrayList<>(this.methodTypes));
   }
 
   @Override

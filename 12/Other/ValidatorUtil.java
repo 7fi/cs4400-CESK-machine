@@ -80,12 +80,25 @@ public class ValidatorUtil {
       if (i.isTyped() && (i instanceof TypedImportNode typedImportNode)) {
         moduleShapeMap.put(typedImportNode.moduleName, typedImportNode.shape);
       } else if (!i.isTyped() && i instanceof ImportNode importNode
-              && newEnv.modules.get(importNode.moduleName) instanceof TypedModuleNode typedMod) { // must be untyped import that is importing typed module
+              && newEnv.modules.get(importNode.moduleName) instanceof TypedModuleNode typedMod) {
+        // must be untyped import that is importing typed module
         iShape moduleType = typedMod.shape;
         moduleShapeMap.put(importNode.moduleName, moduleType);
       }
 
     }
+  }
+
+  public static Map<iVariable, iVariable> buildNewClassnames(Map<iVariable, iVariable> module2Class, List<iImport> imports) {
+    Map<iVariable, iVariable> oldClassName2NewClassName = new HashMap<>();
+    for (iImport imp: imports) {
+      iVariable importModuleName = ((ImportNode)imp).moduleName;
+      iVariable oldClassName = module2Class.get(importModuleName);
+      iVariable newClassName = oldClassName.prefixName(importModuleName);
+
+      oldClassName2NewClassName.put(oldClassName, newClassName);
+    }
+    return oldClassName2NewClassName;
   }
 
   public static void synthesizeBody(Map<iVariable, iVariable> module2Class,
@@ -118,8 +131,6 @@ public class ValidatorUtil {
 
       return new ImportNode(renamedModName);
     }
-    iModule oldModule = getModule(oldModules, imp.getModuleName());
-    newModules.add(oldModule);
     return imp;
   }
 

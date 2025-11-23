@@ -36,7 +36,6 @@ public class TypedModuleNode extends ModuleNode {
   public void validate(Environment env, ValidationResult vr) {
     super.validate(env, vr);
     this.shape.validate(env, vr);
-    Map<iVariable, iShape> moduleShapeMap = new HashMap<iVariable, iShape>();
 
     ValidatorUtil.validateBadImports(this, env, vr, imports);
   }
