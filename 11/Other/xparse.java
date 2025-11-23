@@ -28,6 +28,8 @@ public class xparse {
       System.exit(1);
     }
 
+    iSystem AST = parseSystem(example);
+
     if (!errors.isEmpty()) {
       System.out.print("\"parser error\"");
 
@@ -36,8 +38,7 @@ public class xparse {
       System.exit(1);
     }
 
-    TypedSystemNode AST = (TypedSystemNode) parseSystem(example);
-    return AST;
+    return (TypedSystemNode) AST;
   }
 
   private static String parseInput() throws IOException {

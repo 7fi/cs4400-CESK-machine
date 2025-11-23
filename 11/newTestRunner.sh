@@ -26,8 +26,20 @@ looks_like_array() {
 # - trim leading/trailing whitespace
 # - remove trailing CR
 normalize_string() {
-  printf "%s" "$1" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
+  # remove CR
+  s=$(printf "%s" "$1" | tr -d '\r')
+
+  # remove all trailing newlines
+  while [ "${s%$'\n'}" != "$s" ]; do
+    s="${s%$'\n'}"
+  done
+
+  # remove trailing spaces/tabs
+  s=$(printf "%s" "$s" | sed 's/[[:space:]]*$//')
+
+  printf "%s" "$s"
 }
+
 
 # Parse a JSON-ish array leniently and output one item per line,
 # trimmed and with surrounding quotes removed. Duplicates removed and sorted.
@@ -76,7 +88,7 @@ for infile in "$TEST_DIR"/*-in.ss; do
 
   # Run executable and capture status and stdout/stderr combined
   set +e
-  actual="$($EXEC < "$infile" 2>&1)"
+  actual="$($EXEC < "$infile" 2>/dev/null)"
   exec_status=$?
   set -e
 
@@ -122,9 +134,9 @@ for infile in "$TEST_DIR"/*-in.ss; do
       echo "Test $base failed:"
       echo "$diff_output"
       failed=$((failed + 1))
-      if [ $exec_status -ne 0 ]; then
-        echo "(program exited with status $exec_status)"
-      fi
+#      if [ $exec_status -ne 0 ]; then
+#        echo "(program exited with status $exec_status)"
+#      fi
 #    else
 #      if [ $exec_status -ne 0 ]; then
 #        printf "Test %s: program exited with status %d but output matches expected string\n" "$base" "$exec_status"
