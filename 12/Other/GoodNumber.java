@@ -8,7 +8,14 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
     this.value = v;
   }
 
-
+  @Override
+  public iValue conforms(iType type, CESKState cesk) {
+    if(type instanceof NumberTypeNode){
+      return new ASTErrorNode(this, "GoodNumber does not match the expected type: " + type.toString());
+    } else {
+      return this;
+    }
+  }
 
   public String  toString() {
     return Double.toString(value);

@@ -1,8 +1,10 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 
 public class ObjectConstructor implements iExpression, iStepThrough {
@@ -58,17 +60,22 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     }
 
     Map<iVariable, Location> fields = new HashMap<>();
-    List<iVariable> fieldNames = classToBeConstructed.fields;
-    for (int i = 0; i < fieldNames.size(); i++) {
+    List<iVariable> classFieldNames = classToBeConstructed.fields;
+    for (int i = 0; i < classFieldNames.size(); i++) {
       iValue val = cesk.evaluateVar(this.variables.get(i));
       Location l = new Location();
       cesk.store.put(l, val);
-      fields.put(fieldNames.get(i), l);
+      fields.put(classFieldNames.get(i), l);
     }
 
-    cesk.control = new ObjectInstance(this.className, fields);
-//    cesk.control = new ObjectInstance(this.className, fields);
+    iValue obj = new ObjectInstance(this.className, fields);
+    boolean typed = classToBeConstructed.shape instanceof ShapeNode;
+    if(typed) {
+      obj = obj.conforms(classToBeConstructed.shape, cesk);
+    }
+    cesk.control = obj;
     return cesk;
+
   }
 
   @Override
