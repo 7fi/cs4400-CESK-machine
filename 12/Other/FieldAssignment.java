@@ -1,6 +1,7 @@
 import java.util.Map;
 import java.util.Optional;
 
+// o-->f = x
 public class FieldAssignment extends AssignmentNode {
   iVariable fieldName;
 
@@ -33,10 +34,17 @@ public class FieldAssignment extends AssignmentNode {
 
   }
 
+
+  // Usages as determined by the transition table:
+
+  // Section: Objects: Field Mutation Statement
+  // Subsection(s): execute a field assignment (object)
+  //                TODO: execute a field assignment (proxy)
+  //                execute a field assignment (failure)
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
-
-    if(!cesk.evaluateVar(this.lhs).isObject()){
+    ObjectInstance obj = (ObjectInstance) cesk.evaluateVar(this.lhs);
+    if(!obj.isObject()){
       cesk.control = new ASTErrorNode(this, "expected an object to assign a field to");
       return cesk;
     }
@@ -44,7 +52,15 @@ public class FieldAssignment extends AssignmentNode {
     cesk.control = new Search();
     cesk.getCurrentClosure().statements.remove(0);
 
-    ObjectInstance obj = (ObjectInstance) cesk.evaluateVar(this.lhs);
+    if (obj instanceof ProxyInstance proxy) {
+      iType expectedFieldType = ((ShapeNode)proxy.shape).getFieldType(this.fieldName);
+      value = value.conforms(expectedFieldType, cesk);
+
+      if (value instanceof ASTErrorNode) {
+        cesk.control = value;
+        return cesk;
+      }
+    }
     obj.assignField(cesk, (VariableNode) this.fieldName, value);
 
     return cesk;

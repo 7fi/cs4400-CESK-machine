@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +46,9 @@ public class ObjectInstance implements iValue {
       return cesk;
     }
 
+    // no step function for proxyinstance: this is safe to cast, since w/ java we don't 'destory'
+    // the fact that this could be a proxyinstance. for example in fieldaccess, we are able to check
+    // if the value we have been giving in transition(..) is instanceof proxyinstance
     ObjectInstance objectInstance = (ObjectInstance) cesk.control;
     // DECLARATION LOGIC
     if (!cesk.closeureDeclerationsAreMt()){
@@ -61,9 +66,13 @@ public class ObjectInstance implements iValue {
     } else {
       // first order check that objectVal matches field type (which is now a shape)
       // if so, replace in the store the objectVal with a proxy val instead...
-      firstOrderCheck((ShapeNode) type, cesk);
+      boolean passesFirstOrderCheck = firstOrderCheck((ShapeNode) type, cesk);
+      if (passesFirstOrderCheck) {
+        return new ProxyInstance(this.className, this.fields, (ShapeNode) type);
+      }
     }
-    return new ProxyInstance(this.className, this.fields, (ShapeNode) type);
+
+    return new ASTErrorNode(this, "Object instance did not pass first order check");
   }
 
   // 1st first order check bullet: the field names in the object and the field names in S have to be the same sets;
@@ -105,8 +114,8 @@ public class ObjectInstance implements iValue {
       shapeMethodNamesSet.add(((MethodTypeNode)fmn).methodName);
     }
     Set<iVariable> shapeMethodNamesSet = new HashSet<>();
-    for(iMethodType fmn: ((ShapeNode)classToBeConstructed.shape).methodTypes){
-      shapeMethodNamesSet.add(((MethodTypeNode)fmn).methodName);
+    for(iMethodType method: shapeToConformTo.methodTypes){
+      shapeMethodNamesSet.add(((MethodTypeNode)method).methodName);
     }
 
     if(classFieldNamesSet.equals(shapeMethodNamesSet)) {
@@ -120,12 +129,40 @@ public class ObjectInstance implements iValue {
   }
 
 
-  public boolean firstOrderCheck(ShapeNode classToBeConstructed, CESKState cesk) {
+  // 4th step: if so, method m in obj’s class must have as many parameters as the signature of m
+  // in S.
+  private boolean methodParameterNumberEquality(ShapeNode shapeToConformTo, CESKState cesk){
+    ClassNode objClass = (ClassNode) cesk.getEnvironment().classes.get(this.className);
 
-    //TODO check that the value conforms to the shape...
-    // field names in class and field names in shape need to (set) match
-    if (!fieldNameSetEquality(classToBeConstructed)){
-      // put error message here
+    Map<iVariable, MethodNode> classMethods = new HashMap<>();
+    for (iMethod m : objClass.methods) {
+      MethodNode mn = (MethodNode) m;
+      classMethods.put(mn.methodName, mn);
+    }
+    Map<iVariable, MethodTypeNode> shapeMethods = new HashMap<>();
+    for (iMethodType mt : shapeToConformTo.methodTypes) {
+      MethodTypeNode mtn = (MethodTypeNode) mt;
+      shapeMethods.put(mtn.methodName, mtn);
+    }
+
+    for (Map.Entry<iVariable, MethodNode> entry : classMethods.entrySet()) {
+      iVariable methodName = entry.getKey();
+      MethodNode classMethod = entry.getValue();
+
+      MethodTypeNode expectedType = shapeMethods.get(methodName);
+      if (classMethod.parameters.size() != expectedType.parameters.size()) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+
+  public boolean firstOrderCheck(ShapeNode shape, CESKState cesk) {
+    if (!fieldNameSetEquality(shape)){
+      cesk.control = new ASTErrorNode(this, "failed first check in first order check: fieldname " +
+              "set was not equal");
       return false;
     }
     if (!fieldValueTypeCheck(((ShapeNode)classToBeConstructed.shape), cesk)){

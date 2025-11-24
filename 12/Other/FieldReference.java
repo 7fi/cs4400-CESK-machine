@@ -1,6 +1,7 @@
 import java.util.Map;
 import java.util.Optional;
 
+// o-->x
 public class FieldReference implements iExpression, iStepThrough {
   iVariable lhs;
   iVariable fieldName;
@@ -25,6 +26,12 @@ public class FieldReference implements iExpression, iStepThrough {
 
   }
 
+  // Usages as determined by the transition table:
+
+  // Section: Objects: Objects: Field Retrieval
+  // Subsection(s): evaluate a field reference (object)
+  //                evaluate a field reference (proxy)
+  //                evaluate a field reference (failure)
   @Override
   public CESKState step(CESKState cesk) {
     iValue o = cesk.evaluateVar(this.lhs);
@@ -35,14 +42,25 @@ public class FieldReference implements iExpression, iStepThrough {
     }
 
     ObjectInstance co = (ObjectInstance) o;
-
     if (!co.fields.containsKey(this.fieldName)) {
       cesk.control = new ASTErrorNode(this, "Object field not found");
       return cesk;
     }
-    cesk.control = cesk.store.get(co.fields.get(this.fieldName));
 
-    return cesk;
+    if (co instanceof ProxyInstance proxy) {
+      Location loc = proxy.fields.get(this.fieldName);
+      iValue val = cesk.store.get(loc);
+
+      iType expectedFieldType = ((ShapeNode)proxy.shape).getFieldType(this.fieldName);
+      iValue conformedValue = val.conforms(expectedFieldType, cesk);
+
+      cesk.control = conformedValue;
+      return cesk;
+
+    } else {
+      cesk.control = cesk.store.get(co.fields.get(this.fieldName));
+      return cesk;
+    }
   }
 
   @Override

@@ -34,6 +34,15 @@ public class MethodCall implements iExpression, iStepThrough  {
   }
 
 
+  // Usages as determined by the transition table:
+
+  // Section: Objects: Method Calls
+  // Subsection(s): evaluate a method-call expression (object)
+  //                TODO: evaluate a method-call expression (proxy)
+  //                evaluate a method-call expression (failure)
+  //                TODO: returning from a proxied method call (success)
+  //                TODO: returning from a proxied method call (failure)
+  //
   @Override
   public CESKState step(CESKState cesk) {
     if(!cesk.evaluateVar(this.lhs).isObject()){
@@ -95,6 +104,11 @@ public class MethodCall implements iExpression, iStepThrough  {
     return cesk;
   }
 
+  // Usages as determined by the transition table:
+
+  // Section: N/A
+  // Subsection(s): N/A
+  // Reason: only added to enforce setting the control to the rhs of a given expression
   public void searchTransition(CESKState cesk){
     cesk.control = this;
   }

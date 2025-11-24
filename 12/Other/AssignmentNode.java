@@ -48,17 +48,24 @@ public class AssignmentNode implements iAssignment {
     rhs.validate(env, vr);
   }
 
+  // Usages as determined by the transition table:
+
+  // Section: Blocks and Declarations/ Objects: Field Mutation Statement
+  // Subsection(s): search ends a field assignment
+  //                search ends with the rhs of a declaration
   @Override
   public void searchTransition(CESKState cesk) {
     cesk.control = this.rhs;
   }
 
+  // Usages as determined by the transition table:
+
+  // Section: Blocks and Declarations
+  // Subsection(s): value found for the right-hand side of an assignment
   @Override
   public CESKState transition(CESKState cesk, iValue value) {
-    //System.err.println("env before" + cesk.getEnvironment().toString());
     cesk.storeVar((VariableNode) this.lhs, value);
     cesk.getCurrentClosure().statements.remove(0);
-  //  System.err.println("env after " + cesk.getEnvironment().toString());
     cesk.control = new Search();
     return cesk;
   }

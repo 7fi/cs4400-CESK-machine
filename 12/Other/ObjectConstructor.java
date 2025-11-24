@@ -58,15 +58,8 @@ public class ObjectConstructor implements iExpression, iStepThrough {
       cesk.control = new ASTErrorNode(this, "mismatch in param amount in object constructor");
       return cesk;
     }
-
-    Map<iVariable, Location> fields = new HashMap<>();
-    List<iVariable> classFieldNames = classToBeConstructed.fields;
-    for (int i = 0; i < classFieldNames.size(); i++) {
-      iValue val = cesk.evaluateVar(this.variables.get(i));
-      Location l = new Location();
-      cesk.store.put(l, val);
-      fields.put(classFieldNames.get(i), l);
-    }
+    Map<iVariable, Location> fields =
+            makeFieldToLocationMapping(classToBeConstructed, cesk);
 
     iValue obj = new ObjectInstance(this.className, fields);
     boolean typed = classToBeConstructed.shape instanceof ShapeNode;
@@ -76,6 +69,19 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     cesk.control = obj;
     return cesk;
 
+  }
+
+  private Map<iVariable, Location> makeFieldToLocationMapping(
+                                    ClassNode classToBeConstructed, CESKState cesk) {
+    Map<iVariable, Location> fieldsToLocation = new HashMap<>();
+    List<iVariable> classFieldNames = classToBeConstructed.fields;
+    for (int i = 0; i < classFieldNames.size(); i++) {
+      iValue val = cesk.evaluateVar(this.variables.get(i));
+      Location l = new Location();
+      cesk.store.put(l, val);
+      fieldsToLocation.put(classFieldNames.get(i), l);
+    }
+    return fieldsToLocation;
   }
 
   @Override

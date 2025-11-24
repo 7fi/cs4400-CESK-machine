@@ -82,6 +82,12 @@ public class ErrorNode implements iExpression,
     return null;
   }
 
+  @Override
+  public iValue conforms(iType type, CESKState cesk) {
+    System.err.println("Somehow called conforms on an ErrorNode. Check our debugger");
+    return null;
+  }
+
 
   @Override
   public iVariable prefixName(iVariable prefix) {
