@@ -108,24 +108,20 @@ public class ObjectInstance implements iValue {
     return true;
   }
 
-  private boolean methodNameSetEquality(ClassNode classToBeConstructed, CESKState cesk){
-    Set<iVariable> methodNamesSet = new HashSet<>(classToBeConstructed.fields);
-    for(iMethodType fmn: ((ShapeNode)classToBeConstructed.shape).methodTypes){
-      shapeMethodNamesSet.add(((MethodTypeNode)fmn).methodName);
+  //3rd step: the method names in obj’s class and the method names in S have to be the same sets;
+  private boolean methodNameSetEquality(ShapeNode shapeToConformTo, CESKState cesk){
+    ClassNode objClass = (ClassNode) cesk.getEnvironment().classes.get(this.className);
+    Set<iVariable> classMethodNamesSet = new HashSet<>();
+    for(iMethod method: objClass.methods){
+      classMethodNamesSet.add(((MethodNode) method).methodName);
     }
+
     Set<iVariable> shapeMethodNamesSet = new HashSet<>();
     for(iMethodType method: shapeToConformTo.methodTypes){
       shapeMethodNamesSet.add(((MethodTypeNode)method).methodName);
     }
 
-    if(classFieldNamesSet.equals(shapeMethodNamesSet)) {
-      cesk.control = new ASTErrorNode(this, "mismatch in field names");
-      return false;
-    }
-    return true;
-
-
-    return true;
+    return classMethodNamesSet.equals(shapeMethodNamesSet);
   }
 
 
@@ -165,25 +161,25 @@ public class ObjectInstance implements iValue {
               "set was not equal");
       return false;
     }
-    if (!fieldValueTypeCheck(((ShapeNode)classToBeConstructed.shape), cesk)){
+    if (!fieldValueTypeCheck(shape, cesk)){
+      cesk.control = new ASTErrorNode(this, "failed second check in first order check:field value" +
+              " mismatch");
       return false;
     }
 
-    if (!methodNameSetEquality(classToBeConstructed, cesk)) {
+    if (!methodNameSetEquality(shape, cesk)) {
+      cesk.control = new ASTErrorNode(this,
+              "failed third check in first order check: method name set inequality");
       return false;
     }
 
+    if (!methodParameterNumberEquality(shape, cesk)) {
+      cesk.control = new ASTErrorNode(this, "failed fourth check in first order check:method " +
+              "parameter count mismatch");
+      return false;
+    }
 
-    // (def one 1.0)
-    // new C (1.0 (shape...))
-    // C (x y) (Number Shape...)
-    // field values in constructor need to type match the shape
-
-
-
-    // methods names in obj and method names in class, same set
-    // for each method NAME m: # of paremters match in both class and shape
-    return false;
+    return true;
   }
 
   public void assignField(CESKState cesk, VariableNode field, iValue val){

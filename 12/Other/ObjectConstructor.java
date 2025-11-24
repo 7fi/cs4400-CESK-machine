@@ -45,11 +45,9 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     return sb.toString();
   }
 
-
   @Override
   public CESKState step(CESKState cesk) {
     Environment env = cesk.getEnvironment();
-    //(new C (...))
 
     ClassNode classToBeConstructed = (ClassNode) env.classes.get(this.className);
 
@@ -68,7 +66,6 @@ public class ObjectConstructor implements iExpression, iStepThrough {
     }
     cesk.control = obj;
     return cesk;
-
   }
 
   private Map<iVariable, Location> makeFieldToLocationMapping(
