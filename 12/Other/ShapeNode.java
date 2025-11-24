@@ -9,7 +9,7 @@ public class ShapeNode implements iType, iShape {
   List<iFieldType> fieldTypes;
   List<iMethodType> methodTypes;
 
-  public ShapeNode(List<iFieldType> fieldTypes, List<iMethodType> methodTypeList){
+  public ShapeNode(List<iFieldType> fieldTypes, List<iMethodType> methodTypeList) {
     this.fieldTypes = new ArrayList<>(fieldTypes);
     this.methodTypes = new ArrayList<>(methodTypeList);
   }

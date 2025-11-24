@@ -37,6 +37,11 @@ public class ObjectInstance implements iValue {
 
   @Override
   public CESKState step(CESKState cesk) {
+    if(cesk.getCurrentClosure() instanceof ProxyReturnClosure prxcls){
+      cesk.control = this.conforms(prxcls.returnType, cesk);
+      return cesk;
+    }
+
     if (cesk.closureStatementsAreMt()
             && cesk.closeureDeclerationsAreMt()
             && cesk.getCurrentClosure().finalExpression != null){

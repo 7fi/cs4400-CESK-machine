@@ -1,3 +1,4 @@
+import java.net.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -103,8 +104,6 @@ public class MethodCall implements iExpression, iStepThrough  {
     // thisL = ...
     // s = [thisL = obj],...
 
-//    System.err.println(methodEnv);
-
     //s[xl* = v*]
     for(int i = 0; i < variables.size(); i++){
       // Put parameter into method environment
@@ -115,7 +114,6 @@ public class MethodCall implements iExpression, iStepThrough  {
       }
       Location newLoc = methodEnv.put(parami);
       //System.err.println(methodEnv);
-
 
       // get value of variable being passed in
       VariableNode variableNodeI = (VariableNode) this.variables.get(i);
