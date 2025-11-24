@@ -63,6 +63,37 @@ public class MethodCall implements iExpression, iStepThrough  {
       return cesk;
     }
 
+    boolean isProxy = (o instanceof ProxyInstance);
+    MethodTypeNode methodType = null;
+    if (isProxy) {
+      ShapeNode shape = ((ShapeNode) ((ProxyInstance) o).shape);
+      methodType = (MethodTypeNode) shape.getMethodName(this.methodName);
+
+      if (methodType == null) {
+        cesk.control = new ASTErrorNode(this, "proxy: method type not found");
+        return cesk;
+      }
+    }
+
+    // Evaluate args
+    List<iValue> argValues = new ArrayList<>();
+    for (int i = 0; i < variables.size(); i++) {
+      VariableNode var = (VariableNode) variables.get(i);
+      iValue argVal = cesk.evaluateVar(var);
+
+      if (isProxy) {
+        iType expectedParam = methodType.parameters.get(i);
+        argVal = argVal.conforms(expectedParam, cesk);
+
+        if (argVal instanceof ASTErrorNode) {
+          cesk.control = argVal;
+          return cesk;
+        }
+      }
+
+      argValues.add(argVal);
+    }
+
     // after
     cesk.control = new Search();
 
@@ -97,7 +128,15 @@ public class MethodCall implements iExpression, iStepThrough  {
     methodEnv.put(thisvar);
     cesk.store.put(methodEnv.get(thisvar),o);
 
-    // push[cl, k]
+    if (isProxy) {
+      // Must push: closure on top of type frame
+      iType rangeT = methodType.returnType;
+      cesk.kontinuation.push(new ProxyReturnClosure(rangeT, methodEnv));
+    }
+//    cesk.kontinuation.push(new Closure(new BlockNode(new ArrayList<>(),
+//            new ArrayList<>()), cesk.getEnvironment(), rangeT));
+//
+//    // push[cl, k]
     Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
     cesk.kontinuation.push(closure);
 
