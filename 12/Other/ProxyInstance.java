@@ -10,10 +10,11 @@ public class ProxyInstance extends ObjectInstance {
   @Override
   public iValue conforms(iType type, CESKState cesk) {
     if (type instanceof NumberTypeNode){
-      return new ASTErrorNode(this, "ProxyInstance does not match the expected type: " + type.toString());
+      return new ASTErrorNode(this, "ProxyInstance does not match the expected type: " + type);
     } else if (!type.equals(this.shape)){
-      return new ASTErrorNode(this, "ProxyInstance shape does not match the expected shape: " + type.toString());
+      return new ASTErrorNode(this, "ProxyInstance shape does not match the expected shape: " + type);
     }
     return this;
   }
+
 }

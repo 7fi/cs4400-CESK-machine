@@ -3,7 +3,7 @@
 set -e
 
 TEST_DIR="Tests"
-EXEC="./xlink"
+EXEC="./xtr"
 
 if [ ! -x "$EXEC" ]; then
   echo "Error: $EXEC not found or not executable. Build first with 'make'."

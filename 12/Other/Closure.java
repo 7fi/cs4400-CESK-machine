@@ -22,6 +22,7 @@ public class Closure {
     // final Expression is "$" in this case
     this.environment = environment;
   }
+
   public Closure(BlockNode ast, Environment environment, iExpression finalExpression) {
     this.declarations = new ArrayList<>(ast.declarations);
     this.statements = new ArrayList<>(ast.statements);

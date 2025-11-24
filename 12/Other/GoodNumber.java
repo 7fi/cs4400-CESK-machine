@@ -10,7 +10,7 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
 
   @Override
   public iValue conforms(iType type, CESKState cesk) {
-    if(type instanceof NumberTypeNode){
+    if(!(type instanceof NumberTypeNode)){
       return new ASTErrorNode(this, "GoodNumber does not match the expected type: " + type.toString());
     } else {
       return this;
@@ -39,7 +39,9 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
   @Override
   public CESKState step(CESKState cesk) {
     if(cesk.getCurrentClosure() instanceof ProxyReturnClosure prxcls){
-      cesk.control = this.conforms(prxcls.returnType, cesk);
+      iValue conformed = this.conforms(prxcls.returnType, cesk);
+      cesk.kontinuation.pop();
+      cesk.control = conformed;
       return cesk;
     }
 

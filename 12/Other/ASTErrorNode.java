@@ -8,4 +8,9 @@ public class ASTErrorNode extends ErrorNode {
     super(message, new Atom(""));
     this.nodeWhereErrorOccured = nodeWhereErrorOccured;
   }
+
+  @Override
+  public String toString() {
+    return "ErrorNode(" + message + " at " + nodeWhereErrorOccured + ")";
+  }
 }

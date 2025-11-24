@@ -28,11 +28,14 @@ public class xcesk {
   public static void unload(CESKState cesk){
     if(cesk.control instanceof GoodNumber g){
       System.out.print(g.value);
-    } else if (cesk.control instanceof ObjectInstance){
-      System.out.print("\"object\"");
     }
-    else if (cesk.control instanceof ErrorNode e) {
+    else if (cesk.control instanceof ObjectInstance){
+//      System.out.print("\"object\"");
+      throw new RuntimeException("tried to return object as final result");
+    }
+    else if (cesk.control instanceof ASTErrorNode e) {
       System.out.print("\"run-time error\"");
+//      System.err.println(e);
     }
   }
 }

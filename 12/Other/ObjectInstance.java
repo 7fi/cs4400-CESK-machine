@@ -38,7 +38,9 @@ public class ObjectInstance implements iValue {
   @Override
   public CESKState step(CESKState cesk) {
     if(cesk.getCurrentClosure() instanceof ProxyReturnClosure prxcls){
-      cesk.control = this.conforms(prxcls.returnType, cesk);
+      iValue conformed = this.conforms(prxcls.returnType, cesk);
+      cesk.kontinuation.pop();
+      cesk.control = conformed;
       return cesk;
     }
 
@@ -206,4 +208,31 @@ public class ObjectInstance implements iValue {
   public iASTNode deepCopy() {
     return new ObjectInstance(this.className, this.fields);
   }
+
+
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("<object ");
+    sb.append(className);
+    sb.append(" {");
+
+    List<iVariable> names = new ArrayList<>(fields.keySet());
+    names.sort((a, b) -> a.toString().compareTo(b.toString()));
+
+    for (int i = 0; i < names.size(); i++) {
+      iVariable name = names.get(i);
+      Location loc = fields.get(name);
+      sb.append(name.toString());
+      sb.append(" -> ");
+      sb.append(loc.toString());
+      if (i < names.size() - 1) {
+        sb.append(", ");
+      }
+    }
+
+    sb.append("}>");
+    return sb.toString();
+  }
+
 }

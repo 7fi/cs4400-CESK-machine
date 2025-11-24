@@ -8,8 +8,6 @@
   (import X)
   1.0)
 
-
-
 expected program?
 ((class A$B ())
 (class X$Y ())
