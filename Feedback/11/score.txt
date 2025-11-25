@@ -1,5 +1,4 @@
-Total Score: 145 / 250
+Total Score: 175 / 250
 -60 "integration tests failed to pass oracle"
 +15 "bonus points for bugs found in other students' xlink programs (Max 15)"
--30 "module synthesis inspection (GRADE PENDING)"
 -30 "instructor tests failed to pass student executable"
