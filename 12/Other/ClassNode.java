@@ -82,8 +82,7 @@ public class ClassNode implements iClass{
 
     // The list of field names match the shape
     if(fields.size() != ((ShapeNode)S).fieldTypes.size()){
-      tcr.add(new ASTErrorNode(this, "fields size mismatch"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "fields size mismatch");
     }
 
     for (int i = 0; i < fields.size(); i++) {
@@ -111,8 +110,7 @@ public class ClassNode implements iClass{
     }
 
     if(methods.size() != ((ShapeNode) S).methodTypes.size()){
-      tcr.add(new ASTErrorNode(this, "methods size mismatch"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "methods size mismatch");
     }
 
     // All methods are type valid
