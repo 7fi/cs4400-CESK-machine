@@ -7,7 +7,6 @@ public class xcesk {
   }
 
   public static CESKState transition(CESKState cesk){
-
     return switch (cesk.control) {
       case Search s        -> s.step(cesk);
       case iValue v        -> v.step(cesk);

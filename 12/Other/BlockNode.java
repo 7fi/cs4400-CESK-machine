@@ -63,7 +63,7 @@ public class BlockNode implements iBlock {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
     return cesk;
   }
 

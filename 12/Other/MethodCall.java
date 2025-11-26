@@ -1,4 +1,3 @@
-import java.net.Proxy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -113,7 +112,6 @@ public class MethodCall implements iExpression, iStepThrough  {
         continue;
       }
       Location newLoc = methodEnv.put(parami);
-      //System.err.println(methodEnv);
 
       // get value of variable being passed in
       VariableNode variableNodeI = (VariableNode) this.variables.get(i);
@@ -127,13 +125,11 @@ public class MethodCall implements iExpression, iStepThrough  {
     cesk.store.put(methodEnv.get(thisvar),o);
 
     if (isProxy) {
-      // Must push: closure on top of type frame
+      // Must push: closure on top of type frame (so type first)
       iType rangeT = methodType.returnType;
-      cesk.kontinuation.push(new ProxyReturnClosure(rangeT, methodEnv));
+      cesk.kontinuation.push(new ProxyReturnType(rangeT, methodEnv));
     }
-//    cesk.kontinuation.push(new Closure(new BlockNode(new ArrayList<>(),
-//            new ArrayList<>()), cesk.getEnvironment(), rangeT));
-//
+
 //    // push[cl, k]
     Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
     cesk.kontinuation.push(closure);

@@ -42,7 +42,8 @@ public class FieldAssignment extends AssignmentNode {
   //                TODO: execute a field assignment (proxy)
   //                execute a field assignment (failure)
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
+    iValue value = (iValue) cesk.control;
     ObjectInstance obj = (ObjectInstance) cesk.evaluateVar(this.lhs);
     if(!obj.isObject()){
       cesk.control = new ASTErrorNode(this, "expected an object to assign a field to");

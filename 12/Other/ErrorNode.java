@@ -57,7 +57,7 @@ public class ErrorNode implements iExpression,
   }
 
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
     return null;
   }
 
@@ -83,11 +83,7 @@ public class ErrorNode implements iExpression,
   }
 
   @Override
-  public iValue conforms(iType type, CESKState cesk) {
-    System.err.println("Somehow called conforms on an ErrorNode. Check our debugger");
-    return null;
-  }
-
+  public iValue conforms(iType type, CESKState cesk) {return null;}
 
   @Override
   public iVariable prefixName(iVariable prefix) {

@@ -46,7 +46,8 @@ public class While0 implements iStatement {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
+    iValue value = (iValue) cesk.control;
 
     cesk.control = new Search();
     if (value.isGoodNumber() && Double.compare(((GoodNumber) value).value, 0.0) == 0){ // true

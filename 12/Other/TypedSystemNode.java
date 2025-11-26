@@ -37,6 +37,7 @@ public class TypedSystemNode extends SystemNode {
     if (finalExpressionType.isPresent() && finalExpressionType.get() instanceof NumberTypeNode) {
       return finalExpressionType;
     }
+
     String retType = "return type not found";
     if(finalExpressionType.isPresent()){
       retType = finalExpressionType.get().toString();

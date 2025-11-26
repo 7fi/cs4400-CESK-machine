@@ -37,7 +37,8 @@ public class DeclarationNode implements iDeclaration {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, iValue val) {
+public CESKState transition(CESKState cesk) {
+    iValue val = (iValue) cesk.control;
     Location envLocation = cesk.getEnvironment().put((VariableNode) this.variable);
     cesk.store.put(envLocation, val);
     cesk.control = new Search();

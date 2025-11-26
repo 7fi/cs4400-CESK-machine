@@ -9,8 +9,6 @@ public class AssignmentNode implements iAssignment {
     this.rhs = rhs;
   }
 
-
-
   @Override
   public iASTNode deepCopy() {
     return new AssignmentNode((iVariable) lhs.deepCopy(), (iExpression) rhs.deepCopy());
@@ -63,7 +61,8 @@ public class AssignmentNode implements iAssignment {
   // Section: Blocks and Declarations
   // Subsection(s): value found for the right-hand side of an assignment
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
+    iValue value = (iValue) cesk.control;
     cesk.storeVar((VariableNode) this.lhs, value);
     cesk.getCurrentClosure().statements.remove(0);
     cesk.control = new Search();

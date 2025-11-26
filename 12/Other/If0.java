@@ -51,7 +51,8 @@ public class If0 implements iStatement {
   }
 
   @Override
-  public CESKState transition(CESKState cesk, iValue value) {
+  public CESKState transition(CESKState cesk) {
+    iValue value = (iValue) cesk.control;
 
     cesk.control = new Search();
 

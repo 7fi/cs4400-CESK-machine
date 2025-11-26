@@ -1,8 +1,5 @@
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 public class Search implements iStepThrough, iASTNode {
 
@@ -38,14 +35,12 @@ public class Search implements iStepThrough, iASTNode {
     }
 
     if (!cesk.closureStatementsAreMt()) {
-      // Use dynamic dispatch
-      // block, assignment, while0, if0, method call
       cesk.getCurrentClosure().statements.get(0).searchTransition(cesk);
       return cesk;
     }
 
     // blocks
-    if (cesk.getCurrentClosure().finalExpression == null) {
+    if (cesk.getCurrentClosure().finalExpression == null && !(cesk.getCurrentClosure() instanceof ProxyReturnType)) {
       cesk.kontinuation.pop();
       return cesk;
     }
@@ -56,27 +51,26 @@ public class Search implements iStepThrough, iASTNode {
       return cesk;
     }
 
+    return transitionPITCH(cesk);
+  }
+
+  private static CESKState transitionPITCH(CESKState cesk) {
     Closure methodClosure = cesk.getCurrentClosure();
     iExpression finalExpr = methodClosure.finalExpression;
     Closure twoUnder = cesk.kontinuation.get(cesk.kontinuation.size() - 2);
-    if (twoUnder instanceof ProxyReturnClosure) {
-      // Evaluate final expression normally
+    if (twoUnder instanceof ProxyReturnType prx) {
       cesk.control = finalExpr;
-
-      // Mark that next iValue should conform
-      cesk.kontinuation.pop();   // pop method body
-      // IMPORTANT: leave ProxyReturnClosure on stack
+      cesk.kontinuation.pop();   // pop method body but leave rangeT on stack
       return cesk;
     }
 
     // method call: handle tail call
     // rename all variables in final expression
     iExpression finalExpression = cesk.getCurrentClosure().finalExpression;
-    iExpression incrementedName = finalExpression.incrementName();
-    cesk.control = incrementedName;
+    cesk.control = finalExpression.incrementName();
 
     // If coming out of method call, define all variables in larger scope
-    Environment envLvlUp = cesk.kontinuation.get(cesk.kontinuation.size() - 2).environment;
+    Environment envLvlUp = twoUnder.environment;
     // rename variables to unique name in larger scope
     for (iVariable v : cesk.getEnvironment().variables.keySet()) {
       cesk.store.put(envLvlUp.put(new VariableNode("_" + v.toString())), cesk.evaluateVar(v));

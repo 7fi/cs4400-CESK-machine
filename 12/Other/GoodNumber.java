@@ -38,7 +38,7 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
 
   @Override
   public CESKState step(CESKState cesk) {
-    if(cesk.getCurrentClosure() instanceof ProxyReturnClosure prxcls){
+    if(cesk.getCurrentClosure() instanceof ProxyReturnType prxcls){
       iValue conformed = this.conforms(prxcls.returnType, cesk);
       cesk.kontinuation.pop();
       cesk.control = conformed;
@@ -54,14 +54,13 @@ public class GoodNumber implements iExpression, iStepThrough, iValue {
         return cesk;
       }
 
-      GoodNumber goodNumber = (GoodNumber) cesk.control;
       // DECLARATION LOGIC
       if (!cesk.closeureDeclerationsAreMt()){
-        return cesk.getCurrentClosure().declarations.get(0).transition(cesk, goodNumber);
+        return cesk.getCurrentClosure().declarations.get(0).transition(cesk);
       }
 
       // STATEMENT LOGIC
-      return cesk.getCurrentClosure().statements.get(0).transition(cesk, goodNumber);
+      return cesk.getCurrentClosure().statements.get(0).transition(cesk);
     }
 
   @Override

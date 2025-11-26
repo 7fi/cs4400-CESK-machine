@@ -31,8 +31,8 @@ public class CESKState {
 
   public boolean isFinal(){
     return (control instanceof iValue
-              && this.getCurrentClosure().declarations.isEmpty()
-              && this.getCurrentClosure().statements.isEmpty()
+              && this.closeureDeclerationsAreMt()
+              && this.closureStatementsAreMt()
               && this.kontinuation.size() == 1)
             || control instanceof ASTErrorNode;
   }

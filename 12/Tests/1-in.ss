@@ -9,7 +9,7 @@
       (method m ()
         (def m (new B ()))
         (m --> c ())))
-    ( () ((m () Number))))
+    (() ((m () Number))))
 
   (timport A ( () ((c () Number))))
   (import X)
