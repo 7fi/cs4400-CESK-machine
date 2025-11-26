@@ -50,9 +50,6 @@ public class ObjectInstance implements iValue {
       return cesk;
     }
 
-    // no step function for proxyinstance: this is safe to cast, since w/ java we don't 'destory'
-    // the fact that this could be a proxyinstance. for example in fieldaccess, we are able to check
-    // if the value we have been giving in transition(..) is instanceof proxyinstance
     // DECLARATION LOGIC
     if (!cesk.closeureDeclerationsAreMt()){
       return cesk.getCurrentClosure().declarations.get(0).transition(cesk);
@@ -63,6 +60,11 @@ public class ObjectInstance implements iValue {
   }
 
   @Override
+  // Grid Outcomes defined in assignment
+  // Object Instance Options where itype isa...:
+  // number: does not conform --> ASTErrorNode
+  // Shape + good firstordercheck: does conform --> ProxyInstance
+  // Shape + bad firstordercheck: does not conform --> ASTErrorNode
   public iValue conforms(iType type, CESKState cesk) {
     if (type instanceof NumberTypeNode){
       return new ASTErrorNode(this, "ObjectInstance does not match the expected type: " + type.toString());
@@ -77,6 +79,35 @@ public class ObjectInstance implements iValue {
 
     return new ASTErrorNode(this, "Object instance did not pass first order check");
   }
+
+
+
+  public boolean firstOrderCheck(ShapeNode shape, CESKState cesk) {
+    if (!fieldNameSetEquality(shape)){
+      cesk.control = new ASTErrorNode(this, "failed first check in first order check: fieldname " +
+              "set was not equal");
+      return false;
+    }
+    if (!fieldValueTypeCheck(shape, cesk)){
+      cesk.control = new ASTErrorNode(this, "failed second check in first order check:field value" +
+              " mismatch");
+      return false;
+    }
+
+    if (!methodNameSetEquality(shape, cesk)) {
+      cesk.control = new ASTErrorNode(this, "failed third check in first order check: method name set inequality");
+      return false;
+    }
+
+    if (!methodParameterNumberEquality(shape, cesk)) {
+      cesk.control = new ASTErrorNode(this, "failed fourth check in first order check:method " +
+              "parameter count mismatch");
+      return false;
+    }
+
+    return true;
+  }
+
 
   // 1st first order check bullet: the field names in the object and the field names in S have to be the same sets;
   private boolean fieldNameSetEquality(ShapeNode shapeToConformTo) {
@@ -157,33 +188,7 @@ public class ObjectInstance implements iValue {
     return true;
   }
 
-
-  public boolean firstOrderCheck(ShapeNode shape, CESKState cesk) {
-    if (!fieldNameSetEquality(shape)){
-      cesk.control = new ASTErrorNode(this, "failed first check in first order check: fieldname " +
-              "set was not equal");
-      return false;
-    }
-    if (!fieldValueTypeCheck(shape, cesk)){
-      cesk.control = new ASTErrorNode(this, "failed second check in first order check:field value" +
-              " mismatch");
-      return false;
-    }
-
-    if (!methodNameSetEquality(shape, cesk)) {
-      cesk.control = new ASTErrorNode(this, "failed third check in first order check: method name set inequality");
-      return false;
-    }
-
-    if (!methodParameterNumberEquality(shape, cesk)) {
-      cesk.control = new ASTErrorNode(this, "failed fourth check in first order check:method " +
-              "parameter count mismatch");
-      return false;
-    }
-
-    return true;
-  }
-
+  // set f in obj to v
   public void assignField(CESKState cesk, VariableNode field, iValue val){
     if(!fields.containsKey(field)){
       cesk.control = new ASTErrorNode(this, "Field assignment field not found");
@@ -197,6 +202,10 @@ public class ObjectInstance implements iValue {
   @Override
   public void validate(Environment env, ValidationResult vr) {
     // not possible to validate a classobject, we know its well formed
+  }
+
+  public iValue makeValueConfomredToFieldType(iValue value, CESKState cesk, iVariable fieldName) {
+    return this;
   }
 
   @Override
