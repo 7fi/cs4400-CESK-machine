@@ -38,45 +38,84 @@ public class MethodCall implements iExpression, iStepThrough  {
 
   // Section: Objects: Method Calls
   // Subsection(s): evaluate a method-call expression (object)
-  //                TODO: evaluate a method-call expression (proxy)
+  //                 evaluate a method-call expression (proxy)
   //                evaluate a method-call expression (failure)
-  //                TODO: returning from a proxied method call (success)
-  //                TODO: returning from a proxied method call (failure)
+  //                returning from a proxied method call (success)
+  //                returning from a proxied method call (failure)
   //
   @Override
   public CESKState step(CESKState cesk) {
-    if(!cesk.evaluateVar(this.lhs).isObject()){
-      cesk.control = new ASTErrorNode(this, "error occured in evaluating a variable in method call, and was not given an object");
+    iValue objLHS = cesk.evaluateVar(this.lhs);
+    if(!objLHS.isObject()){
+      return this.setControlToError(cesk, "error occured in evaluating a variable in method call, and was not given an object");
+    }
+
+    ObjectInstance o = (ObjectInstance) objLHS;
+    MethodNode m = (MethodNode) this.lookUpMethodOrSetError(o, methodName, cesk);
+    if (m == null) {
       return cesk;
     }
 
-    ObjectInstance o = (ObjectInstance) cesk.evaluateVar(this.lhs);
-    ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
-    if(c.doesNotContainMethod(methodName)){
-      cesk.control = new ASTErrorNode(this, "method name does not exist");
-      return cesk;
-    }
-
-    MethodNode m = (MethodNode) c.getMethod(methodName);
     if(m.parameters.size() != variables.size()){
-      cesk.control = new ASTErrorNode(this, "different amount of params and variables");
-      return cesk;
+      return this.setControlToError(cesk, "different amount of params and variables");
     }
 
-    boolean isProxy = (o instanceof ProxyInstance);
-    MethodTypeNode methodType = null;
-    if (isProxy) {
-      ShapeNode shape = ((ShapeNode) ((ProxyInstance) o).shape);
-      methodType = (MethodTypeNode) shape.getMethodName(this.methodName);
 
+    MethodTypeNode methodType = null;
+    if (o instanceof ProxyInstance proxy) {
+      methodType = this.lookUpMethodTypeOrSetError(proxy, methodName, cesk);
       if (methodType == null) {
-        cesk.control = new ASTErrorNode(this, "proxy: method type not found");
         return cesk;
       }
     }
 
-    // Evaluate args
-    List<iValue> argValues = new ArrayList<>();
+    boolean isProxy = (o instanceof ProxyInstance);
+    List<iValue> argValues = this.evaluateArguments(m, methodType, isProxy, cesk);
+    if (argValues == null) {
+      return cesk;
+    }
+
+    Environment methodEnv = this.buildMethodEnvironment(o, m, cesk);
+
+
+    if (isProxy) {
+      // Must push: closure on top of type frame (so type first)
+      this.pushReturnTypeFrame(methodType, methodEnv, cesk);
+    }
+
+//    // push[cl, k]
+    this.pushMethodClousre(m, methodEnv, cesk);
+    return cesk;
+  }
+  private CESKState setControlToError(CESKState cesk, String message) {
+    cesk.control = new ASTErrorNode(this, message);
+    return cesk;
+  }
+
+  private <T> T setControlToErrorAndReturnNull(CESKState cesk, String message) {
+    cesk.control = new ASTErrorNode(this, message);
+    return null;
+  }
+
+  private iMethod lookUpMethodOrSetError(ObjectInstance o, iVariable methodName, CESKState cesk) {
+    ClassNode c = (ClassNode) cesk.getEnvironment().classes.get(o.className);
+    if(c.doesNotContainMethod(methodName)){
+      return setControlToErrorAndReturnNull(cesk,"method name does not exist");
+    }
+    return c.getMethod(methodName);
+  }
+
+  private MethodTypeNode lookUpMethodTypeOrSetError(ProxyInstance proxy, iVariable methodName, CESKState cesk) {
+    ShapeNode shape = ((ShapeNode) proxy.shape);
+    MethodTypeNode methodType = (MethodTypeNode) shape.getMethodName(this.methodName);
+    if (methodType == null) {
+      return setControlToErrorAndReturnNull(cesk, "proxy: method type not found");
+    }
+    return methodType;
+  }
+
+  private List<iValue> evaluateArguments(MethodNode m, MethodTypeNode methodType, boolean isProxy, CESKState cesk) {
+    ArrayList<iValue> argValues = new ArrayList<>();
     for (int i = 0; i < variables.size(); i++) {
       VariableNode var = (VariableNode) variables.get(i);
       iValue argVal = cesk.evaluateVar(var);
@@ -87,16 +126,16 @@ public class MethodCall implements iExpression, iStepThrough  {
 
         if (argVal instanceof ASTErrorNode) {
           cesk.control = argVal;
-          return cesk;
+          return null;
         }
       }
 
       argValues.add(argVal);
     }
+    return argValues;
+  }
 
-    // after
-    cesk.control = new Search();
-
+  private Environment buildMethodEnvironment(ObjectInstance o, MethodNode m, CESKState cesk) {
     Environment methodEnv = new Environment();
     methodEnv.classes.putAll(cesk.getEnvironment().classes);
 
@@ -123,19 +162,21 @@ public class MethodCall implements iExpression, iStepThrough  {
     VariableNode thisvar = new VariableNode("this");
     methodEnv.put(thisvar);
     cesk.store.put(methodEnv.get(thisvar),o);
+    return methodEnv;
+  }
 
-    if (isProxy) {
-      // Must push: closure on top of type frame (so type first)
-      iType rangeT = methodType.returnType;
-      cesk.kontinuation.push(new ProxyReturnType(rangeT, methodEnv));
-    }
+  private void pushReturnTypeFrame(MethodTypeNode methodType, Environment methodEnv, CESKState cesk) {
+    iType rangeT = methodType.returnType;
+    cesk.kontinuation.push(new ProxyReturnType(rangeT, methodEnv));
+  }
 
-//    // push[cl, k]
+  private void pushMethodClousre(MethodNode m, Environment methodEnv, CESKState cesk) {
     Closure closure = new Closure(new BlockNode(m.declarations, m.statements), methodEnv, m.finalExpression);
     cesk.kontinuation.push(closure);
-
-    return cesk;
+    cesk.control = new Search();
   }
+
+
 
   // Usages as determined by the transition table:
 
@@ -171,20 +212,17 @@ public class MethodCall implements iExpression, iStepThrough  {
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType shapeOfLhs = TVar.get(this.lhs);
     if(!(shapeOfLhs instanceof ShapeNode shape)){
-      tcr.add(new ASTErrorNode(this, "shape of lhs unknown (in TVar)"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "shape of lhs unknown (in TVar)");
     }
 
     MethodTypeNode thisMethodShape = (MethodTypeNode) shape.getMethodName(this.methodName);
 
     if(thisMethodShape == null){
-      tcr.add(new ASTErrorNode(this, "method shape unknown"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "method shape unknown");
     }
 
     if(thisMethodShape.parameters.size() != this.variables.size()){
-      tcr.add(new ASTErrorNode(this, "number of parameters mismatch"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "number of parameters mismatch");
     }
 
     // check the method shapes are equal
@@ -193,8 +231,7 @@ public class MethodCall implements iExpression, iStepThrough  {
       iType TVarA_i = TVar.get(this.variables.get(i));
 
       if (!Tm_i.equals(TVarA_i)) {
-        tcr.add(new ASTErrorNode(this, "given field type \"" + Tm_i + "\" doesn't match expected method param type \"" + TVarA_i + "\""));
-        return Optional.empty();
+        return tcr.insertErrorAndReturnEmpty(this, "given field type \"" + Tm_i + "\" doesn't match expected method param type \"" + TVarA_i + "\"");
       }
     }
 
