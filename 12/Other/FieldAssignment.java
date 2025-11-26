@@ -13,21 +13,18 @@ public class FieldAssignment extends AssignmentNode {
   @Override
   public Optional<iType> typeCheck(Map<iVariable, iShape> SClasses, Map<iVariable, iType> TVar, TypeCheckResult tcr) {
     iType lhsShape = TVar.get(lhs);
-    if (!(lhsShape instanceof ShapeNode lhsShapeNode)){
-      tcr.add(new ASTErrorNode(this, "tvar.get(lhs) was not a shape"));
-      return Optional.empty();
+    if (!(lhsShape instanceof ShapeNode)){
+      return tcr.insertErrorAndReturnEmpty(this, "tvar.get(lhs) was not a shape");
     }
 
-    iType T_f = lhsShapeNode.getFieldType(this.fieldName);
+    iType T_f = ((ShapeNode)lhsShape).getFieldType(this.fieldName);
     Optional<iType> T_exp = this.rhs.typeCheck(SClasses, TVar, tcr);
     if (T_f == null) {
-      tcr.add(new ASTErrorNode(this, "type of field unknown"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "type of field unknown");
     }
 
     if (!T_f.equals(T_exp.get())) {
-      tcr.add(new ASTErrorNode(this, "unexpected field or expression type"));
-      return Optional.empty();
+      return tcr.insertErrorAndReturnEmpty(this, "unexpected field or expression type");
     }
 
     return Optional.of(T_f); // shouldn't ever use T
@@ -39,7 +36,7 @@ public class FieldAssignment extends AssignmentNode {
 
   // Section: Objects: Field Mutation Statement
   // Subsection(s): execute a field assignment (object)
-  //                TODO: execute a field assignment (proxy)
+  //                execute a field assignment (proxy)
   //                execute a field assignment (failure)
   @Override
   public CESKState transition(CESKState cesk) {
@@ -52,15 +49,9 @@ public class FieldAssignment extends AssignmentNode {
 
     cesk.control = new Search();
     cesk.getCurrentClosure().statements.remove(0);
-
-    if (obj instanceof ProxyInstance proxy) {
-      iType expectedFieldType = ((ShapeNode)proxy.shape).getFieldType(this.fieldName);
-      value = value.conforms(expectedFieldType, cesk);
-
-      if (value instanceof ASTErrorNode) {
-        cesk.control = value;
-        return cesk;
-      }
+    value = obj.makeValueConfomredToFieldType(value, cesk, fieldName);
+    if (value instanceof ASTErrorNode) {
+      return cesk;
     }
     obj.assignField(cesk, (VariableNode) this.fieldName, value);
 

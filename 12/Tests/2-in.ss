@@ -9,6 +9,7 @@
       (method m ()
         (def m (new B ()))
         (def x (m --> c ()))
+        (x = (m --> c()))
         35.0))
     (() ((m () Number))))
 

@@ -29,11 +29,13 @@ public class Search implements iStepThrough, iASTNode {
 
   // search dagger in control
   private static CESKState transitionSearchInControl(CESKState cesk) {
+    // set control to declerations
     if (!cesk.closeureDeclerationsAreMt()) {
       cesk.control = ((DeclarationNode) cesk.getCurrentClosure().declarations.get(0)).expression;
       return cesk;
     }
 
+    // set control on statements
     if (!cesk.closureStatementsAreMt()) {
       cesk.getCurrentClosure().statements.get(0).searchTransition(cesk);
       return cesk;
