@@ -171,9 +171,31 @@ public class ObjectInstance implements iValue {
     }
 
     if (!methodNameSetEquality(shape, cesk)) {
-      cesk.control = new ASTErrorNode(this,
-;/    }
-""?{;PFREDW7UJ6HYTREDWSQA
+      cesk.control = new ASTErrorNode(this, "failed third check in first order check: method name set inequality");
+      return false;
+    }
+
+    if (!methodParameterNumberEquality(shape, cesk)) {
+      cesk.control = new ASTErrorNode(this, "failed fourth check in first order check:method " +
+              "parameter count mismatch");
+      return false;
+    }
+
+    return true;
+  }
+
+  public void assignField(CESKState cesk, VariableNode field, iValue val){
+    if(!fields.containsKey(field)){
+      cesk.control = new ASTErrorNode(this, "Field assignment field not found");
+      return;
+    }
+
+    Location fieldLocation = fields.get(field);
+    cesk.store.put(fieldLocation, val);
+  }
+
+  @Override
+  public void validate(Environment env, ValidationResult vr) {
     // not possible to validate a classobject, we know its well formed
   }
 
