@@ -31,7 +31,7 @@ public class IsA implements iExpression,iStepThrough {
   @Override
   public CESKState step(CESKState cesk) {
     iValue lhs = cesk.evaluateVar(this.lhs);
-    if (!lhs.isObject()){
+    if (!lhs.isObject()) {
       cesk.control = new GoodNumber(1.0);
       return cesk;
     }
