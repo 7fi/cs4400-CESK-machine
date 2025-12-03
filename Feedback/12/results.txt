@@ -1,0 +1,14 @@
+Tests Passed: 238/250
+Tests from the following groups failed:
+'(("27" "strong-bears" "1 failed")
+  ("26" "stoic-bisons" "1 failed")
+  ("23" "sly-foxes" "1 failed")
+  ("22" "sleepy-lizards" "1 failed")
+  ("21" "silent-panthers" "1 failed")
+  ("20" "silent-lynxes" "1 failed")
+  ("18" "rusty-tortoises" "1 failed")
+  ("13" "happy-penguins" "1 failed")
+  ("10" "fearless-tigers" "1 failed")
+  ("9" "epic-whales" "1 failed")
+  ("3" "chill-sloths" "1 failed")
+  ("instructor" "Matthias Felleisen" "1 failed"))

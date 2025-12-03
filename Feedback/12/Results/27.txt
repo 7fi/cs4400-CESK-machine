@@ -1,0 +1,50 @@
+(testing /course/cs4400f25/ta4400/all-repos/students/stormy-hyenas/./12/xtr)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/1-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/2-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/3-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/3-out.ss)
+---------------------------------
+(*** score 0)
+(*** on)
+'(((module Foo (class foo
+                 (x)
+                 (method woo (nOne nTwo) (nOne + nTwo))
+                 (method wee () 1.0)))
+   (tmodule
+    Bar
+    (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+    (class foo (x y))
+    (((x Number) (y Number)) ()))
+   (tmodule
+    BarTwo
+    (timport
+     Foo
+     (((x (() ()))) ((woo (Number Number) Number) (wee () Number))))
+    (class bogus ())
+    (() ()))
+   (timport Foo (((x Number)) ((woo (Number Number) Number) (wee () Number))))
+   (import Bar)
+   (def one 1.0)
+   (def WRONG 456.0)
+   (def res 0.0)
+   (def obj (new foo (one WRONG)))
+   (if0 obj (res = WRONG) (res = one))
+   res))
+(*** expected)
+'(1.0)
+(*** but received)
+'(((plain fast with-newline plain-unicode) ("run-time error")))
+
+
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/5-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/6-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/7-out.ss)
+(testing /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/9-out.ss)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/1-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/2-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/3-in.ss fail)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/5-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/6-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/7-in.ss pass)
+(results for test /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/9-in.ss pass)
+((/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/1-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/1-out.ss) (/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/2-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/2-out.ss) (/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/5-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/5-out.ss) (/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/6-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/6-out.ss) (/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/7-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/7-out.ss) (/course/cs4400f25/ta4400/all-repos/students/12/???/Tests/9-in.ss /course/cs4400f25/ta4400/all-repos/students/12/???/Tests/9-out.ss))
+((passed 6) (total 7) (partial-score 6))
