@@ -1,6 +1,4 @@
-Total Score: 955 / 1050
+Total Score: 965 / 1050
 -80 "instructor tests failed to pass student executable"
--10 "incorrect Mixed blatant system (GRADE PENDING)"
--10 "incorrect Mixed insidious system (GRADE PENDING)"
 -20 "integration tests failed to pass oracle"
 +15 "bonus points for bugs found in other students' xtr programs (Max 15)"
